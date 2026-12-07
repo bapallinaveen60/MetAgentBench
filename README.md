@@ -38,6 +38,7 @@ scripts/run_pilot_checks.py     Pilot manifest and automated checks
 scripts/run_pilot_evaluator.py  Task-specific pilot checks
 scripts/run_pilot_agents.py     Deterministic multi-agent pilot coordinator
 scripts/check_review_gate.py    Human-review promotion gate
+scripts/build_review_packet.py  Human-review packet generator
 tests/                     Contract tests
 ```
 

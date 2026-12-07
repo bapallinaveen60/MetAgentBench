@@ -55,3 +55,9 @@ py scripts/check_review_gate.py
 ```
 
 Candidate artifacts remain blocked until a reviewer records an approved status, reviewer identity, timestamp, and `true` for every review criterion.
+
+Generate the reviewer packet with:
+
+```powershell
+py scripts/build_review_packet.py
+```
