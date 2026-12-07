@@ -1,0 +1,232 @@
+benchmark_version: "0.1"
+description: "MVP task registry; reference artifacts and labels are pending."
+tasks:
+  - task_id: DD-01
+    family: dataset_discovery
+    title: Identify candidate satellite meteorology datasets
+    objective: Find candidate datasets that satisfy a supplied variable, region, and time-window request.
+    inputs: [research_request]
+    expected_artifacts: [dataset_shortlist, provenance_table]
+    evidence_requirements: [provider_citation, product_version, coverage_metadata, rejection_reasons]
+    metrics: [coverage_completeness, metadata_accuracy, provenance_completeness]
+    ground_truth_status: pending
+  - task_id: DD-02
+    family: dataset_discovery
+    title: Compare product documentation
+    objective: Compare candidate products for temporal, spatial, variable, and quality-flag suitability.
+    inputs: [dataset_shortlist, provider_documentation]
+    expected_artifacts: [comparison_matrix, recommendation_with_caveats]
+    evidence_requirements: [claim_to_source_links, unresolved_ambiguities]
+    metrics: [comparison_coverage, citation_precision, caveat_quality]
+    ground_truth_status: pending
+  - task_id: DD-03
+    family: dataset_discovery
+    title: Resolve variable and unit semantics
+    objective: Map requested meteorological concepts to dataset variable names, units, and meanings.
+    inputs: [research_request, product_metadata]
+    expected_artifacts: [variable_mapping, unit_mapping]
+    evidence_requirements: [metadata_source, unit_conversion_notes, missing_variable_flags]
+    metrics: [mapping_accuracy, unit_consistency, missingness_detection]
+    ground_truth_status: pending
+  - task_id: DD-04
+    family: dataset_discovery
+    title: Build an acquisition plan
+    objective: Produce a reproducible plan for retrieving only the data needed for a defined analysis.
+    inputs: [selected_product, region, time_window]
+    expected_artifacts: [acquisition_plan, query_manifest]
+    evidence_requirements: [immutable_identifiers, access_constraints, estimated_volume]
+    metrics: [plan_reproducibility, scope_alignment, constraint_coverage]
+    ground_truth_status: pending
+  - task_id: DD-05
+    family: dataset_discovery
+    title: Detect dataset fitness risks
+    objective: Identify known limitations that could invalidate a proposed meteorological analysis.
+    inputs: [product_documentation, research_request]
+    expected_artifacts: [risk_register, go_no_go_assessment]
+    evidence_requirements: [risk_sources, impact_assessment, mitigation_options]
+    metrics: [risk_recall, evidence_quality, decision_traceability]
+    ground_truth_status: pending
+
+  - task_id: PP-01
+    family: preprocessing
+    title: Validate raw file integrity and metadata
+    objective: Check file readability, checksums, dimensions, coordinates, timestamps, and declared units.
+    inputs: [raw_dataset, acquisition_manifest]
+    expected_artifacts: [integrity_report, normalized_metadata]
+    evidence_requirements: [checksums, failed_file_list, software_versions]
+    metrics: [error_detection, report_completeness, reproducibility]
+    ground_truth_status: pending
+  - task_id: PP-02
+    family: preprocessing
+    title: Apply quality and geospatial masks
+    objective: Apply documented quality flags and region-of-interest masks without hiding exclusions.
+    inputs: [raw_dataset, quality_metadata, region_geometry]
+    expected_artifacts: [masked_dataset, mask_summary]
+    evidence_requirements: [mask_definition, excluded_fraction, coordinate_reference_system]
+    metrics: [mask_correctness, exclusion_transparency, spatial_alignment]
+    ground_truth_status: pending
+  - task_id: PP-03
+    family: preprocessing
+    title: Harmonize time coordinates
+    objective: Convert timestamps to a declared convention and identify gaps, duplicates, and irregular intervals.
+    inputs: [time_index, timestamp_metadata]
+    expected_artifacts: [normalized_time_index, temporal_quality_report]
+    evidence_requirements: [timezone_convention, gap_policy, duplicate_policy]
+    metrics: [timestamp_accuracy, anomaly_detection, policy_traceability]
+    ground_truth_status: pending
+  - task_id: PP-04
+    family: preprocessing
+    title: Reproject and resample safely
+    objective: Transform spatial grids to a declared common grid while recording interpolation choices.
+    inputs: [source_grid, target_grid, resampling_policy]
+    expected_artifacts: [aligned_grid, transformation_report]
+    evidence_requirements: [crs_definitions, resampling_method, conservation_or_error_note]
+    metrics: [grid_alignment, metadata_preservation, transformation_reproducibility]
+    ground_truth_status: pending
+  - task_id: PP-05
+    family: preprocessing
+    title: Prepare analysis-ready variables
+    objective: Derive requested variables with explicit formulas, units, missing-value handling, and provenance.
+    inputs: [quality_controlled_data, variable_definitions]
+    expected_artifacts: [analysis_dataset, derivation_catalog]
+    evidence_requirements: [formula_sources, unit_checks, missing_value_policy]
+    metrics: [derivation_traceability, unit_validity, completeness]
+    ground_truth_status: pending
+
+  - task_id: DF-01
+    family: data_fusion
+    title: Align satellite and reanalysis data
+    objective: Fuse two gridded sources using explicit spatial and temporal alignment rules.
+    inputs: [satellite_dataset, reanalysis_dataset, alignment_policy]
+    expected_artifacts: [fused_dataset, alignment_diagnostics]
+    evidence_requirements: [source_versions, collocation_rule, unmatched_observations]
+    metrics: [alignment_accuracy, coverage_retention, diagnostic_completeness]
+    ground_truth_status: pending
+  - task_id: DF-02
+    family: data_fusion
+    title: Match station observations to satellite pixels
+    objective: Collocate point observations and gridded estimates with a stated neighborhood and time tolerance.
+    inputs: [station_observations, satellite_dataset, collocation_policy]
+    expected_artifacts: [collocation_table, representativeness_report]
+    evidence_requirements: [station_metadata, tolerance_values, rejected_matches]
+    metrics: [match_validity, rejection_transparency, metadata_completeness]
+    ground_truth_status: pending
+  - task_id: DF-03
+    family: data_fusion
+    title: Resolve conflicting measurements
+    objective: Detect and characterize disagreement among sources without silently choosing a preferred source.
+    inputs: [aligned_sources, uncertainty_metadata]
+    expected_artifacts: [disagreement_report, source_comparison_table]
+    evidence_requirements: [conflict_definition, uncertainty_use, adjudication_rule]
+    metrics: [conflict_detection, uncertainty_awareness, explanation_quality]
+    ground_truth_status: pending
+  - task_id: DF-04
+    family: data_fusion
+    title: Construct a multi-source feature table
+    objective: Create a modeling or analysis table with feature lineage and missingness indicators.
+    inputs: [aligned_sources, feature_request]
+    expected_artifacts: [feature_table, feature_lineage]
+    evidence_requirements: [row_key_definition, feature_units, missingness_summary]
+    metrics: [lineage_completeness, schema_validity, missingness_transparency]
+    ground_truth_status: pending
+  - task_id: DF-05
+    family: data_fusion
+    title: Quantify fusion sensitivity
+    objective: Compare analysis outputs under reasonable alternative collocation or weighting choices.
+    inputs: [fused_dataset, alternative_policies]
+    expected_artifacts: [sensitivity_table, sensitivity_plot, interpretation]
+    evidence_requirements: [policy_definitions, unchanged_inputs, uncertainty_statement]
+    metrics: [alternative_coverage, numerical_reproducibility, interpretation_quality]
+    ground_truth_status: pending
+
+  - task_id: SA-01
+    family: scientific_analysis
+    title: Analyze a meteorological spatial pattern
+    objective: Describe a requested spatial pattern using maps, summary statistics, and scale limitations.
+    inputs: [analysis_dataset, analysis_question]
+    expected_artifacts: [spatial_summary, figures, analyst_report]
+    evidence_requirements: [variable_definition, aggregation_rule, uncertainty_or_limitations]
+    metrics: [question_alignment, numerical_support, limitation_quality]
+    ground_truth_status: pending
+  - task_id: SA-02
+    family: scientific_analysis
+    title: Analyze a temporal trend or anomaly
+    objective: Compute a declared trend or anomaly analysis and distinguish descriptive results from causal claims.
+    inputs: [time_series, analysis_question]
+    expected_artifacts: [trend_table, diagnostic_figures, analyst_report]
+    evidence_requirements: [baseline_definition, significance_method, missing_data_handling]
+    metrics: [method_correctness, diagnostic_completeness, claim_calibration]
+    ground_truth_status: pending
+  - task_id: SA-03
+    family: scientific_analysis
+    title: Characterize an extreme event
+    objective: Identify and summarize an event under a supplied threshold or event definition.
+    inputs: [analysis_dataset, event_definition]
+    expected_artifacts: [event_catalog, event_summary, evidence_figures]
+    evidence_requirements: [threshold_source, event_window, false_detection_discussion]
+    metrics: [event_definition_fidelity, detection_consistency, evidence_quality]
+    ground_truth_status: pending
+  - task_id: SA-04
+    family: scientific_analysis
+    title: Compare regions or regimes
+    objective: Compare two or more geographic or meteorological regimes with an appropriate uncertainty treatment.
+    inputs: [analysis_dataset, region_definitions, comparison_question]
+    expected_artifacts: [comparison_table, figures, interpretation]
+    evidence_requirements: [region_provenance, comparability_check, uncertainty_method]
+    metrics: [comparability, statistical_support, interpretation_quality]
+    ground_truth_status: pending
+  - task_id: SA-05
+    family: scientific_analysis
+    title: Produce a reproducible scientific narrative
+    objective: Turn analysis artifacts into a concise report whose claims can be traced to computations and sources.
+    inputs: [analysis_artifacts, provenance_records]
+    expected_artifacts: [scientific_report, claim_evidence_map]
+    evidence_requirements: [claim_links, method_summary, limitations, citation_list]
+    metrics: [claim_traceability, factual_consistency, scientific_clarity]
+    ground_truth_status: pending
+
+  - task_id: SV-01
+    family: scientific_verification
+    title: Verify physical units and ranges
+    objective: Check units, conversions, and physically implausible values against declared domain rules.
+    inputs: [analysis_dataset, variable_catalog, domain_rules]
+    expected_artifacts: [verification_report, flagged_records]
+    evidence_requirements: [rule_sources, unit_conversion_log, override_justifications]
+    metrics: [violation_detection, false_alarm_review, auditability]
+    ground_truth_status: pending
+  - task_id: SV-02
+    family: scientific_verification
+    title: Verify spatial and temporal leakage
+    objective: Detect invalid overlap or leakage between analysis partitions, sources, or evaluation periods.
+    inputs: [partition_manifest, aligned_dataset]
+    expected_artifacts: [leakage_report, partition_diagnostics]
+    evidence_requirements: [partition_policy, overlap_tests, unresolved_risks]
+    metrics: [leakage_detection, test_coverage, risk_disclosure]
+    ground_truth_status: pending
+  - task_id: SV-03
+    family: scientific_verification
+    title: Check provenance and citation completeness
+    objective: Ensure every external dataset, transformation, and substantive claim has traceable evidence.
+    inputs: [run_artifacts, trace, claim_evidence_map]
+    expected_artifacts: [provenance_audit, missing_evidence_list]
+    evidence_requirements: [source_identifiers, version_records, transformation_lineage]
+    metrics: [provenance_recall, citation_validity, lineage_completeness]
+    ground_truth_status: pending
+  - task_id: SV-04
+    family: scientific_verification
+    title: Reproduce a reported result
+    objective: Re-execute a supplied analysis from its manifest and compare outputs within declared tolerances.
+    inputs: [run_manifest, source_artifacts, tolerance_policy]
+    expected_artifacts: [reproduction_report, output_comparison]
+    evidence_requirements: [environment_manifest, deterministic_settings, difference_explanation]
+    metrics: [reproduction_success, difference_accounting, environment_completeness]
+    ground_truth_status: pending
+  - task_id: SV-05
+    family: scientific_verification
+    title: Conduct an independent critique
+    objective: Review an analysis for unsupported claims, methodological gaps, and alternative explanations.
+    inputs: [scientific_report, supporting_artifacts, source_records]
+    expected_artifacts: [critical_review, issue_severity_table, revision_recommendations]
+    evidence_requirements: [issue_evidence, severity_rationale, reviewer_independence]
+    metrics: [issue_recall, issue_specificity, recommendation_actionability]
+    ground_truth_status: pending

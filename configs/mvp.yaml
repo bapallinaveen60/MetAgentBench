@@ -1,0 +1,20 @@
+project: metagentbench
+stage: mvp
+
+data:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  reference_dir: data/references
+  catalog_manifest: data/catalog/manifest.yaml
+
+execution:
+  mode: hybrid
+  allow_network: false
+  max_parallel_tasks: 1
+  preserve_intermediate_artifacts: true
+
+evaluation:
+  task_registry: benchmark/tasks.yaml
+  require_provenance: true
+  ground_truth_status: pending

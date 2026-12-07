@@ -1,0 +1,22 @@
+schema_version: "0.1"
+task:
+  required:
+    - task_id
+    - family
+    - title
+    - objective
+    - inputs
+    - expected_artifacts
+    - evidence_requirements
+    - metrics
+    - ground_truth_status
+  fields:
+    task_id: "string; stable identifier, e.g. DD-01"
+    family: "one of dataset_discovery, preprocessing, data_fusion, scientific_analysis, scientific_verification"
+    title: "short human-readable title"
+    objective: "what the agent must accomplish"
+    inputs: "named inputs; no embedded answer"
+    expected_artifacts: "files or structured objects the run must produce"
+    evidence_requirements: "provenance, citations, checks, and uncertainty disclosures"
+    metrics: "metric names with measurement intent"
+    ground_truth_status: "pending until an independently reviewed reference exists"
