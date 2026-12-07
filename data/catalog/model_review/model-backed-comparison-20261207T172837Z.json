@@ -1,0 +1,17 @@
+{
+  "run_id": "model-backed-comparison-20261207T172837Z",
+  "status": "approved_for_scoring",
+  "reviewer": "user (chat approval)",
+  "reviewed_at": "2026-12-07 (chat confirmation)",
+  "arms": ["single_agent", "multi_agent"],
+  "task_count": 5,
+  "checks": {
+    "evidence_quality": true,
+    "artifact_completeness": true,
+    "scientific_validity": true,
+    "trace_completeness": true,
+    "unsupported_claims_reviewed": true
+  },
+  "scientific_experiment_claimed": false,
+  "notes": ["User reviewed the five-task model-backed single-agent and multi-agent outputs and approved proceeding to scoring."]
+}
