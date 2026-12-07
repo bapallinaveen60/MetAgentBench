@@ -26,7 +26,7 @@ def main() -> None:
         "class_distribution_comparison": compare_class_distributions(train, test),
         "patch_quality": quality,
         "alignment_status": "schema_aligned_only; pixel_value_equivalence_not_checked",
-        "ground_truth_status": "label_semantics_require_source_documentation_review",
+        "ground_truth_status": "packed_label_mapping_verified_from_local_training_code; raw_product_mapping_kept_separate",
         "valid": train["valid"] and test["valid"] and quality["valid"],
     }
     REPORT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

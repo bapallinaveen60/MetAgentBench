@@ -193,6 +193,6 @@
     "valid": true
   },
   "alignment_status": "schema_aligned_only; pixel_value_equivalence_not_checked",
-  "ground_truth_status": "label_semantics_require_source_documentation_review",
+  "ground_truth_status": "packed_label_mapping_verified_from_local_training_code; raw_product_mapping_kept_separate",
   "valid": true
 }

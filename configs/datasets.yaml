@@ -51,3 +51,23 @@ evaluation_policy:
   reference_answers: pending
   existing_model_comparisons: evidence_to_review_not_ground_truth
   required_provenance: [absolute_source_path, relative_file_identifier, checksum, product_metadata, transformation_log]
+
+label_semantics:
+  source: packed_INSAT_GPM_training_labels
+  status: verified_from_local_training_code_and_dataset_readme
+  packed_values:
+    -99: {name: ignored, scoring: exclude}
+    -1: {name: no_rain, scoring: valid}
+    1: {name: stratiform, scoring: valid}
+    3: {name: deep_convective, scoring: valid}
+    4: {name: shallow_isolated, scoring: valid}
+    5: {name: shallow_non_isolated, scoring: valid}
+  task_remaps:
+    fourclass: {1: 0, 3: 1, 4: 2, 5: 3, ignored: [-99, -1]}
+    stratconv: {1: 0, '>=2': 1, ignored: [-99, -1]}
+    rain: {'-1': 0, '>=1': 1, ignored: [-99]}
+  evidence:
+    - 'D:/Projects/@GeoVision/Insat_data/unet_colab/scripts/train_unet_ab.py'
+    - 'D:/Projects/@GeoVision/Insat_data/unet_colab/README.md'
+    - 'D:/Projects/@GeoVision/Insat_data/unet_gpu/scripts/train_unet_ab.py'
+  raw_gpm_note: 'PyGeoParallax-IN raw reader uses 0=no_rain, 1=stratiform, 2=convective, 3=other, -1=missing; do not mix raw codes with packed training-label codes.'

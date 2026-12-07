@@ -28,7 +28,9 @@ This supports controlled agent tasks around dataset discovery, schema inspection
 
 ## Label audit findings
 
-The current NPZ label audit reports the same observed values in both splits: `-99`, `-1`, `1`, `3`, `4`, and `5`. The documented ignored value is `-99`; it accounts for approximately 67.5% of training pixels and 65.9% of test pixels. The remaining values must be mapped to documented precipitation classes before any class-based score is reported. The audit output is [data/catalog/label_audit.json](../data/catalog/label_audit.json).
+The current NPZ label audit reports the same observed values in both splits: `-99`, `-1`, `1`, `3`, `4`, and `5`. The local training code and dataset README define these packed labels as `-99` ignored, `-1` no rain, `1` stratiform, `3` deep convective, `4` shallow isolated, and `5` shallow non-isolated. The ignored value accounts for approximately 67.5% of training pixels and 65.9% of test pixels. The audit output is [data/catalog/label_audit.json](../data/catalog/label_audit.json).
+
+The raw GPM reader in PyGeoParallax-IN uses a different code system (`0` no rain, `1` stratiform, `2` convective, `3` other, `-1` missing). The benchmark must keep raw-product codes separate from the packed labels used by the INSAT `.npz` files.
 
 The paired `x_A` and `x_B` arrays are schema-aligned with `precip_type`, but pixel-value equivalence has not yet been independently checked. Existing model comparison files remain prior analysis artifacts, not ground truth.
 
