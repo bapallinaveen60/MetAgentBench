@@ -27,6 +27,10 @@ The local model is now installed and configured for a one-request smoke test. Th
 
 Pixel analyses use accuracy, macro F1, per-class F1, and CSI. Workflow analyses add artifact completeness, provenance, evidence quality, reproducibility, limitation quality, trace completeness, and unsupported-claim rate.
 
-## Open decisions
+## Recorded MVP reporting decisions
 
-Confidence-interval resampling, multiple-comparison correction, compute budget, single-agent implementation, and human-review completion remain open. No new scientific experiment should be described as completed until these decisions are recorded.
+- Confidence intervals: paired nonparametric bootstrap over benchmark task instances, 1,000 resamples, percentile 95% intervals, seed 42. Pixel values are not treated as independent task instances.
+- Multiple comparisons: Holm-Bonferroni correction at alpha 0.05 for the primary workflow-quality metric family. Pilot outputs remain descriptive until the full evaluation design is enabled.
+- Pilot compute budget: one sequential request per task, at most 384 output tokens, local `ollama:qwen3:8b`, no network access, and no parallel tasks.
+
+These decisions make the MVP comparison reproducible; they do not constitute experiment results. Full-registry reference artifacts, the single-agent implementation, the multi-agent implementation, and final human-review coverage remain incomplete.

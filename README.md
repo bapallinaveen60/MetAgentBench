@@ -41,6 +41,7 @@ scripts/run_pilot_checks.py     Pilot manifest and automated checks
 scripts/run_pilot_evaluator.py  Task-specific pilot checks
 scripts/run_pilot_agents.py     Deterministic multi-agent pilot coordinator
 scripts/run_single_agent_pilot.py  Deterministic single-agent comparison stub
+scripts/run_controlled_pilot_comparison.py  Evidence-only single/multi-agent comparison and scoring
 scripts/run_ollama_smoke_test.py   One-request local model smoke test
 scripts/run_real_single_agent.py  First real qwen3:8b pilot task
 scripts/run_real_single_agent_pilot.py  Real qwen3:8b five-task pilot
@@ -68,6 +69,9 @@ py scripts/validate_study_inputs.py
 py scripts/audit_labels.py
 py scripts/run_majority_baseline.py
 py scripts/run_input_baselines.py
+
+# Evidence-only pilot comparison; not a scientific performance experiment
+py scripts/run_controlled_pilot_comparison.py
 ```
 
 ## Status

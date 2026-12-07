@@ -51,7 +51,24 @@ controls:
   no_ground_truth_promotion_without_review: true
 
 reporting:
-  confidence_intervals: pending_resampling_design
-  multiple_comparison_correction: pending_metric_finalization
-  compute_budget: pending
+  confidence_intervals:
+    method: paired_nonparametric_bootstrap
+    resamples: 1000
+    unit: benchmark_task_instance
+    seed: 42
+    interval: percentile_95
+    note: "Use paired task-level resampling for arm comparisons; do not bootstrap individual pixels as independent tasks."
+  multiple_comparison_correction:
+    method: holm_bonferroni
+    family: primary_workflow_quality_metrics
+    alpha: 0.05
+    note: "Report unadjusted and adjusted p-values only when inferential testing is enabled; pilot outputs remain descriptive."
+  compute_budget:
+    scope: pilot
+    max_parallel_tasks: 1
+    max_requests_per_task: 1
+    max_output_tokens_per_request: 384
+    local_model: "ollama:qwen3:8b"
+    network_access: false
+    note: "Budget is a reproducibility cap for the five-task pilot, not a performance claim."
   claim_policy: report measurements only after protocol and reference artifacts are reviewed
