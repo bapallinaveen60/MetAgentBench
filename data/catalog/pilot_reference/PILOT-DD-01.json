@@ -1,0 +1,56 @@
+{
+  "instance_id": "PILOT-DD-01",
+  "task_id": "DD-01",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "dataset_discovery",
+    "valid": true,
+    "evidence": {
+      "inputs": [
+        {
+          "path": "D:\\Projects\\@GeoVision\\Insat_data\\unet_colab\\data\\train.npz",
+          "exists": true,
+          "kind": "file",
+          "bytes": 1420135644,
+          "format": ".npz",
+          "sha256": null,
+          "checksum_status": "deferred_large_file"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\Insat_data\\unet_colab\\data\\test.npz",
+          "exists": true,
+          "kind": "file",
+          "bytes": 613939704,
+          "format": ".npz",
+          "sha256": null,
+          "checksum_status": "deferred_large_file"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\Insat_data\\Benchmark",
+          "exists": true,
+          "kind": "directory",
+          "file_count": 182,
+          "total_bytes": 8574846301,
+          "extensions": [
+            ".h5"
+          ],
+          "checksum_status": "metadata_inventory_only"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\PyGeoParallax-IN\\datasets",
+          "exists": true,
+          "kind": "directory",
+          "file_count": 60,
+          "total_bytes": 7243243517,
+          "extensions": [
+            ".h5",
+            ".hdf5"
+          ],
+          "checksum_status": "metadata_inventory_only"
+        }
+      ]
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

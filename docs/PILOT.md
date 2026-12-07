@@ -31,3 +31,11 @@ py scripts/run_pilot_checks.py
 ```
 
 Each instance writes `run.json`, `trace.jsonl`, and `review.json`. Large external files receive a deferred checksum status rather than being copied or silently hashed; directory inputs receive a metadata inventory. Human review remains pending until a reviewer completes `review.json`.
+
+Run the task-specific checks with:
+
+```powershell
+py scripts/run_pilot_evaluator.py
+```
+
+This writes candidate reference artifacts under `data/catalog/pilot_reference/`. They are evidence summaries for review, not ground truth.

@@ -1,0 +1,7 @@
+{
+  "pilot_version": "0.1",
+  "instance_count": 5,
+  "automated_checks_passed": 5,
+  "human_review_status": "pending",
+  "reference_status": "candidate_pending_human_review"
+}
