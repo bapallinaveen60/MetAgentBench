@@ -1,0 +1,170 @@
+{
+  "baseline": "global_train_label_majority",
+  "data_policy": "packed_precip_type; -99 excluded per verified label semantics",
+  "results": {
+    "fourclass": {
+      "task": "fourclass",
+      "class_names": [
+        "stratiform",
+        "deep_convective",
+        "shallow_isolated",
+        "shallow_non_isolated"
+      ],
+      "train_valid_pixels": 3006068,
+      "test_valid_pixels": 1327751,
+      "train_class_counts": [
+        2064030,
+        417503,
+        129269,
+        395266
+      ],
+      "majority_class_index": 0,
+      "majority_class_name": "stratiform",
+      "test_confusion_matrix": [
+        [
+          901207,
+          0,
+          0,
+          0
+        ],
+        [
+          191018,
+          0,
+          0,
+          0
+        ],
+        [
+          57827,
+          0,
+          0,
+          0
+        ],
+        [
+          177699,
+          0,
+          0,
+          0
+        ]
+      ],
+      "metrics": {
+        "accuracy": 0.6787469939770333,
+        "macro_f1": 0.20215881142668457,
+        "per_class_precision": [
+          0.6787469939770333,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_class_recall": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_class_f1": [
+          0.8086352457067383,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_class_csi": [
+          0.6787469939770333,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "stratconv": {
+      "task": "stratconv",
+      "class_names": [
+        "stratiform",
+        "convective"
+      ],
+      "train_valid_pixels": 3006068,
+      "test_valid_pixels": 1327751,
+      "train_class_counts": [
+        2064030,
+        942038
+      ],
+      "majority_class_index": 0,
+      "majority_class_name": "stratiform",
+      "test_confusion_matrix": [
+        [
+          901207,
+          0
+        ],
+        [
+          426544,
+          0
+        ]
+      ],
+      "metrics": {
+        "accuracy": 0.6787469939770333,
+        "macro_f1": 0.40431762285336914,
+        "per_class_precision": [
+          0.6787469939770333,
+          0.0
+        ],
+        "per_class_recall": [
+          1.0,
+          0.0
+        ],
+        "per_class_f1": [
+          0.8086352457067383,
+          0.0
+        ],
+        "per_class_csi": [
+          0.6787469939770333,
+          0.0
+        ]
+      }
+    },
+    "rain": {
+      "task": "rain",
+      "class_names": [
+        "no_rain",
+        "rain"
+      ],
+      "train_valid_pixels": 27066502,
+      "test_valid_pixels": 12277933,
+      "train_class_counts": [
+        24060434,
+        3006068
+      ],
+      "majority_class_index": 0,
+      "majority_class_name": "no_rain",
+      "test_confusion_matrix": [
+        [
+          10950182,
+          0
+        ],
+        [
+          1327751,
+          0
+        ]
+      ],
+      "metrics": {
+        "accuracy": 0.891858751794785,
+        "macro_f1": 0.47141931232904605,
+        "per_class_precision": [
+          0.891858751794785,
+          0.0
+        ],
+        "per_class_recall": [
+          1.0,
+          0.0
+        ],
+        "per_class_f1": [
+          0.9428386246580921,
+          0.0
+        ],
+        "per_class_csi": [
+          0.891858751794785,
+          0.0
+        ]
+      }
+    }
+  },
+  "interpretation": "lower_bound_reference_only; no input features or agent reasoning used"
+}

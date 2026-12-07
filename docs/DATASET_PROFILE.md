@@ -34,6 +34,16 @@ The raw GPM reader in PyGeoParallax-IN uses a different code system (`0` no rain
 
 The paired `x_A` and `x_B` arrays are schema-aligned with `precip_type`, but pixel-value equivalence has not yet been independently checked. Existing model comparison files remain prior analysis artifacts, not ground truth.
 
+## Deterministic baseline
+
+A global train-label-majority baseline has been run as a lower-bound reference. It uses no image features and excludes `-99` pixels:
+
+- Four-class: majority `stratiform`; accuracy `0.6787`; macro F1 `0.2022`.
+- Stratiform/convective: majority `stratiform`; accuracy `0.6787`; macro F1 `0.4043`.
+- Rain/no-rain: majority `no_rain`; accuracy `0.8919`; macro F1 `0.4714`.
+
+These are baseline measurements, not multi-agent or learned-model results. The full report is [data/catalog/majority_baseline.json](../data/catalog/majority_baseline.json).
+
 ## Reproducibility rules
 
 - Treat all external paths as read-only.

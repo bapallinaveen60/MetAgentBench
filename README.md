@@ -30,6 +30,7 @@ src/metagentbench/         Initial package
 scripts/audit_datasets.py  Dataset catalog and split audit
 scripts/validate_study_inputs.py  Input schema and manifest validation
 scripts/audit_labels.py      Label, mask, and patch-quality audit
+scripts/run_majority_baseline.py  Deterministic label-only baseline
 tests/                     Contract tests
 ```
 
@@ -50,6 +51,7 @@ To refresh the local dataset audit:
 py scripts/audit_datasets.py
 py scripts/validate_study_inputs.py
 py scripts/audit_labels.py
+py scripts/run_majority_baseline.py
 ```
 
 ## Status
