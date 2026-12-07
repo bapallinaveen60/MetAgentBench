@@ -47,3 +47,11 @@ py scripts/run_pilot_agents.py
 ```
 
 The initial coordinator uses role stubs that collect existing evidence only. It does not generate scientific claims, train a model, or replace human review.
+
+Check the promotion gate with:
+
+```powershell
+py scripts/check_review_gate.py
+```
+
+Candidate artifacts remain blocked until a reviewer records an approved status, reviewer identity, timestamp, and `true` for every review criterion.
