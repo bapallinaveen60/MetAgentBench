@@ -7,6 +7,14 @@ data:
   processed_dir: data/processed
   reference_dir: data/references
   catalog_manifest: data/catalog/manifest.yaml
+  external_sources:
+    pygeoparallax_datasets: 'D:/Projects/@GeoVision/PyGeoParallax-IN/datasets'
+    insat_root: 'D:/Projects/@GeoVision/Insat_data'
+    insat_benchmark_h5: 'D:/Projects/@GeoVision/Insat_data/Benchmark'
+    insat_unet_train_test: 'D:/Projects/@GeoVision/Insat_data/unet_colab/data'
+    corrected_patch_root: 'D:/Projects/@GeoVision/Insat_data/unet_patches/corrected'
+    corrected_patch_manifest: 'D:/Projects/@GeoVision/Insat_data/unet_patches/corrected/manifest.csv'
+  study_profile: configs/datasets.yaml
 
 execution:
   mode: hybrid

@@ -14,14 +14,20 @@ The MVP is a task registry and execution contract, not a completed scientific da
 
 No benchmark ground truth or experiment result is included yet. Reference artifacts must be produced and reviewed from authoritative data sources before scoring.
 
+The current study profile points to the external INSAT and GPM data at `D:/Projects/@GeoVision/Insat_data` and `D:/Projects/@GeoVision/PyGeoParallax-IN/datasets`. See [docs/DATASET_PROFILE.md](docs/DATASET_PROFILE.md) and [configs/datasets.yaml](configs/datasets.yaml); the data stays outside Git.
+
 ## Layout
 
 ```text
 benchmark/tasks.yaml       25-task registry and evaluation contracts
 benchmark/task_schema.yaml Human-readable schema reference
 configs/mvp.yaml           Runtime and data-location defaults
+configs/datasets.yaml      External study dataset profile
+data/catalog/              Generated inventory and leakage reports
 docs/MVP.md                Scope, assumptions, and acceptance criteria
+docs/DATASET_PROFILE.md   Dataset roles and reproducibility rules
 src/metagentbench/         Initial package
+scripts/audit_datasets.py  Dataset catalog and split audit
 tests/                     Contract tests
 ```
 
@@ -35,6 +41,12 @@ pytest
 ```
 
 The current tests validate the registry contract only; they do not run an agent or claim scientific performance.
+
+To refresh the local dataset audit:
+
+```powershell
+py scripts/audit_datasets.py
+```
 
 ## Status
 

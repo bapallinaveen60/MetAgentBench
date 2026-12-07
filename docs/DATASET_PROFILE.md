@@ -1,0 +1,36 @@
+# Dataset profile
+
+The study now uses the local datasets in the following two directories:
+
+- `D:\Projects\@GeoVision\PyGeoParallax-IN\datasets`
+- `D:\Projects\@GeoVision\Insat_data`
+
+The files remain outside this repository. The benchmark records their paths and roles in [configs/datasets.yaml](../configs/datasets.yaml); it does not copy or modify the data.
+
+## Observed MVP inputs
+
+The most practical initial benchmark input is `Insat_data/unet_colab/data`:
+
+- `train.npz`: 5,082 patches.
+- `test.npz`: 2,197 patches.
+- Both expose `x_A`, `x_B`, `precip_type`, `patch`, and `scene` arrays.
+- The documented patch shape is `128 x 128 x 4` for the paired INSAT inputs.
+
+This supports controlled agent tasks around dataset discovery, schema inspection, preprocessing review, parallax correction comparison, precipitation-type analysis, provenance, and scientific verification.
+
+## Supporting sources
+
+`Insat_data/Benchmark` contains 182 observed HDF5 products from the INSAT-3D/3DR L1C SGP and L2B CTP families. These should be used to verify variable names, geolocation, product metadata, and transformations rather than treating the derived `.npz` files as self-describing.
+
+`Insat_data/unet_patches/corrected/manifest.csv` provides patch-level quality fields including cloud fraction, shift statistics, ignored-label fraction, valid-label counts, and TIR change indicators. These are useful inputs for preprocessing and verification tasks.
+
+`PyGeoParallax-IN/datasets` contains three visible GPM Ku-band HDF5 files under the India 2022 monsoon collection. Their exact product metadata, checksums, and relationship to each INSAT scene must be recorded during dataset-catalog work.
+
+## Reproducibility rules
+
+- Treat all external paths as read-only.
+- Do not commit the data or generated model outputs to this repository.
+- Record checksums and relative file identifiers in each run manifest.
+- Keep the existing train/test split unchanged until leakage and scene overlap are independently reviewed.
+- Treat existing U-Net comparison JSON files as prior analysis artifacts, not benchmark ground truth.
+- Do not report scientific performance until reference procedures and baselines are reviewed.

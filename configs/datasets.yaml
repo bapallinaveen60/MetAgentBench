@@ -1,0 +1,53 @@
+profile_version: "0.1"
+status: observed_inventory_pending_scientific_review
+study: "Multi-agent satellite meteorological data analysis"
+
+sources:
+  - source_id: insat_unet_pairs
+    path: 'D:/Projects/@GeoVision/Insat_data/unet_colab/data'
+    role: primary_mvp_input
+    format: npz
+    observed_contents:
+      train: "5,082 patches; arrays x_A, x_B, precip_type, patch, scene"
+      test: "2,197 patches; arrays x_A, x_B, precip_type, patch, scene"
+      patch_shape: [128, 128, 4]
+    scientific_use: paired uncorrected and parallax-corrected INSAT inputs with GPM precipitation-type labels
+    restrictions: do_not_modify; do_not_commit_data
+
+  - source_id: insat_benchmark_products
+    path: 'D:/Projects/@GeoVision/Insat_data/Benchmark'
+    role: source_product_and_metadata_validation
+    format: hdf5
+    observed_contents:
+      file_count: 182
+      product_families: [3RIMG_L1C_SGP, 3RIMG_L2B_CTP]
+      observed_variables: [IMG_TIR1, IMG_TIR2, IMG_WV, IMG_MIR, CTP, CTT, CSBT_Latitude, CSBT_Longitude]
+    scientific_use: provenance, variable semantics, and preprocessing verification
+    restrictions: do_not_modify; do_not_commit_data
+
+  - source_id: corrected_patch_collection
+    path: 'D:/Projects/@GeoVision/Insat_data/unet_patches/corrected'
+    role: preprocessing_and_data_fusion_evidence
+    format: npz_and_csv
+    observed_contents:
+      manifest: manifest.csv
+      patch_fields: [bt, fill_flag, shift_km, ignore]
+      patch_shape: [4, 128, 128]
+    scientific_use: parallax-shift, masking, patch-quality, and fusion tasks
+    restrictions: do_not_modify; do_not_commit_data
+
+  - source_id: gpm_pygeoparallax
+    path: 'D:/Projects/@GeoVision/PyGeoParallax-IN/datasets'
+    role: external_precipitation_reference_and_discovery_source
+    format: hdf5
+    observed_contents:
+      visible_file_count: 3
+      product_family: GPM_2AKu_India_2022_Monsoon
+    scientific_use: source discovery, collocation, and precipitation-label provenance checks
+    restrictions: do_not_modify; do_not_commit_data
+
+evaluation_policy:
+  split_policy: use_existing_train_test_only_until_independent_split_review
+  reference_answers: pending
+  existing_model_comparisons: evidence_to_review_not_ground_truth
+  required_provenance: [absolute_source_path, relative_file_identifier, checksum, product_metadata, transformation_log]
