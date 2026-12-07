@@ -34,6 +34,7 @@ scripts/validate_study_inputs.py  Input schema and manifest validation
 scripts/audit_labels.py      Label, mask, and patch-quality audit
 scripts/run_majority_baseline.py  Deterministic label-only baseline
 scripts/run_input_baselines.py  Deterministic x_A versus x_B baseline
+scripts/run_pilot_checks.py     Pilot manifest and automated checks
 tests/                     Contract tests
 ```
 

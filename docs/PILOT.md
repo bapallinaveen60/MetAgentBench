@@ -21,3 +21,13 @@ The first executable pilot contains five instances, one from each benchmark fami
 ## Acceptance gate
 
 The pilot is ready for agent execution when all declared input paths exist, automated checks pass, and a reviewer has approved the reference procedure for each instance. A successful run must preserve its trace and artifacts even when a check fails.
+
+## Harness
+
+Run the automated pilot checks with:
+
+```powershell
+py scripts/run_pilot_checks.py
+```
+
+Each instance writes `run.json`, `trace.jsonl`, and `review.json`. Large external files receive a deferred checksum status rather than being copied or silently hashed; directory inputs receive a metadata inventory. Human review remains pending until a reviewer completes `review.json`.
