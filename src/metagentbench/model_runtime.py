@@ -71,17 +71,21 @@ class OpenAIResponsesBackend:
 class OllamaChatBackend:
     """Ollama chat backend using the local HTTP API."""
 
-    def __init__(self, model: str, endpoint: str = "http://localhost:11434", opener: Any = urllib_request.urlopen):
+    def __init__(self, model: str, endpoint: str = "http://localhost:11434", max_tokens: int | None = None, opener: Any = urllib_request.urlopen):
         self.model = model
         self.endpoint = endpoint.rstrip("/")
+        self.max_tokens = max_tokens
         self.opener = opener
 
     def run(self, request: AgentRequest) -> AgentResponse:
         payload = {
             "model": self.model,
             "messages": [{"role": "user", "content": request.prompt}],
+            "think": False,
             "stream": False,
         }
+        if self.max_tokens is not None:
+            payload["options"] = {"num_predict": self.max_tokens, "temperature": 0}
         http_request = urllib_request.Request(
             f"{self.endpoint}/api/chat",
             data=json.dumps(payload).encode("utf-8"),
@@ -113,7 +117,8 @@ def create_backend(config: dict[str, Any]) -> AgentBackend:
         model = config.get("model")
         if not model or str(model).startswith("pending_"):
             raise RuntimeError("Choose a concrete Ollama model before enabling the runtime")
-        return OllamaChatBackend(model, config.get("endpoint", "http://localhost:11434"))
+        budget = config.get("budget", {})
+        return OllamaChatBackend(model, config.get("endpoint", "http://localhost:11434"), budget.get("max_tokens"))
     if config.get("provider") != "openai":
         raise NotImplementedError(f"No provider adapter is installed for {config.get('provider')!r}")
     model = config.get("model")

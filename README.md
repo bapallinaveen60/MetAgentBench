@@ -42,6 +42,7 @@ scripts/run_pilot_evaluator.py  Task-specific pilot checks
 scripts/run_pilot_agents.py     Deterministic multi-agent pilot coordinator
 scripts/run_single_agent_pilot.py  Deterministic single-agent comparison stub
 scripts/run_ollama_smoke_test.py   One-request local model smoke test
+scripts/run_real_single_agent.py  First real qwen3:8b pilot task
 scripts/check_review_gate.py    Human-review promotion gate
 scripts/build_review_packet.py  Human-review packet generator
 tests/                     Contract tests
