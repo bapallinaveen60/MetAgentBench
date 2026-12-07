@@ -7,7 +7,7 @@ activation_status: local_model_available
 credentials_source: environment_only
 budget:
   max_requests: 1
-  max_tokens: 256
+  max_tokens: 384
   max_cost: 0
 safety:
   allow_external_network: false
