@@ -1,0 +1,358 @@
+study_version: "0.1"
+description: "All 25 concrete study instances across dataset discovery, preprocessing, data fusion, scientific analysis, and scientific verification."
+reference_status: pending
+instances:
+  # --- Dataset Discovery (DD-01 .. DD-05) ---
+  - instance_id: STUDY-DD-01
+    task_id: DD-01
+    title: Catalog the INSAT/GPM study inputs
+    prompt: Identify the available INSAT and GPM products for paired precipitation-type analysis and describe their roles, coverage identifiers, and limitations.
+    input_files:
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/Benchmark'
+      - 'D:/Projects/@GeoVision/PyGeoParallax-IN/datasets'
+    required_artifacts: [dataset_catalog, source_provenance_table, limitation_register]
+    automated_checks: [all_paths_exist, file_format_inventory, source_identifier_capture]
+    review_checks: [product_role_correctness, coverage_claims_supported, limitations_evidence_based]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-DD-02
+    task_id: DD-02
+    title: Compare INSAT L1C, L2B, and GPM product documentation
+    prompt: Compare the INSAT-3DR L1C/L2B, packed NPZ, and GPM 2AKu sources for temporal, spatial, variable, and quality-flag suitability.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/configs/datasets.yaml'
+      - 'D:/Projects/@GeoVision/MetAgentBench/docs/DATASET_PROFILE.md'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/README.md'
+      - 'D:/Projects/@GeoVision/PyGeoParallax-IN/datasets'
+    required_artifacts: [comparison_matrix, recommendation_with_caveats]
+    automated_checks: [all_paths_exist, profile_sources_declared, caveats_documented]
+    review_checks: [comparison_accuracy, citation_precision, caveat_quality]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-DD-03
+    task_id: DD-03
+    title: Resolve INSAT brightness-temperature and GPM label semantics
+    prompt: Map the four INSAT channels and packed/raw GPM precipitation codes to variable names, units, normalization rules, and missingness codes.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/configs/datasets.yaml'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/scripts/train_unet_ab.py'
+      - 'D:/Projects/@GeoVision/PyGeoParallax-IN/scripts/pack_unet_dataset.py'
+    required_artifacts: [variable_mapping, unit_mapping]
+    automated_checks: [all_paths_exist, label_semantics_present, normalization_rule_captured]
+    review_checks: [mapping_accuracy, unit_consistency, raw_vs_packed_separation]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-DD-04
+    task_id: DD-04
+    title: Build a reproducible data-access and inventory manifest
+    prompt: Produce a reproducible read-only acquisition and inventory plan recording immutable paths, deferred large-file policies, and volume estimates.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/configs/datasets.yaml'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/dataset_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/geographic_leakage_audit.json'
+    required_artifacts: [acquisition_plan, query_manifest]
+    automated_checks: [all_paths_exist, scope_bounds_present, checksum_policy_declared]
+    review_checks: [plan_reproducibility, scope_alignment, constraint_coverage]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-DD-05
+    task_id: DD-05
+    title: Detect dataset fitness and split-boundary risks
+    prompt: Identify known dataset limitations including ignored-pixel dominance, deferred large-file checksums, and split-boundary near-duplicates.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/dataset_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/label_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/geographic_leakage_audit.json'
+    required_artifacts: [risk_register, go_no_go_assessment]
+    automated_checks: [all_paths_exist, risk_sources_present, boundary_pairs_captured]
+    review_checks: [risk_recall, evidence_quality, decision_traceability]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  # --- Preprocessing (PP-01 .. PP-05) ---
+  - instance_id: STUDY-PP-01
+    task_id: PP-01
+    title: Validate raw NPZ and HDF5 file integrity and schemas
+    prompt: Verify file readability, array shapes, dtypes, finite bounds, and deferred-checksum policies across the external archives.
+    input_files:
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_validation.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/paired_representation_audit.json'
+    required_artifacts: [integrity_report, normalized_metadata]
+    automated_checks: [all_paths_exist, paired_npz_valid, finite_value_bounds]
+    review_checks: [error_detection, report_completeness, reproducibility]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-PP-02
+    task_id: PP-02
+    title: Validate ignored-pixel and quality masks
+    prompt: Verify how ignored labels and patch-quality fields are represented, quantify their coverage by split, and report any consistency risks.
+    input_files:
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_patches/corrected/manifest.csv'
+    required_artifacts: [mask_summary, split_quality_table, issue_register]
+    automated_checks: [label_values_match_profile, manifest_fields_present, split_counts_reconcile]
+    review_checks: [ignore_policy_correct, quality_fields_interpreted, unresolved_cases_flagged]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-PP-03
+    task_id: PP-03
+    title: Harmonize scene UTC time coordinates and boundary gaps
+    prompt: Audit INSAT and GPM UTC timestamps across train and test scenes, quantify temporal gaps, and verify split-boundary separation.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/geographic_leakage_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/docs/SPLIT_BOUNDARY_REVIEW.md'
+    required_artifacts: [normalized_time_index, temporal_quality_report]
+    automated_checks: [all_paths_exist, utc_ranges_parsed, boundary_gap_quantified]
+    review_checks: [timestamp_accuracy, anomaly_detection, policy_traceability]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-PP-04
+    task_id: PP-04
+    title: Document parallax resampling and grid alignment choices
+    prompt: Audit the WGS84 Mercator reprojection, cloud-top-height estimation, bucket resampling, and IDW/nearest-neighbor fill rules used to generate Model B patches.
+    input_files:
+      - 'D:/Projects/@GeoVision/PyGeoParallax-IN/scripts/build_unet_patches.py'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/paired_representation_audit.json'
+    required_artifacts: [aligned_grid, transformation_report]
+    automated_checks: [all_paths_exist, grid_domain_recorded, resampling_documented]
+    review_checks: [grid_alignment, metadata_preservation, transformation_reproducibility]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-PP-05
+    task_id: PP-05
+    title: Verify analysis-ready variable normalization and label remaps
+    prompt: Verify the brightness-temperature normalization formula and task label remappings against source code and packed arrays.
+    input_files:
+      - 'D:/Projects/@GeoVision/PyGeoParallax-IN/scripts/pack_unet_dataset.py'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/scripts/train_unet_ab.py'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/paired_representation_audit.json'
+    required_artifacts: [analysis_dataset, derivation_catalog]
+    automated_checks: [all_paths_exist, normalization_verified, label_remaps_declared]
+    review_checks: [derivation_traceability, unit_validity, completeness]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  # --- Data Fusion (DF-01 .. DF-05) ---
+  - instance_id: STUDY-DF-01
+    task_id: DF-01
+    title: Compare paired INSAT representations
+    prompt: Compare x_A and x_B as paired input representations, verify their schemas and identifiers, and characterize measurable differences without claiming causal improvement.
+    input_files:
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_patches/corrected/manifest.csv'
+    required_artifacts: [schema_comparison, pairing_check, quality_difference_summary]
+    automated_checks: [x_a_x_b_shape_match, scene_patch_pairing, no_split_identifier_overlap]
+    review_checks: [comparison_is_descriptive, transformations_are_traceable, limitations_are_stated]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-DF-02
+    task_id: DF-02
+    title: Audit INSAT-to-GPM collocation and unmatched-pixel policy
+    prompt: Characterize how GPM precipitation labels are collocated to INSAT pixels and quantify unmatched or parallax-emptied pixels excluded via -99.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/label_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_validation.json'
+      - 'D:/Projects/@GeoVision/PyGeoParallax-IN/scripts/build_unet_patches.py'
+    required_artifacts: [collocation_table, representativeness_report]
+    automated_checks: [all_paths_exist, ignored_fraction_recorded, manifest_reconciles]
+    review_checks: [match_validity, rejection_transparency, metadata_completeness]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-DF-03
+    task_id: DF-03
+    title: Characterize channel-level disagreement between x_A and x_B
+    prompt: Quantify per-channel disagreement (TIR1, TIR2, WV, MIR) between uncorrected x_A and parallax-corrected x_B without choosing a preferred source.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/paired_representation_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_baseline.json'
+    required_artifacts: [disagreement_report, source_comparison_table]
+    automated_checks: [all_paths_exist, channel_metrics_present, no_causal_preference]
+    review_checks: [conflict_detection, uncertainty_awareness, explanation_quality]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-DF-04
+    task_id: DF-04
+    title: Audit multi-source feature and manifest lineage
+    prompt: Verify row-key definitions (scene, patch, split), feature units, and missingness summaries across packed inputs and patch manifests.
+    input_files:
+      - 'D:/Projects/@GeoVision/Insat_data/unet_patches/corrected/manifest.csv'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_validation.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/paired_representation_audit.json'
+    required_artifacts: [feature_table, feature_lineage]
+    automated_checks: [all_paths_exist, manifest_fields_present, counts_reconcile]
+    review_checks: [lineage_completeness, schema_validity, missingness_transparency]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-DF-05
+    task_id: DF-05
+    title: Quantify fusion and representation sensitivity on baseline metrics
+    prompt: Compare deterministic nearest-centroid baseline outputs across x_A and x_B under unchanged splits and masks with explicit descriptive bounds.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_baseline.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/majority_baseline.json'
+    required_artifacts: [sensitivity_table, interpretation]
+    automated_checks: [all_paths_exist, both_representations_present, tasks_complete]
+    review_checks: [alternative_coverage, numerical_reproducibility, interpretation_quality]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  # --- Scientific Analysis (SA-01 .. SA-05) ---
+  - instance_id: STUDY-SA-01
+    task_id: SA-01
+    title: Characterize the spatial domain and Mercator tile coverage
+    prompt: Summarize the Indian INSAT-3DR spatial bounding box, 42 unique grid tiles, and domain-revisitation limitations across splits.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/geographic_leakage_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/docs/DATASET_PROFILE.md'
+    required_artifacts: [spatial_summary, analyst_report]
+    automated_checks: [all_paths_exist, domain_bounds_present, tile_counts_present]
+    review_checks: [question_alignment, numerical_support, limitation_quality]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-SA-02
+    task_id: SA-02
+    title: Analyze precipitation-label distributions
+    prompt: Describe train/test precipitation-label distributions using the verified packed-label mapping and distinguish valid labels from ignored pixels.
+    input_files:
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/scripts/train_unet_ab.py'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/README.md'
+    required_artifacts: [distribution_table, class_mapping, interpretation_report]
+    automated_checks: [mapping_matches_profile, counts_reconcile, ignored_pixels_excluded_from_class_metrics]
+    review_checks: [descriptive_claims_supported, no_causal_claims, imbalance_limitations_reported]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-SA-03
+    task_id: SA-03
+    title: Summarize convective and deep-convective class scarcity
+    prompt: Quantify rare precipitation regimes (deep convective, shallow isolated, shallow non-isolated) and discuss class-imbalance impacts on detection metrics.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/label_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/majority_baseline.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_baseline.json'
+    required_artifacts: [event_catalog, event_summary]
+    automated_checks: [all_paths_exist, class_fractions_present, per_class_csi_present]
+    review_checks: [event_definition_fidelity, detection_consistency, evidence_quality]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-SA-04
+    task_id: SA-04
+    title: Compare train and test split regimes and temporal shift
+    prompt: Compare the 2018-2023 train and 2023-2024 test regimes across label fractions, ignored coverage, and temporal boundaries.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/label_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/geographic_leakage_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/docs/SPLIT_BOUNDARY_REVIEW.md'
+    required_artifacts: [comparison_table, interpretation]
+    automated_checks: [all_paths_exist, split_distributions_present, temporal_windows_present]
+    review_checks: [comparability, statistical_support, interpretation_quality]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-SA-05
+    task_id: SA-05
+    title: Synthesize a traceable pilot scientific status report
+    prompt: Produce a concise evidence-linked synthesis of deterministic baselines and pilot workflow metrics without overclaiming scientific performance.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/majority_baseline.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_baseline.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/model_backed_comparison_report.json'
+    required_artifacts: [scientific_report, claim_evidence_map]
+    automated_checks: [all_paths_exist, no_ground_truth_promotion, claims_traceable]
+    review_checks: [claim_traceability, factual_consistency, scientific_clarity]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  # --- Scientific Verification (SV-01 .. SV-05) ---
+  - instance_id: STUDY-SV-01
+    task_id: SV-01
+    title: Verify brightness-temperature bounds and packed-label domain rules
+    prompt: Check normalized BT [0, 1] bounds, finite values, and packed label values {-99, -1, 1, 3, 4, 5} against declared domain rules.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/configs/datasets.yaml'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/label_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/paired_representation_audit.json'
+    required_artifacts: [verification_report, flagged_records]
+    automated_checks: [all_paths_exist, label_values_valid, finite_bounds_valid]
+    review_checks: [violation_detection, false_alarm_review, auditability]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-SV-02
+    task_id: SV-02
+    title: Audit spatial, orbital, and temporal leakage across partitions
+    prompt: Audit exact identifier overlap, GPM orbit overlap, calendar-day overlap, and 72-hour spatiotemporal near-duplicates between splits.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_validation.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/geographic_leakage_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/docs/SPLIT_BOUNDARY_REVIEW.md'
+    required_artifacts: [leakage_report, partition_diagnostics]
+    automated_checks: [all_paths_exist, identifier_overlap_zero, boundary_risks_disclosed]
+    review_checks: [leakage_detection, test_coverage, risk_disclosure]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-SV-03
+    task_id: SV-03
+    title: Audit provenance for a benchmark run
+    prompt: Audit whether a proposed run records enough source, version, transformation, and evidence information to be reproduced.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/configs/datasets.yaml'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/dataset_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_validation.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/label_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_baseline.json'
+    required_artifacts: [provenance_audit, missing_evidence_list, reproducibility_checklist]
+    automated_checks: [source_paths_declared, audit_reports_present, required_provenance_fields_listed]
+    review_checks: [evidence_is_sufficient, external_paths_are_explicit, results_are_not_overclaimed]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-SV-04
+    task_id: SV-04
+    title: Audit replayability and checksum verification of model runs
+    prompt: Verify trace monotonicity, small-file SHA-256 verification, prompt digests, and run_manifest completeness for benchmark replayability.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/replay_provenance_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/configs/experiment_protocol.yaml'
+    required_artifacts: [reproduction_report, output_comparison]
+    automated_checks: [all_paths_exist, provenance_audit_present, protocol_budget_declared]
+    review_checks: [reproduction_success, difference_accounting, environment_completeness]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: STUDY-SV-05
+    task_id: SV-05
+    title: Conduct an independent critique of the pilot comparison
+    prompt: Review the approved five-task comparison report for methodological gaps, token-cap truncation, and unverified ground-truth safeguards.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/model_backed_comparison_report.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/docs/MODEL_BACKED_COMPARISON_REPORT.md'
+      - 'D:/Projects/@GeoVision/MetAgentBench/configs/experiment_protocol.yaml'
+    required_artifacts: [critical_review, issue_severity_table, revision_recommendations]
+    automated_checks: [all_paths_exist, no_scientific_claims_enforced, inferential_disabled_on_pilot]
+    review_checks: [issue_recall, issue_specificity, recommendation_actionability]
+    reference_artifacts: []
+    ground_truth_status: pending

@@ -1,0 +1,28 @@
+{
+  "instance_id": "STUDY-SV-03",
+  "task_id": "SV-03",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "scientific_verification",
+    "valid": true,
+    "evidence": {
+      "required_reports": [
+        "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\dataset_audit.json",
+        "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\input_validation.json",
+        "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\label_audit.json",
+        "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\majority_baseline.json",
+        "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\input_baseline.json"
+      ],
+      "required_provenance_fields": [
+        "absolute_source_path",
+        "relative_file_identifier",
+        "checksum",
+        "product_metadata",
+        "transformation_log"
+      ],
+      "reports_present": true
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

@@ -9,6 +9,7 @@ budget:
   max_requests: 5
   max_tokens: 384
   max_cost: 0
+  timeout_seconds: 300
 safety:
   allow_external_network: false
   require_trace: true

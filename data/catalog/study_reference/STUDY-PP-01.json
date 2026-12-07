@@ -1,0 +1,72 @@
+{
+  "instance_id": "STUDY-PP-01",
+  "task_id": "PP-01",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "preprocessing:PP-01",
+    "valid": true,
+    "evidence": {
+      "inputs": [
+        {
+          "path": "D:\\Projects\\@GeoVision\\Insat_data\\unet_colab\\data\\train.npz",
+          "exists": true,
+          "kind": "file",
+          "bytes": 1420135644,
+          "format": ".npz",
+          "sha256": null,
+          "checksum_status": "deferred_large_file"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\Insat_data\\unet_colab\\data\\test.npz",
+          "exists": true,
+          "kind": "file",
+          "bytes": 613939704,
+          "format": ".npz",
+          "sha256": null,
+          "checksum_status": "deferred_large_file"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\input_validation.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 1137817,
+          "format": ".json",
+          "sha256": "a369734b9b0796030f192c442ce52846b6c9bccc1b612c22ccd2904e9796ae42"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\paired_representation_audit.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 6736,
+          "format": ".json",
+          "sha256": "3efa356a6e4b990bfae05a4d3171d769b1bd0829f7bf1e0f9da63056b71fbcef"
+        }
+      ],
+      "paired_representation_valid": true,
+      "temporal_summary": {
+        "train_scene_count": 823,
+        "test_scene_count": 347,
+        "train_unparsed_scenes": 0,
+        "test_unparsed_scenes": 0,
+        "train_utc_range": [
+          "2018-06-01T00:45:00+00:00",
+          "2023-08-31T04:45:00+00:00"
+        ],
+        "test_utc_range": [
+          "2023-09-01T03:45:00+00:00",
+          "2024-09-30T09:15:00+00:00"
+        ],
+        "min_train_test_time_gap_hours": 23.0
+      },
+      "domain_bounds": {
+        "patch_geo_count": 5082,
+        "lat_min": 7.5043,
+        "lat_max": 36.9975,
+        "lon_min": 68.0105,
+        "lon_max": 95.5733
+      }
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

@@ -1,0 +1,234 @@
+{
+  "generated_at": "2026-12-07T18:58:22.890018+00:00",
+  "audit_type": "geographic_and_temporal_near_duplicate_leakage_review",
+  "near_time_threshold_hours": 72.0,
+  "split_temporal_summary": {
+    "train_scene_count": 823,
+    "test_scene_count": 347,
+    "train_unparsed_scenes": 0,
+    "test_unparsed_scenes": 0,
+    "train_utc_range": [
+      "2018-06-01T00:45:00+00:00",
+      "2023-08-31T04:45:00+00:00"
+    ],
+    "test_utc_range": [
+      "2023-09-01T03:45:00+00:00",
+      "2024-09-30T09:15:00+00:00"
+    ],
+    "min_train_test_time_gap_hours": 23.0
+  },
+  "overlap_checks": {
+    "scene_overlap_count": 0,
+    "patch_overlap_count": 0,
+    "gpm_orbit_overlap_count": 0,
+    "insat_calendar_date_overlap_count": 0,
+    "near_time_scene_pair_count": 11,
+    "near_time_scene_pairs": [
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S043651-E060921.053976.V07B_3RIMG_29AUG2023_0445_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S033241-E050511.054022.V07B_3RIMG_01SEP2023_0345_L1C_SGP_V01R00",
+        "train_utc": "2023-08-29T04:45:00+00:00",
+        "test_utc": "2023-09-01T03:45:00+00:00",
+        "time_gap_hours": 71.0
+      },
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S135159-E152429.053982.V07B_3RIMG_29AUG2023_1445_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S033241-E050511.054022.V07B_3RIMG_01SEP2023_0345_L1C_SGP_V01R00",
+        "train_utc": "2023-08-29T14:45:00+00:00",
+        "test_utc": "2023-09-01T03:45:00+00:00",
+        "time_gap_hours": 61.0
+      },
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S135159-E152429.053982.V07B_3RIMG_29AUG2023_1445_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S050512-E063742.054023.V07B_3RIMG_01SEP2023_0515_L1C_SGP_V01R00",
+        "train_utc": "2023-08-29T14:45:00+00:00",
+        "test_utc": "2023-09-01T05:15:00+00:00",
+        "time_gap_hours": 62.5
+      },
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S152430-E165701.053983.V07B_3RIMG_29AUG2023_1615_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S033241-E050511.054022.V07B_3RIMG_01SEP2023_0345_L1C_SGP_V01R00",
+        "train_utc": "2023-08-29T16:15:00+00:00",
+        "test_utc": "2023-09-01T03:45:00+00:00",
+        "time_gap_hours": 59.5
+      },
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S152430-E165701.053983.V07B_3RIMG_29AUG2023_1615_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S050512-E063742.054023.V07B_3RIMG_01SEP2023_0515_L1C_SGP_V01R00",
+        "train_utc": "2023-08-29T16:15:00+00:00",
+        "test_utc": "2023-09-01T05:15:00+00:00",
+        "time_gap_hours": 61.0
+      },
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S152430-E165701.053983.V07B_3RIMG_29AUG2023_1615_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S142017-E155247.054029.V07B_3RIMG_01SEP2023_1515_L1C_SGP_V01R00",
+        "train_utc": "2023-08-29T16:15:00+00:00",
+        "test_utc": "2023-09-01T15:15:00+00:00",
+        "time_gap_hours": 71.0
+      },
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S033241-E050511.054022.V07B_3RIMG_01SEP2023_0345_L1C_SGP_V01R00",
+        "train_utc": "2023-08-31T04:45:00+00:00",
+        "test_utc": "2023-09-01T03:45:00+00:00",
+        "time_gap_hours": 23.0
+      },
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S050512-E063742.054023.V07B_3RIMG_01SEP2023_0515_L1C_SGP_V01R00",
+        "train_utc": "2023-08-31T04:45:00+00:00",
+        "test_utc": "2023-09-01T05:15:00+00:00",
+        "time_gap_hours": 24.5
+      },
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S142017-E155247.054029.V07B_3RIMG_01SEP2023_1515_L1C_SGP_V01R00",
+        "train_utc": "2023-08-31T04:45:00+00:00",
+        "test_utc": "2023-09-01T15:15:00+00:00",
+        "time_gap_hours": 34.5
+      },
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230902-S132757-E150027.054044.V07B_3RIMG_02SEP2023_1415_L1C_SGP_V01R00",
+        "train_utc": "2023-08-31T04:45:00+00:00",
+        "test_utc": "2023-09-02T14:15:00+00:00",
+        "time_gap_hours": 57.5
+      },
+      {
+        "train_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00",
+        "test_scene": "matched_data_2A.GPM.Ku.V9-20230112.20230903-S032031-E045301.054053.V07B_3RIMG_03SEP2023_0345_L1C_SGP_V01R00",
+        "train_utc": "2023-08-31T04:45:00+00:00",
+        "test_utc": "2023-09-03T03:45:00+00:00",
+        "time_gap_hours": 71.0
+      }
+    ]
+  },
+  "geospatial_checks": {
+    "geospatial_source_available": true,
+    "train_domain": {
+      "patch_geo_count": 5082,
+      "lat_min": 7.5043,
+      "lat_max": 36.9975,
+      "lon_min": 68.0105,
+      "lon_max": 95.5733
+    },
+    "test_domain": {
+      "patch_geo_count": 2197,
+      "lat_min": 7.5043,
+      "lat_max": 36.9975,
+      "lon_min": 68.0105,
+      "lon_max": 95.5733
+    },
+    "train_unique_grid_tiles": 42,
+    "test_unique_grid_tiles": 42,
+    "shared_geostationary_grid_tiles_across_years": 42,
+    "near_distance_threshold_km": 100.0,
+    "spatiotemporal_near_duplicate_count": 17,
+    "spatiotemporal_near_duplicates": [
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S043651-E060921.053976.V07B_3RIMG_29AUG2023_0445_L1C_SGP_V01R00_patch_1100.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S033241-E050511.054022.V07B_3RIMG_01SEP2023_0345_L1C_SGP_V01R00_patch_1122.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S043651-E060921.053976.V07B_3RIMG_29AUG2023_0445_L1C_SGP_V01R00_patch_1102.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S033241-E050511.054022.V07B_3RIMG_01SEP2023_0345_L1C_SGP_V01R00_patch_1123.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S043651-E060921.053976.V07B_3RIMG_29AUG2023_0445_L1C_SGP_V01R00_patch_1103.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S033241-E050511.054022.V07B_3RIMG_01SEP2023_0345_L1C_SGP_V01R00_patch_1124.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S043651-E060921.053976.V07B_3RIMG_29AUG2023_0445_L1C_SGP_V01R00_patch_1104.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S033241-E050511.054022.V07B_3RIMG_01SEP2023_0345_L1C_SGP_V01R00_patch_1125.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S152430-E165701.053983.V07B_3RIMG_29AUG2023_1615_L1C_SGP_V01R00_patch_1115.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S033241-E050511.054022.V07B_3RIMG_01SEP2023_0345_L1C_SGP_V01R00_patch_1124.npz",
+        "time_gap_hours": 59.5,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S152430-E165701.053983.V07B_3RIMG_29AUG2023_1615_L1C_SGP_V01R00_patch_1107.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S142017-E155247.054029.V07B_3RIMG_01SEP2023_1515_L1C_SGP_V01R00_patch_1130.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S152430-E165701.053983.V07B_3RIMG_29AUG2023_1615_L1C_SGP_V01R00_patch_1108.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S142017-E155247.054029.V07B_3RIMG_01SEP2023_1515_L1C_SGP_V01R00_patch_1132.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S152430-E165701.053983.V07B_3RIMG_29AUG2023_1615_L1C_SGP_V01R00_patch_1109.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S142017-E155247.054029.V07B_3RIMG_01SEP2023_1515_L1C_SGP_V01R00_patch_1134.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S152430-E165701.053983.V07B_3RIMG_29AUG2023_1615_L1C_SGP_V01R00_patch_1112.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S142017-E155247.054029.V07B_3RIMG_01SEP2023_1515_L1C_SGP_V01R00_patch_1137.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S152430-E165701.053983.V07B_3RIMG_29AUG2023_1615_L1C_SGP_V01R00_patch_1113.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S142017-E155247.054029.V07B_3RIMG_01SEP2023_1515_L1C_SGP_V01R00_patch_1138.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230829-S152430-E165701.053983.V07B_3RIMG_29AUG2023_1615_L1C_SGP_V01R00_patch_1115.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230901-S142017-E155247.054029.V07B_3RIMG_01SEP2023_1515_L1C_SGP_V01R00_patch_1140.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00_patch_1118.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230902-S132757-E150027.054044.V07B_3RIMG_02SEP2023_1415_L1C_SGP_V01R00_patch_1147.npz",
+        "time_gap_hours": 57.5,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00_patch_1119.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230902-S132757-E150027.054044.V07B_3RIMG_02SEP2023_1415_L1C_SGP_V01R00_patch_1148.npz",
+        "time_gap_hours": 57.5,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00_patch_1117.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230903-S032031-E045301.054053.V07B_3RIMG_03SEP2023_0345_L1C_SGP_V01R00_patch_1152.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00_patch_1118.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230903-S032031-E045301.054053.V07B_3RIMG_03SEP2023_0345_L1C_SGP_V01R00_patch_1153.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00_patch_1120.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230903-S032031-E045301.054053.V07B_3RIMG_03SEP2023_0345_L1C_SGP_V01R00_patch_1155.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      },
+      {
+        "train_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230831-S042458-E055728.054007.V07B_3RIMG_31AUG2023_0445_L1C_SGP_V01R00_patch_1121.npz",
+        "test_patch": "matched_data_2A.GPM.Ku.V9-20230112.20230903-S032031-E045301.054053.V07B_3RIMG_03SEP2023_0345_L1C_SGP_V01R00_patch_1158.npz",
+        "time_gap_hours": 71.0,
+        "center_distance_km": 0.0
+      }
+    ]
+  },
+  "status": "near_duplicate_or_split_leakage_detected",
+  "valid": false
+}

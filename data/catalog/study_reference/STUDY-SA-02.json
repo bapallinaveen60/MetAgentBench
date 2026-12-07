@@ -1,0 +1,41 @@
+{
+  "instance_id": "STUDY-SA-02",
+  "task_id": "SA-02",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "scientific_analysis",
+    "valid": true,
+    "evidence": {
+      "class_distribution": {
+        "-1": {
+          "train_fraction": 0.8889376987096449,
+          "test_fraction": 0.891858751794785
+        },
+        "1": {
+          "train_fraction": 0.07625772994234718,
+          "test_fraction": 0.07340054714421393
+        },
+        "3": {
+          "train_fraction": 0.015425081526973822,
+          "test_fraction": 0.01555783045892171
+        },
+        "4": {
+          "train_fraction": 0.0047759773316847515,
+          "test_fraction": 0.004709831858505825
+        },
+        "5": {
+          "train_fraction": 0.014603512489349381,
+          "test_fraction": 0.014473038743573531
+        }
+      },
+      "majority_baseline_tasks": [
+        "fourclass",
+        "rain",
+        "stratconv"
+      ],
+      "interpretation": "lower_bound_reference_only; no input features or agent reasoning used"
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

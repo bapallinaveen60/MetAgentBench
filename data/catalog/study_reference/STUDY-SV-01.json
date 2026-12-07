@@ -1,0 +1,41 @@
+{
+  "instance_id": "STUDY-SV-01",
+  "task_id": "SV-01",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "scientific_verification:SV-01",
+    "valid": true,
+    "evidence": {
+      "inputs": [
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\configs\\datasets.yaml",
+          "exists": true,
+          "kind": "file",
+          "bytes": 4116,
+          "format": ".yaml",
+          "sha256": "1737919cfb8c32bf67a532ae025fd05de5b5c4afa5bf8542e082ee18b7dd0b2c"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\label_audit.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 4852,
+          "format": ".json",
+          "sha256": "2d0170ff3d5c7947b863b1f8c99470176e4a2cea7b849cca15f9838e4f5e137c"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\paired_representation_audit.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 6736,
+          "format": ".json",
+          "sha256": "3efa356a6e4b990bfae05a4d3171d769b1bd0829f7bf1e0f9da63056b71fbcef"
+        }
+      ],
+      "paired_audit_valid": true,
+      "label_audit_valid": true
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

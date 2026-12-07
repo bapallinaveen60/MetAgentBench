@@ -1,0 +1,14 @@
+{
+  "instance_id": "STUDY-SA-05",
+  "status": "pending",
+  "review_checks": {
+    "claim_traceability": null,
+    "factual_consistency": null,
+    "scientific_clarity": null
+  },
+  "reviewer": null,
+  "reviewed_at": null,
+  "notes": [],
+  "promotion_status": "blocked_pending_human_review",
+  "created_at": "2026-12-07T19:09:06.321076+00:00"
+}

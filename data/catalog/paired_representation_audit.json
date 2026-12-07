@@ -1,0 +1,188 @@
+{
+  "generated_at": "2026-12-07T18:59:00.381859+00:00",
+  "audit_type": "x_a_x_b_transformation_and_pixel_equivalence_verification",
+  "splits": {
+    "train": {
+      "path": "D:\\Projects\\@GeoVision\\Insat_data\\unet_colab\\data\\train.npz",
+      "patch_count": 5082,
+      "shape": [
+        5082,
+        128,
+        128,
+        4
+      ],
+      "dtype_x_a": "float16",
+      "dtype_x_b": "float16",
+      "nan_count_x_a": 0,
+      "nan_count_x_b": 0,
+      "inf_count_x_a": 0,
+      "inf_count_x_b": 0,
+      "range_x_a": [
+        0.0,
+        1.0
+      ],
+      "range_x_b": [
+        0.0,
+        1.0
+      ],
+      "identical_patch_count": 106,
+      "overall_exact_equality_fraction": 0.5780828146425958,
+      "overall_mae_norm": 0.011439883150160313,
+      "overall_mae_kelvin_approx": 1.715982437133789,
+      "overall_max_abs_diff_norm": 1.0,
+      "valid_pixel_count": 27066502,
+      "ignored_pixel_count": 56196986,
+      "valid_pixel_exact_equality_fraction": 0.5963020267635618,
+      "ignored_pixel_exact_equality_fraction": 0.5693077828052914,
+      "per_channel": {
+        "TIR1": {
+          "exact_equality_fraction": 0.5606830571402438,
+          "changed_gt_1e3_fraction": 0.4365768342541691,
+          "changed_gt_1K_fraction": 0.3394093459068157,
+          "mae_norm": 0.012319772504270077,
+          "mae_kelvin_approx": 1.8479658365249634,
+          "rmse_norm": 0.02972346544265747,
+          "max_abs_diff_norm": 0.962890625,
+          "pearson_correlation": 0.986007
+        },
+        "TIR2": {
+          "exact_equality_fraction": 0.5604365625422755,
+          "changed_gt_1e3_fraction": 0.4379688489629452,
+          "changed_gt_1K_fraction": 0.33723846639718,
+          "mae_norm": 0.011742617003619671,
+          "mae_kelvin_approx": 1.761392593383789,
+          "rmse_norm": 0.028207777068018913,
+          "max_abs_diff_norm": 1.0,
+          "pearson_correlation": 0.986735
+        },
+        "WV": {
+          "exact_equality_fraction": 0.6242478936265557,
+          "changed_gt_1e3_fraction": 0.3664076143435163,
+          "changed_gt_1K_fraction": 0.16911221638949356,
+          "mae_norm": 0.004038882441818714,
+          "mae_kelvin_approx": 0.6058323383331299,
+          "rmse_norm": 0.01130653079599142,
+          "max_abs_diff_norm": 0.8515625,
+          "pearson_correlation": 0.988787
+        },
+        "MIR": {
+          "exact_equality_fraction": 0.5669637452613083,
+          "changed_gt_1e3_fraction": 0.4308489454585424,
+          "changed_gt_1K_fraction": 0.372739369265914,
+          "mae_norm": 0.017658261582255363,
+          "mae_kelvin_approx": 2.6487393379211426,
+          "rmse_norm": 0.04748135432600975,
+          "max_abs_diff_norm": 1.0,
+          "pearson_correlation": 0.95278
+        }
+      }
+    },
+    "test": {
+      "path": "D:\\Projects\\@GeoVision\\Insat_data\\unet_colab\\data\\test.npz",
+      "patch_count": 2197,
+      "shape": [
+        2197,
+        128,
+        128,
+        4
+      ],
+      "dtype_x_a": "float16",
+      "dtype_x_b": "float16",
+      "nan_count_x_a": 0,
+      "nan_count_x_b": 0,
+      "inf_count_x_a": 0,
+      "inf_count_x_b": 0,
+      "range_x_a": [
+        0.0,
+        1.0
+      ],
+      "range_x_b": [
+        0.0,
+        1.0
+      ],
+      "identical_patch_count": 37,
+      "overall_exact_equality_fraction": 0.5804643591914223,
+      "overall_mae_norm": 0.011318868026137352,
+      "overall_mae_kelvin_approx": 1.6978302001953125,
+      "overall_max_abs_diff_norm": 0.94384765625,
+      "valid_pixel_count": 12277933,
+      "ignored_pixel_count": 23717715,
+      "valid_pixel_exact_equality_fraction": 0.6026520913577228,
+      "ignored_pixel_exact_equality_fraction": 0.5689784513390097,
+      "per_channel": {
+        "TIR1": {
+          "exact_equality_fraction": 0.5640674950482902,
+          "changed_gt_1e3_fraction": 0.43357649791441455,
+          "changed_gt_1K_fraction": 0.33947873365135695,
+          "mae_norm": 0.012398323975503445,
+          "mae_kelvin_approx": 1.8597486019134521,
+          "rmse_norm": 0.02991723269224167,
+          "max_abs_diff_norm": 0.7578125,
+          "pearson_correlation": 0.985952
+        },
+        "TIR2": {
+          "exact_equality_fraction": 0.5636372485918297,
+          "changed_gt_1e3_fraction": 0.4348910179363905,
+          "changed_gt_1K_fraction": 0.3371576197211396,
+          "mae_norm": 0.011799930594861507,
+          "mae_kelvin_approx": 1.7699896097183228,
+          "rmse_norm": 0.02832641825079918,
+          "max_abs_diff_norm": 0.771484375,
+          "pearson_correlation": 0.986702
+        },
+        "WV": {
+          "exact_equality_fraction": 0.62652426760035,
+          "changed_gt_1e3_fraction": 0.36405745494566455,
+          "changed_gt_1K_fraction": 0.16956863785310936,
+          "mae_norm": 0.003991509787738323,
+          "mae_kelvin_approx": 0.5987264513969421,
+          "rmse_norm": 0.01109208632260561,
+          "max_abs_diff_norm": 0.448486328125,
+          "pearson_correlation": 0.989192
+        },
+        "MIR": {
+          "exact_equality_fraction": 0.5676284255252191,
+          "changed_gt_1e3_fraction": 0.4301934222714924,
+          "changed_gt_1K_fraction": 0.3720259738066113,
+          "mae_norm": 0.017085706815123558,
+          "mae_kelvin_approx": 2.5628559589385986,
+          "rmse_norm": 0.04544442519545555,
+          "max_abs_diff_norm": 0.94384765625,
+          "pearson_correlation": 0.952177
+        }
+      }
+    }
+  },
+  "source_transformation_check": {
+    "train": {
+      "sampled": 50,
+      "x_a_max_abs_diff_vs_source_bt": 0.0,
+      "x_b_max_abs_diff_vs_source_bt": 0.0,
+      "label_mask_mismatches": 0,
+      "ignore_mask_mismatches": 0,
+      "valid": true
+    },
+    "test": {
+      "sampled": 50,
+      "x_a_max_abs_diff_vs_source_bt": 0.0,
+      "x_b_max_abs_diff_vs_source_bt": 0.0,
+      "label_mask_mismatches": 0,
+      "ignore_mask_mismatches": 0,
+      "valid": true
+    },
+    "valid": true
+  },
+  "manifest_reconciliation": {
+    "manifest_train_rows": 5082,
+    "packed_train_patches": 5082,
+    "manifest_test_rows": 2197,
+    "packed_test_patches": 2197,
+    "manifest_train_net_valid_labels": 27066502,
+    "packed_train_valid_pixels": 27066502,
+    "manifest_test_net_valid_labels": 12277933,
+    "packed_test_valid_pixels": 12277933,
+    "counts_reconcile": true
+  },
+  "pixel_equivalence_finding": "x_A and x_B are verified distinct paired representations on the same (128, 128, 4) grid and shared -99 mask, matching the documented (bt - 180) / 150 float16 normalization.",
+  "valid": true
+}

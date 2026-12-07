@@ -1,0 +1,83 @@
+{
+  "instance_id": "STUDY-SA-04",
+  "task_id": "SA-04",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "scientific_analysis:SA-04",
+    "valid": true,
+    "evidence": {
+      "inputs": [
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\label_audit.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 4852,
+          "format": ".json",
+          "sha256": "2d0170ff3d5c7947b863b1f8c99470176e4a2cea7b849cca15f9838e4f5e137c"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\geographic_leakage_audit.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 12780,
+          "format": ".json",
+          "sha256": "d222b2e97eae5cb2f8ef1d8952c7bc1db6eb5243fda9681b65fab38d07a8c1aa"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\docs\\SPLIT_BOUNDARY_REVIEW.md",
+          "exists": true,
+          "kind": "file",
+          "bytes": 1941,
+          "format": ".md",
+          "sha256": "f14db12e5f4bb0335d53af05602f01fc46eeba9121b35ced35a16afe6caa13db"
+        }
+      ],
+      "class_distribution": {
+        "-1": {
+          "train_fraction": 0.8889376987096449,
+          "test_fraction": 0.891858751794785
+        },
+        "1": {
+          "train_fraction": 0.07625772994234718,
+          "test_fraction": 0.07340054714421393
+        },
+        "3": {
+          "train_fraction": 0.015425081526973822,
+          "test_fraction": 0.01555783045892171
+        },
+        "4": {
+          "train_fraction": 0.0047759773316847515,
+          "test_fraction": 0.004709831858505825
+        },
+        "5": {
+          "train_fraction": 0.014603512489349381,
+          "test_fraction": 0.014473038743573531
+        }
+      },
+      "temporal_summary": {
+        "train_scene_count": 823,
+        "test_scene_count": 347,
+        "train_unparsed_scenes": 0,
+        "test_unparsed_scenes": 0,
+        "train_utc_range": [
+          "2018-06-01T00:45:00+00:00",
+          "2023-08-31T04:45:00+00:00"
+        ],
+        "test_utc_range": [
+          "2023-09-01T03:45:00+00:00",
+          "2024-09-30T09:15:00+00:00"
+        ],
+        "min_train_test_time_gap_hours": 23.0
+      },
+      "domain": {
+        "patch_geo_count": 5082,
+        "lat_min": 7.5043,
+        "lat_max": 36.9975,
+        "lon_min": 68.0105,
+        "lon_max": 95.5733
+      }
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

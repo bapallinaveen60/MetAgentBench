@@ -32,7 +32,15 @@ The current NPZ label audit reports the same observed values in both splits: `-9
 
 The raw GPM reader in PyGeoParallax-IN uses a different code system (`0` no rain, `1` stratiform, `2` convective, `3` other, `-1` missing). The benchmark must keep raw-product codes separate from the packed labels used by the INSAT `.npz` files.
 
-The paired `x_A` and `x_B` arrays are schema-aligned with `precip_type`, but pixel-value equivalence has not yet been independently checked. Existing model comparison files remain prior analysis artifacts, not ground truth.
+The paired `x_A` and `x_B` arrays are schema-aligned with `precip_type` on the `(128, 128, 4)` grid and shared `-99` mask. Deterministic verification in [data/catalog/paired_representation_audit.json](../data/catalog/paired_representation_audit.json) confirms `0` NaNs/Infs, `[0.0, 1.0]` `float16` bounds, exact `0.0` error against `(bt - 180) / 150` source normalization across 50 sampled train and 50 sampled test patches, exact `manifest.csv` valid-label reconciliation (`27,066,502` train / `12,277,933` test pixels), and measurable parallax-correction differences (`57.81%` train / `58.05%` test exact pixel equality; `~1.72 K` / `~1.70 K` overall MAE). Existing model comparison files remain prior analysis artifacts, not ground truth.
+
+## Geographic scope, temporal windows, and leakage review
+
+The geographic and temporal audit in [data/catalog/geographic_leakage_audit.json](../data/catalog/geographic_leakage_audit.json) establishes:
+
+- **Geographic domain:** `lat=[7.5043, 36.9975]`, `lon=[68.0105, 95.5733]` across 42 fixed INSAT-3DR Mercator grid tiles shared across seasons/years in both splits.
+- **Temporal windows:** `train` spans `2018-06-01T00:45:00Z` to `2023-08-31T04:45:00Z` (`823` scenes); `test` spans `2023-09-01T03:45:00Z` to `2024-09-30T09:15:00Z` (`347` scenes).
+- **Split-boundary finding:** There are `0` exact scene, patch, GPM-orbit, or calendar-day overlaps, but the minimum train/test separation is `23.0 hours`, with `11` scene pairs within `72 hours` and `17` exact-tile (`0.0 km` center distance) patch pairs separated by `57.5–71.0 hours` across the Aug 29–Sep 3, 2023 boundary. The split remains unchanged pending human decision on whether to apply a `>72h` synoptic buffer.
 
 ## Deterministic baseline
 

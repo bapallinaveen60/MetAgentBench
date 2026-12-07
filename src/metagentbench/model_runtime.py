@@ -71,11 +71,19 @@ class OpenAIResponsesBackend:
 class OllamaChatBackend:
     """Ollama chat backend using the local HTTP API."""
 
-    def __init__(self, model: str, endpoint: str = "http://localhost:11434", max_tokens: int | None = None, opener: Any = urllib_request.urlopen):
+    def __init__(
+        self,
+        model: str,
+        endpoint: str = "http://localhost:11434",
+        max_tokens: int | None = None,
+        opener: Any = urllib_request.urlopen,
+        timeout_seconds: int = 120,
+    ):
         self.model = model
         self.endpoint = endpoint.rstrip("/")
         self.max_tokens = max_tokens
         self.opener = opener
+        self.timeout_seconds = timeout_seconds
 
     def run(self, request: AgentRequest) -> AgentResponse:
         payload = {
@@ -92,7 +100,7 @@ class OllamaChatBackend:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with self.opener(http_request, timeout=120) as response:
+        with self.opener(http_request, timeout=self.timeout_seconds) as response:
             data = json.loads(response.read().decode("utf-8"))
         return AgentResponse(
             text=data["message"]["content"],
@@ -118,7 +126,12 @@ def create_backend(config: dict[str, Any]) -> AgentBackend:
         if not model or str(model).startswith("pending_"):
             raise RuntimeError("Choose a concrete Ollama model before enabling the runtime")
         budget = config.get("budget", {})
-        return OllamaChatBackend(model, config.get("endpoint", "http://localhost:11434"), budget.get("max_tokens"))
+        return OllamaChatBackend(
+            model,
+            config.get("endpoint", "http://localhost:11434"),
+            budget.get("max_tokens"),
+            timeout_seconds=int(budget.get("timeout_seconds", 120)),
+        )
     if config.get("provider") != "openai":
         raise NotImplementedError(f"No provider adapter is installed for {config.get('provider')!r}")
     model = config.get("model")

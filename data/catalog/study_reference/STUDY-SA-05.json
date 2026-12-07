@@ -1,0 +1,85 @@
+{
+  "instance_id": "STUDY-SA-05",
+  "task_id": "SA-05",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "scientific_analysis:SA-05",
+    "valid": true,
+    "evidence": {
+      "inputs": [
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\majority_baseline.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 3573,
+          "format": ".json",
+          "sha256": "d1a7187078451b713bfb35dddfa8c0957d0f9ba564c5f54abeec8d536fd47f7b"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\input_baseline.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 10177,
+          "format": ".json",
+          "sha256": "932896bc8d805d309171a9dff8c7c5b737c89d32b61c4b5a8837b8fcf27627fc"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\model_backed_comparison_report.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 21438,
+          "format": ".json",
+          "sha256": "3e3e10c852759c99d66ffa3927f67790c42e840ec899e80a554969ba5d82c391"
+        }
+      ],
+      "class_distribution": {
+        "-1": {
+          "train_fraction": 0.8889376987096449,
+          "test_fraction": 0.891858751794785
+        },
+        "1": {
+          "train_fraction": 0.07625772994234718,
+          "test_fraction": 0.07340054714421393
+        },
+        "3": {
+          "train_fraction": 0.015425081526973822,
+          "test_fraction": 0.01555783045892171
+        },
+        "4": {
+          "train_fraction": 0.0047759773316847515,
+          "test_fraction": 0.004709831858505825
+        },
+        "5": {
+          "train_fraction": 0.014603512489349381,
+          "test_fraction": 0.014473038743573531
+        }
+      },
+      "temporal_summary": {
+        "train_scene_count": 823,
+        "test_scene_count": 347,
+        "train_unparsed_scenes": 0,
+        "test_unparsed_scenes": 0,
+        "train_utc_range": [
+          "2018-06-01T00:45:00+00:00",
+          "2023-08-31T04:45:00+00:00"
+        ],
+        "test_utc_range": [
+          "2023-09-01T03:45:00+00:00",
+          "2024-09-30T09:15:00+00:00"
+        ],
+        "min_train_test_time_gap_hours": 23.0
+      },
+      "domain": {
+        "patch_geo_count": 5082,
+        "lat_min": 7.5043,
+        "lat_max": 36.9975,
+        "lon_min": 68.0105,
+        "lon_max": 95.5733
+      },
+      "pilot_report_status": "descriptive_pilot_comparison_no_scientific_claims",
+      "scientific_validity_claimed": false
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

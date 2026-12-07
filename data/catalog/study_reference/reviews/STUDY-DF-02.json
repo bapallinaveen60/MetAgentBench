@@ -1,0 +1,14 @@
+{
+  "instance_id": "STUDY-DF-02",
+  "status": "pending",
+  "review_checks": {
+    "match_validity": null,
+    "rejection_transparency": null,
+    "metadata_completeness": null
+  },
+  "reviewer": null,
+  "reviewed_at": null,
+  "notes": [],
+  "promotion_status": "blocked_pending_human_review",
+  "created_at": "2026-12-07T19:09:06.293841+00:00"
+}

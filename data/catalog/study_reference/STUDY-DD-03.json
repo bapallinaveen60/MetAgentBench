@@ -1,0 +1,70 @@
+{
+  "instance_id": "STUDY-DD-03",
+  "task_id": "DD-03",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "dataset_discovery:DD-03",
+    "valid": true,
+    "evidence": {
+      "inputs": [
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\configs\\datasets.yaml",
+          "exists": true,
+          "kind": "file",
+          "bytes": 4116,
+          "format": ".yaml",
+          "sha256": "1737919cfb8c32bf67a532ae025fd05de5b5c4afa5bf8542e082ee18b7dd0b2c"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\Insat_data\\unet_colab\\scripts\\train_unet_ab.py",
+          "exists": true,
+          "kind": "file",
+          "bytes": 13534,
+          "format": ".py",
+          "sha256": "69015bc4d9e6a668f1be63c63c050e360c7e0fd5fd31861fa5097fe15b0b7667"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\PyGeoParallax-IN\\scripts\\pack_unet_dataset.py",
+          "exists": true,
+          "kind": "file",
+          "bytes": 2727,
+          "format": ".py",
+          "sha256": "ec447147395ce716a1c51b160303681c432a308ab7c3be58f0a5aa7870a2c3af"
+        }
+      ],
+      "source_ids": [
+        "insat_unet_pairs",
+        "insat_benchmark_products",
+        "corrected_patch_collection",
+        "gpm_pygeoparallax"
+      ],
+      "geographic_scope": {
+        "domain_name": "India_INSAT_3DR_Mercator_grid",
+        "lat_range": [
+          7.5043,
+          36.9975
+        ],
+        "lon_range": [
+          68.0105,
+          95.5733
+        ],
+        "unique_grid_tiles": 42,
+        "audit_report": "data/catalog/geographic_leakage_audit.json"
+      },
+      "temporal_windows": {
+        "train_utc": [
+          "2018-06-01T00:45:00+00:00",
+          "2023-08-31T04:45:00+00:00"
+        ],
+        "test_utc": [
+          "2023-09-01T03:45:00+00:00",
+          "2024-09-30T09:15:00+00:00"
+        ],
+        "min_train_test_gap_hours": 23.0,
+        "split_boundary_review_note": "0 exact scene/patch/orbit/date overlaps; 11 scene pairs within 72h and 17 exact-tile pairs within 57.5-71.0h across Aug 29-Sep 3, 2023 pending split-buffer decision."
+      }
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

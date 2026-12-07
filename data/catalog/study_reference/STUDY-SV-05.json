@@ -1,0 +1,42 @@
+{
+  "instance_id": "STUDY-SV-05",
+  "task_id": "SV-05",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "scientific_verification:SV-05",
+    "valid": true,
+    "evidence": {
+      "inputs": [
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\model_backed_comparison_report.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 21438,
+          "format": ".json",
+          "sha256": "3e3e10c852759c99d66ffa3927f67790c42e840ec899e80a554969ba5d82c391"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\docs\\MODEL_BACKED_COMPARISON_REPORT.md",
+          "exists": true,
+          "kind": "file",
+          "bytes": 4451,
+          "format": ".md",
+          "sha256": "306063b408cd841e284c8d02be2b70fe1bb7fee88db2acee059d1612545e2fb9"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\configs\\experiment_protocol.yaml",
+          "exists": true,
+          "kind": "file",
+          "bytes": 3327,
+          "format": ".yaml",
+          "sha256": "494ed55d09d140b6c015ce5871c40cba0d6e17fdc1baeddd583d7fb1b4a4dc3a"
+        }
+      ],
+      "report_status": "descriptive_pilot_comparison_no_scientific_claims",
+      "inferential_testing_enabled": false,
+      "scientific_validity_claimed": false
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

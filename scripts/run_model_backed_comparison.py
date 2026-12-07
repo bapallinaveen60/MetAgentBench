@@ -19,12 +19,16 @@ RUN_ROOT = PROJECT_ROOT / "data" / "runs" / f"model-backed-comparison-{datetime.
 
 
 def main() -> None:
-    backend = create_backend(load_runtime_config(CONFIG_PATH))
+    runtime_config = load_runtime_config(CONFIG_PATH)
+    backend = create_backend(runtime_config)
     pilot = load_pilot(PILOT_PATH)
     rows = []
     for instance in pilot["instances"]:
-        single = run_model_single_agent_instance(instance, PROJECT_ROOT, RUN_ROOT / "single_agent", backend)
-        multi = run_model_coordinated_instance(instance, PROJECT_ROOT, RUN_ROOT / "multi_agent", backend)
+        print(f"Running {instance['instance_id']}...", flush=True)
+        single = run_model_single_agent_instance(instance, PROJECT_ROOT, RUN_ROOT / "single_agent", backend, runtime_config=runtime_config)
+        single["arm"] = "single_agent"
+        multi = run_model_coordinated_instance(instance, PROJECT_ROOT, RUN_ROOT / "multi_agent", backend, runtime_config=runtime_config)
+        multi["arm"] = "multi_agent"
         rows.extend([single, multi])
     summary = {
         "run_root": str(RUN_ROOT), "pilot_version": pilot["pilot_version"], "instance_count": len(pilot["instances"]),

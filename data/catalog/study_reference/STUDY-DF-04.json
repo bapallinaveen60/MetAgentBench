@@ -1,0 +1,46 @@
+{
+  "instance_id": "STUDY-DF-04",
+  "task_id": "DF-04",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "data_fusion:DF-04",
+    "valid": true,
+    "evidence": {
+      "inputs": [
+        {
+          "path": "D:\\Projects\\@GeoVision\\Insat_data\\unet_patches\\corrected\\manifest.csv",
+          "exists": true,
+          "kind": "file",
+          "bytes": 2461688,
+          "format": ".csv",
+          "sha256": "1f9a1de65906f07eb926b4e8003f2be6d80552cd629276d78b624e4efa1f7844"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\input_validation.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 1137817,
+          "format": ".json",
+          "sha256": "a369734b9b0796030f192c442ce52846b6c9bccc1b612c22ccd2904e9796ae42"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\paired_representation_audit.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 6736,
+          "format": ".json",
+          "sha256": "3efa356a6e4b990bfae05a4d3171d769b1bd0829f7bf1e0f9da63056b71fbcef"
+        }
+      ],
+      "train_mae_norm": 0.011439883150160313,
+      "test_mae_norm": 0.011318868026137352,
+      "manifest_reconciles": true,
+      "baseline_models": [
+        "A",
+        "B"
+      ]
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

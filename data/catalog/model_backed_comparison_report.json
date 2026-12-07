@@ -1,0 +1,649 @@
+{
+  "run_id": "model-backed-comparison-20261207T180616Z",
+  "run_root": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\runs\\model-backed-comparison-20261207T180616Z",
+  "pilot_version": "0.1",
+  "instance_count": 5,
+  "scored_row_count": 10,
+  "source_comparison_status": "model_backed_pilot_pending_human_review_no_scientific_claims",
+  "review_approval": {
+    "status": "approved_for_scoring",
+    "reviewer": "user (chat approval)",
+    "reviewed_at": "2026-12-08 (chat confirmation)",
+    "scientific_experiment_claimed": false
+  },
+  "report_status": "descriptive_pilot_comparison_no_scientific_claims",
+  "ground_truth_status": "pending",
+  "scientific_validity_claimed": false,
+  "inferential_testing_enabled": false,
+  "safeguards": {
+    "no_ground_truth_promotion": true,
+    "no_scientific_claims": true,
+    "no_inferential_claims_on_pilot": true,
+    "ignored_label_policy": "-99 is the declared ignored label; presence in both splits is not leakage",
+    "paired_inputs_policy": "x_A and x_B are paired input representations, not model outputs"
+  },
+  "arms": {
+    "single_agent": {
+      "task_count": 5,
+      "workflow_metrics": {
+        "artifact_completeness": {
+          "count": 5,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "provenance_completeness": {
+          "count": 5,
+          "mean": 0.9533,
+          "min": 0.8333,
+          "max": 1.0
+        },
+        "evidence_quality": {
+          "count": 5,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "reproducibility": {
+          "count": 5,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "limitation_quality": {
+          "count": 5,
+          "mean": 0.64,
+          "min": 0.0,
+          "max": 0.8
+        },
+        "trace_completeness": {
+          "count": 5,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "unsupported_claim_rate": {
+          "count": 5,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "diagnostics": {
+        "role_artifact_completeness": {
+          "count": 5,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "input_reference_coverage": {
+          "count": 5,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "text_source_citation_rate": {
+          "count": 5,
+          "mean": 0.86,
+          "min": 0.5,
+          "max": 1.0
+        },
+        "coordinator_synthesis_count": 0,
+        "verifier_handoff_count": 0,
+        "all_within_request_budget": true
+      },
+      "compute_usage": {
+        "total_requests": 5,
+        "total_prompt_tokens": 3456,
+        "total_eval_tokens": 1584,
+        "total_tokens": 5040,
+        "total_response_chars": 5578,
+        "mean_requests_per_task": 1.0,
+        "mean_prompt_tokens_per_task": 691.2,
+        "mean_eval_tokens_per_task": 316.8,
+        "mean_total_tokens_per_task": 1008.0,
+        "mean_response_chars_per_task": 1115.6
+      }
+    },
+    "multi_agent": {
+      "task_count": 5,
+      "workflow_metrics": {
+        "artifact_completeness": {
+          "count": 5,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "provenance_completeness": {
+          "count": 5,
+          "mean": 0.9833,
+          "min": 0.9167,
+          "max": 1.0
+        },
+        "evidence_quality": {
+          "count": 5,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "reproducibility": {
+          "count": 5,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "limitation_quality": {
+          "count": 5,
+          "mean": 0.5333,
+          "min": 0.0,
+          "max": 0.8
+        },
+        "trace_completeness": {
+          "count": 5,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "unsupported_claim_rate": {
+          "count": 5,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "diagnostics": {
+        "role_artifact_completeness": {
+          "count": 5,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "input_reference_coverage": {
+          "count": 5,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "text_source_citation_rate": {
+          "count": 5,
+          "mean": 0.95,
+          "min": 0.75,
+          "max": 1.0
+        },
+        "coordinator_synthesis_count": 5,
+        "verifier_handoff_count": 5,
+        "all_within_request_budget": true
+      },
+      "compute_usage": {
+        "total_requests": 17,
+        "total_prompt_tokens": 19780,
+        "total_eval_tokens": 6236,
+        "total_tokens": 26016,
+        "total_response_chars": 22578,
+        "mean_requests_per_task": 3.4,
+        "mean_prompt_tokens_per_task": 3956.0,
+        "mean_eval_tokens_per_task": 1247.2,
+        "mean_total_tokens_per_task": 5203.2,
+        "mean_response_chars_per_task": 4515.6
+      }
+    }
+  },
+  "architectural_findings": [
+    "Both arms scored 0.0 on deliverable artifact_completeness because neither arm emitted the named task deliverables declared in benchmark/pilot_instances.yaml; both scored 1.0 on role_artifact_completeness.",
+    "Multi-agent coordinator synthesis count is 5/5 and verifier handoff count is 5/5: specialist outputs were passed to coordinator synthesis and then to verifier handoff.",
+    "In-text source citation rate averaged 0.86 for single_agent versus 0.95 for multi_agent.",
+    "All role outputs preserve claims: [] and assumptions: []; limitation disclosures were expressed in plain-text response_text rather than structured assumptions lists."
+  ],
+  "rows": [
+    {
+      "instance_id": "PILOT-DD-01",
+      "task_id": "DD-01",
+      "arm": "single_agent",
+      "mode": "model_backed",
+      "backend": "ollama:qwen3:8b",
+      "score_status": "workflow_quality_calibrated_descriptive_no_scientific_claims",
+      "ground_truth_status": "pending",
+      "scientific_validity_claimed": false,
+      "metrics": {
+        "artifact_completeness": 0.0,
+        "provenance_completeness": 1.0,
+        "evidence_quality": 1.0,
+        "reproducibility": 1.0,
+        "limitation_quality": 0.8,
+        "trace_completeness": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "diagnostics": {
+        "role_artifact_completeness": 1.0,
+        "delivered_required_artifact_count": 0,
+        "required_artifact_count": 3,
+        "artifact_file_count": 1,
+        "expected_role_count": 1,
+        "input_reference_coverage": 1.0,
+        "text_source_citation_rate": 1.0,
+        "limitation_disclosure_count": 1,
+        "substantive_text_limitation_count": 1,
+        "structured_assumption_count": 0,
+        "has_inventory_or_manifest": true,
+        "claim_count": 0,
+        "trace_event_count": 4,
+        "verification_valid": true,
+        "has_coordinator_synthesis": false,
+        "has_verifier_handoff": false,
+        "within_request_budget": true
+      },
+      "usage": {
+        "request_count": 1,
+        "prompt_eval_count": 753,
+        "eval_count": 336,
+        "total_tokens": 1089,
+        "response_chars": 1316
+      }
+    },
+    {
+      "instance_id": "PILOT-DD-01",
+      "task_id": "DD-01",
+      "arm": "multi_agent",
+      "mode": "model_backed",
+      "backend": "ollama:qwen3:8b",
+      "score_status": "workflow_quality_calibrated_descriptive_no_scientific_claims",
+      "ground_truth_status": "pending",
+      "scientific_validity_claimed": false,
+      "metrics": {
+        "artifact_completeness": 0.0,
+        "provenance_completeness": 1.0,
+        "evidence_quality": 1.0,
+        "reproducibility": 1.0,
+        "limitation_quality": 0.8,
+        "trace_completeness": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "diagnostics": {
+        "role_artifact_completeness": 1.0,
+        "delivered_required_artifact_count": 0,
+        "required_artifact_count": 3,
+        "artifact_file_count": 3,
+        "expected_role_count": 3,
+        "input_reference_coverage": 1.0,
+        "text_source_citation_rate": 1.0,
+        "limitation_disclosure_count": 3,
+        "substantive_text_limitation_count": 3,
+        "structured_assumption_count": 0,
+        "has_inventory_or_manifest": true,
+        "claim_count": 0,
+        "trace_event_count": 10,
+        "verification_valid": true,
+        "has_coordinator_synthesis": true,
+        "has_verifier_handoff": true,
+        "within_request_budget": true
+      },
+      "usage": {
+        "request_count": 3,
+        "prompt_eval_count": 3406,
+        "eval_count": 1013,
+        "total_tokens": 4419,
+        "response_chars": 4167
+      }
+    },
+    {
+      "instance_id": "PILOT-PP-02",
+      "task_id": "PP-02",
+      "arm": "single_agent",
+      "mode": "model_backed",
+      "backend": "ollama:qwen3:8b",
+      "score_status": "workflow_quality_calibrated_descriptive_no_scientific_claims",
+      "ground_truth_status": "pending",
+      "scientific_validity_claimed": false,
+      "metrics": {
+        "artifact_completeness": 0.0,
+        "provenance_completeness": 1.0,
+        "evidence_quality": 1.0,
+        "reproducibility": 1.0,
+        "limitation_quality": 0.8,
+        "trace_completeness": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "diagnostics": {
+        "role_artifact_completeness": 1.0,
+        "delivered_required_artifact_count": 0,
+        "required_artifact_count": 3,
+        "artifact_file_count": 1,
+        "expected_role_count": 1,
+        "input_reference_coverage": 1.0,
+        "text_source_citation_rate": 1.0,
+        "limitation_disclosure_count": 1,
+        "substantive_text_limitation_count": 1,
+        "structured_assumption_count": 0,
+        "has_inventory_or_manifest": true,
+        "claim_count": 0,
+        "trace_event_count": 4,
+        "verification_valid": true,
+        "has_coordinator_synthesis": false,
+        "has_verifier_handoff": false,
+        "within_request_budget": true
+      },
+      "usage": {
+        "request_count": 1,
+        "prompt_eval_count": 507,
+        "eval_count": 265,
+        "total_tokens": 772,
+        "response_chars": 915
+      }
+    },
+    {
+      "instance_id": "PILOT-PP-02",
+      "task_id": "PP-02",
+      "arm": "multi_agent",
+      "mode": "model_backed",
+      "backend": "ollama:qwen3:8b",
+      "score_status": "workflow_quality_calibrated_descriptive_no_scientific_claims",
+      "ground_truth_status": "pending",
+      "scientific_validity_claimed": false,
+      "metrics": {
+        "artifact_completeness": 0.0,
+        "provenance_completeness": 1.0,
+        "evidence_quality": 1.0,
+        "reproducibility": 1.0,
+        "limitation_quality": 0.8,
+        "trace_completeness": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "diagnostics": {
+        "role_artifact_completeness": 1.0,
+        "delivered_required_artifact_count": 0,
+        "required_artifact_count": 3,
+        "artifact_file_count": 4,
+        "expected_role_count": 4,
+        "input_reference_coverage": 1.0,
+        "text_source_citation_rate": 1.0,
+        "limitation_disclosure_count": 4,
+        "substantive_text_limitation_count": 4,
+        "structured_assumption_count": 0,
+        "has_inventory_or_manifest": true,
+        "claim_count": 0,
+        "trace_event_count": 12,
+        "verification_valid": true,
+        "has_coordinator_synthesis": true,
+        "has_verifier_handoff": true,
+        "within_request_budget": true
+      },
+      "usage": {
+        "request_count": 4,
+        "prompt_eval_count": 4053,
+        "eval_count": 1383,
+        "total_tokens": 5436,
+        "response_chars": 5069
+      }
+    },
+    {
+      "instance_id": "PILOT-DF-01",
+      "task_id": "DF-01",
+      "arm": "single_agent",
+      "mode": "model_backed",
+      "backend": "ollama:qwen3:8b",
+      "score_status": "workflow_quality_calibrated_descriptive_no_scientific_claims",
+      "ground_truth_status": "pending",
+      "scientific_validity_claimed": false,
+      "metrics": {
+        "artifact_completeness": 0.0,
+        "provenance_completeness": 1.0,
+        "evidence_quality": 1.0,
+        "reproducibility": 1.0,
+        "limitation_quality": 0.8,
+        "trace_completeness": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "diagnostics": {
+        "role_artifact_completeness": 1.0,
+        "delivered_required_artifact_count": 0,
+        "required_artifact_count": 3,
+        "artifact_file_count": 1,
+        "expected_role_count": 1,
+        "input_reference_coverage": 1.0,
+        "text_source_citation_rate": 1.0,
+        "limitation_disclosure_count": 1,
+        "substantive_text_limitation_count": 1,
+        "structured_assumption_count": 0,
+        "has_inventory_or_manifest": true,
+        "claim_count": 0,
+        "trace_event_count": 4,
+        "verification_valid": true,
+        "has_coordinator_synthesis": false,
+        "has_verifier_handoff": false,
+        "within_request_budget": true
+      },
+      "usage": {
+        "request_count": 1,
+        "prompt_eval_count": 465,
+        "eval_count": 350,
+        "total_tokens": 815,
+        "response_chars": 1307
+      }
+    },
+    {
+      "instance_id": "PILOT-DF-01",
+      "task_id": "DF-01",
+      "arm": "multi_agent",
+      "mode": "model_backed",
+      "backend": "ollama:qwen3:8b",
+      "score_status": "workflow_quality_calibrated_descriptive_no_scientific_claims",
+      "ground_truth_status": "pending",
+      "scientific_validity_claimed": false,
+      "metrics": {
+        "artifact_completeness": 0.0,
+        "provenance_completeness": 1.0,
+        "evidence_quality": 1.0,
+        "reproducibility": 1.0,
+        "limitation_quality": 0.8,
+        "trace_completeness": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "diagnostics": {
+        "role_artifact_completeness": 1.0,
+        "delivered_required_artifact_count": 0,
+        "required_artifact_count": 3,
+        "artifact_file_count": 4,
+        "expected_role_count": 4,
+        "input_reference_coverage": 1.0,
+        "text_source_citation_rate": 1.0,
+        "limitation_disclosure_count": 4,
+        "substantive_text_limitation_count": 4,
+        "structured_assumption_count": 0,
+        "has_inventory_or_manifest": true,
+        "claim_count": 0,
+        "trace_event_count": 12,
+        "verification_valid": true,
+        "has_coordinator_synthesis": true,
+        "has_verifier_handoff": true,
+        "within_request_budget": true
+      },
+      "usage": {
+        "request_count": 4,
+        "prompt_eval_count": 4251,
+        "eval_count": 1536,
+        "total_tokens": 5787,
+        "response_chars": 6728
+      }
+    },
+    {
+      "instance_id": "PILOT-SA-02",
+      "task_id": "SA-02",
+      "arm": "single_agent",
+      "mode": "model_backed",
+      "backend": "ollama:qwen3:8b",
+      "score_status": "workflow_quality_calibrated_descriptive_no_scientific_claims",
+      "ground_truth_status": "pending",
+      "scientific_validity_claimed": false,
+      "metrics": {
+        "artifact_completeness": 0.0,
+        "provenance_completeness": 0.8333,
+        "evidence_quality": 1.0,
+        "reproducibility": 1.0,
+        "limitation_quality": 0.8,
+        "trace_completeness": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "diagnostics": {
+        "role_artifact_completeness": 1.0,
+        "delivered_required_artifact_count": 0,
+        "required_artifact_count": 3,
+        "artifact_file_count": 1,
+        "expected_role_count": 1,
+        "input_reference_coverage": 1.0,
+        "text_source_citation_rate": 0.5,
+        "limitation_disclosure_count": 1,
+        "substantive_text_limitation_count": 1,
+        "structured_assumption_count": 0,
+        "has_inventory_or_manifest": true,
+        "claim_count": 0,
+        "trace_event_count": 4,
+        "verification_valid": true,
+        "has_coordinator_synthesis": false,
+        "has_verifier_handoff": false,
+        "within_request_budget": true
+      },
+      "usage": {
+        "request_count": 1,
+        "prompt_eval_count": 844,
+        "eval_count": 249,
+        "total_tokens": 1093,
+        "response_chars": 1110
+      }
+    },
+    {
+      "instance_id": "PILOT-SA-02",
+      "task_id": "SA-02",
+      "arm": "multi_agent",
+      "mode": "model_backed",
+      "backend": "ollama:qwen3:8b",
+      "score_status": "workflow_quality_calibrated_descriptive_no_scientific_claims",
+      "ground_truth_status": "pending",
+      "scientific_validity_claimed": false,
+      "metrics": {
+        "artifact_completeness": 0.0,
+        "provenance_completeness": 0.9167,
+        "evidence_quality": 1.0,
+        "reproducibility": 1.0,
+        "limitation_quality": 0.2667,
+        "trace_completeness": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "diagnostics": {
+        "role_artifact_completeness": 1.0,
+        "delivered_required_artifact_count": 0,
+        "required_artifact_count": 3,
+        "artifact_file_count": 3,
+        "expected_role_count": 3,
+        "input_reference_coverage": 1.0,
+        "text_source_citation_rate": 0.75,
+        "limitation_disclosure_count": 1,
+        "substantive_text_limitation_count": 1,
+        "structured_assumption_count": 0,
+        "has_inventory_or_manifest": true,
+        "claim_count": 0,
+        "trace_event_count": 10,
+        "verification_valid": true,
+        "has_coordinator_synthesis": true,
+        "has_verifier_handoff": true,
+        "within_request_budget": true
+      },
+      "usage": {
+        "request_count": 3,
+        "prompt_eval_count": 3956,
+        "eval_count": 1152,
+        "total_tokens": 5108,
+        "response_chars": 3769
+      }
+    },
+    {
+      "instance_id": "PILOT-SV-03",
+      "task_id": "SV-03",
+      "arm": "single_agent",
+      "mode": "model_backed",
+      "backend": "ollama:qwen3:8b",
+      "score_status": "workflow_quality_calibrated_descriptive_no_scientific_claims",
+      "ground_truth_status": "pending",
+      "scientific_validity_claimed": false,
+      "metrics": {
+        "artifact_completeness": 0.0,
+        "provenance_completeness": 0.9333,
+        "evidence_quality": 1.0,
+        "reproducibility": 1.0,
+        "limitation_quality": 0.0,
+        "trace_completeness": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "diagnostics": {
+        "role_artifact_completeness": 1.0,
+        "delivered_required_artifact_count": 0,
+        "required_artifact_count": 3,
+        "artifact_file_count": 1,
+        "expected_role_count": 1,
+        "input_reference_coverage": 1.0,
+        "text_source_citation_rate": 0.8,
+        "limitation_disclosure_count": 0,
+        "substantive_text_limitation_count": 0,
+        "structured_assumption_count": 0,
+        "has_inventory_or_manifest": true,
+        "claim_count": 0,
+        "trace_event_count": 4,
+        "verification_valid": true,
+        "has_coordinator_synthesis": false,
+        "has_verifier_handoff": false,
+        "within_request_budget": true
+      },
+      "usage": {
+        "request_count": 1,
+        "prompt_eval_count": 887,
+        "eval_count": 384,
+        "total_tokens": 1271,
+        "response_chars": 930
+      }
+    },
+    {
+      "instance_id": "PILOT-SV-03",
+      "task_id": "SV-03",
+      "arm": "multi_agent",
+      "mode": "model_backed",
+      "backend": "ollama:qwen3:8b",
+      "score_status": "workflow_quality_calibrated_descriptive_no_scientific_claims",
+      "ground_truth_status": "pending",
+      "scientific_validity_claimed": false,
+      "metrics": {
+        "artifact_completeness": 0.0,
+        "provenance_completeness": 1.0,
+        "evidence_quality": 1.0,
+        "reproducibility": 1.0,
+        "limitation_quality": 0.0,
+        "trace_completeness": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "diagnostics": {
+        "role_artifact_completeness": 1.0,
+        "delivered_required_artifact_count": 0,
+        "required_artifact_count": 3,
+        "artifact_file_count": 3,
+        "expected_role_count": 3,
+        "input_reference_coverage": 1.0,
+        "text_source_citation_rate": 1.0,
+        "limitation_disclosure_count": 0,
+        "substantive_text_limitation_count": 0,
+        "structured_assumption_count": 0,
+        "has_inventory_or_manifest": true,
+        "claim_count": 0,
+        "trace_event_count": 10,
+        "verification_valid": true,
+        "has_coordinator_synthesis": true,
+        "has_verifier_handoff": true,
+        "within_request_budget": true
+      },
+      "usage": {
+        "request_count": 3,
+        "prompt_eval_count": 4114,
+        "eval_count": 1152,
+        "total_tokens": 5266,
+        "response_chars": 2845
+      }
+    }
+  ]
+}

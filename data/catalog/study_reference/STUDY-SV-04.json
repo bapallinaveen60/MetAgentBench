@@ -1,0 +1,33 @@
+{
+  "instance_id": "STUDY-SV-04",
+  "task_id": "SV-04",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "scientific_verification:SV-04",
+    "valid": true,
+    "evidence": {
+      "inputs": [
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\replay_provenance_audit.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 19528,
+          "format": ".json",
+          "sha256": "7b7aba51e4ff6bf01b49afdc879378b37caf323b2eb8f57e2cbb598531702dcf"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\configs\\experiment_protocol.yaml",
+          "exists": true,
+          "kind": "file",
+          "bytes": 3327,
+          "format": ".yaml",
+          "sha256": "494ed55d09d140b6c015ce5871c40cba0d6e17fdc1baeddd583d7fb1b4a4dc3a"
+        }
+      ],
+      "provenance_valid_count": 8,
+      "row_count": 10
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

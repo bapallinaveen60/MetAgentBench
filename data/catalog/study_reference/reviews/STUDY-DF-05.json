@@ -1,0 +1,14 @@
+{
+  "instance_id": "STUDY-DF-05",
+  "status": "pending",
+  "review_checks": {
+    "alternative_coverage": null,
+    "numerical_reproducibility": null,
+    "interpretation_quality": null
+  },
+  "reviewer": null,
+  "reviewed_at": null,
+  "notes": [],
+  "promotion_status": "blocked_pending_human_review",
+  "created_at": "2026-12-07T19:09:06.307165+00:00"
+}

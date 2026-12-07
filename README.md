@@ -22,6 +22,7 @@ The current study profile points to the external INSAT and GPM data at `D:/Proje
 benchmark/tasks.yaml       25-task registry and evaluation contracts
 benchmark/task_schema.yaml Human-readable schema reference
 benchmark/pilot_instances.yaml  Five concrete pilot task instances
+benchmark/study_instances.yaml  All 25 concrete study task instances
 configs/mvp.yaml           Runtime and data-location defaults
 configs/datasets.yaml      External study dataset profile
 configs/experiment_protocol.yaml  Controlled comparison design
@@ -33,16 +34,23 @@ docs/PILOT.md              Pilot execution order and acceptance gate
 docs/EXPERIMENT_PROTOCOL.md  Experiment arms, metrics, and controls
 src/metagentbench/         Initial package
 scripts/audit_datasets.py  Dataset catalog and split audit
+scripts/audit_geographic_leakage.py  Geographic, orbital, and temporal near-duplicate leakage audit
 scripts/validate_study_inputs.py  Input schema and manifest validation
+scripts/validate_replay_provenance.py  Run provenance and replayability validation
+scripts/verify_paired_representations.py  x_A versus x_B normalization and pixel-equivalence verification
 scripts/audit_labels.py      Label, mask, and patch-quality audit
 scripts/run_majority_baseline.py  Deterministic label-only baseline
 scripts/run_input_baselines.py  Deterministic x_A versus x_B baseline
+scripts/run_split_sensitivity_baselines.py  Option A >72h split-boundary sensitivity baselines
 scripts/run_pilot_checks.py     Pilot manifest and automated checks
 scripts/run_pilot_evaluator.py  Task-specific pilot checks
+scripts/run_study_evaluator.py  Task-specific 25-task study candidate checks and review gate
 scripts/run_pilot_agents.py     Deterministic multi-agent pilot coordinator
 scripts/run_single_agent_pilot.py  Deterministic single-agent comparison stub
 scripts/run_controlled_pilot_comparison.py  Evidence-only single/multi-agent comparison and scoring
 scripts/run_model_backed_comparison.py  Model-backed single/multi-agent pilot comparison
+scripts/score_model_backed_comparison.py  Workflow-quality scoring and descriptive comparison report
+docs/MODEL_BACKED_COMPARISON_REPORT.md  Descriptive arm-level pilot comparison report
 
 Project continuation: see [docs/HANDOVER.md](docs/HANDOVER.md) for the current state, approved runs, commands, and remaining tasks.
 scripts/run_ollama_smoke_test.py   One-request local model smoke test
@@ -50,6 +58,9 @@ scripts/run_real_single_agent.py  First real qwen3:8b pilot task
 scripts/run_real_single_agent_pilot.py  Real qwen3:8b five-task pilot
 scripts/check_review_gate.py    Human-review promotion gate
 scripts/build_review_packet.py  Human-review packet generator
+scripts/build_study_review_packet.py  25-task study human-review packet generator
+scripts/run_study_comparison.py  Gated 25-task study comparison runner
+scripts/score_study_comparison.py  Gated 25-task study scoring and inferential evaluator
 tests/                     Contract tests
 ```
 

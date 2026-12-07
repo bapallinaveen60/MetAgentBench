@@ -8,7 +8,7 @@ data:
   label_name: precip_type
   ignored_label: -99
   split_policy: fixed_existing_train_test; no validation-derived model selection
-  leakage_gate: scene_patch_identifier_audit_passed; geographic_near_duplicate_review_pending
+  leakage_gate: scene_patch_orbit_date_disjoint; option_a_72h_sensitivity_filter_approved
 
 benchmark_tasks:
   pilot_instances: [PILOT-DD-01, PILOT-PP-02, PILOT-DF-01, PILOT-SA-02, PILOT-SV-03]

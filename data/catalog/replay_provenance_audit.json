@@ -1,0 +1,528 @@
+{
+  "generated_at": "2026-12-07T19:01:20.673474+00:00",
+  "run_id": "model-backed-comparison-20261207T180616Z",
+  "run_root": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\runs\\model-backed-comparison-20261207T180616Z",
+  "required_provenance_fields": [
+    "absolute_source_path",
+    "relative_file_identifier",
+    "checksum",
+    "product_metadata",
+    "transformation_log"
+  ],
+  "row_count": 10,
+  "provenance_valid_count": 8,
+  "fully_replayable_count": 0,
+  "all_provenance_valid": false,
+  "all_fully_replayable": false,
+  "ground_truth_status": "pending",
+  "rows": [
+    {
+      "instance_id": "PILOT-DD-01",
+      "task_id": "DD-01",
+      "arm": "single_agent",
+      "provenance_valid": true,
+      "fully_replayable": false,
+      "checks": {
+        "all_absolute_paths_present": true,
+        "all_checksums_or_deferred_present": true,
+        "all_product_metadata_present": true,
+        "small_file_hash_mismatches": [],
+        "transformation_log_valid": true,
+        "trace_timestamps_monotonic": true,
+        "backends_recorded": true,
+        "usage_recorded": true,
+        "has_run_manifest": false
+      },
+      "input_checks": [
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz",
+          "relative_file_identifier": "train.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz",
+          "relative_file_identifier": "test.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/Benchmark",
+          "relative_file_identifier": "Benchmark",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/PyGeoParallax-IN/datasets",
+          "relative_file_identifier": "datasets",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        }
+      ]
+    },
+    {
+      "instance_id": "PILOT-DD-01",
+      "task_id": "DD-01",
+      "arm": "multi_agent",
+      "provenance_valid": true,
+      "fully_replayable": false,
+      "checks": {
+        "all_absolute_paths_present": true,
+        "all_checksums_or_deferred_present": true,
+        "all_product_metadata_present": true,
+        "small_file_hash_mismatches": [],
+        "transformation_log_valid": true,
+        "trace_timestamps_monotonic": true,
+        "backends_recorded": true,
+        "usage_recorded": true,
+        "has_run_manifest": false
+      },
+      "input_checks": [
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz",
+          "relative_file_identifier": "train.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz",
+          "relative_file_identifier": "test.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/Benchmark",
+          "relative_file_identifier": "Benchmark",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/PyGeoParallax-IN/datasets",
+          "relative_file_identifier": "datasets",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        }
+      ]
+    },
+    {
+      "instance_id": "PILOT-PP-02",
+      "task_id": "PP-02",
+      "arm": "single_agent",
+      "provenance_valid": true,
+      "fully_replayable": false,
+      "checks": {
+        "all_absolute_paths_present": true,
+        "all_checksums_or_deferred_present": true,
+        "all_product_metadata_present": true,
+        "small_file_hash_mismatches": [],
+        "transformation_log_valid": true,
+        "trace_timestamps_monotonic": true,
+        "backends_recorded": true,
+        "usage_recorded": true,
+        "has_run_manifest": false
+      },
+      "input_checks": [
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz",
+          "relative_file_identifier": "train.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz",
+          "relative_file_identifier": "test.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_patches/corrected/manifest.csv",
+          "relative_file_identifier": "manifest.csv",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        }
+      ]
+    },
+    {
+      "instance_id": "PILOT-PP-02",
+      "task_id": "PP-02",
+      "arm": "multi_agent",
+      "provenance_valid": true,
+      "fully_replayable": false,
+      "checks": {
+        "all_absolute_paths_present": true,
+        "all_checksums_or_deferred_present": true,
+        "all_product_metadata_present": true,
+        "small_file_hash_mismatches": [],
+        "transformation_log_valid": true,
+        "trace_timestamps_monotonic": true,
+        "backends_recorded": true,
+        "usage_recorded": true,
+        "has_run_manifest": false
+      },
+      "input_checks": [
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz",
+          "relative_file_identifier": "train.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz",
+          "relative_file_identifier": "test.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_patches/corrected/manifest.csv",
+          "relative_file_identifier": "manifest.csv",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        }
+      ]
+    },
+    {
+      "instance_id": "PILOT-DF-01",
+      "task_id": "DF-01",
+      "arm": "single_agent",
+      "provenance_valid": true,
+      "fully_replayable": false,
+      "checks": {
+        "all_absolute_paths_present": true,
+        "all_checksums_or_deferred_present": true,
+        "all_product_metadata_present": true,
+        "small_file_hash_mismatches": [],
+        "transformation_log_valid": true,
+        "trace_timestamps_monotonic": true,
+        "backends_recorded": true,
+        "usage_recorded": true,
+        "has_run_manifest": false
+      },
+      "input_checks": [
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz",
+          "relative_file_identifier": "train.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz",
+          "relative_file_identifier": "test.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_patches/corrected/manifest.csv",
+          "relative_file_identifier": "manifest.csv",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        }
+      ]
+    },
+    {
+      "instance_id": "PILOT-DF-01",
+      "task_id": "DF-01",
+      "arm": "multi_agent",
+      "provenance_valid": true,
+      "fully_replayable": false,
+      "checks": {
+        "all_absolute_paths_present": true,
+        "all_checksums_or_deferred_present": true,
+        "all_product_metadata_present": true,
+        "small_file_hash_mismatches": [],
+        "transformation_log_valid": true,
+        "trace_timestamps_monotonic": true,
+        "backends_recorded": true,
+        "usage_recorded": true,
+        "has_run_manifest": false
+      },
+      "input_checks": [
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz",
+          "relative_file_identifier": "train.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz",
+          "relative_file_identifier": "test.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_patches/corrected/manifest.csv",
+          "relative_file_identifier": "manifest.csv",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        }
+      ]
+    },
+    {
+      "instance_id": "PILOT-SA-02",
+      "task_id": "SA-02",
+      "arm": "single_agent",
+      "provenance_valid": true,
+      "fully_replayable": false,
+      "checks": {
+        "all_absolute_paths_present": true,
+        "all_checksums_or_deferred_present": true,
+        "all_product_metadata_present": true,
+        "small_file_hash_mismatches": [],
+        "transformation_log_valid": true,
+        "trace_timestamps_monotonic": true,
+        "backends_recorded": true,
+        "usage_recorded": true,
+        "has_run_manifest": false
+      },
+      "input_checks": [
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz",
+          "relative_file_identifier": "train.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz",
+          "relative_file_identifier": "test.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/scripts/train_unet_ab.py",
+          "relative_file_identifier": "train_unet_ab.py",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/README.md",
+          "relative_file_identifier": "README.md",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        }
+      ]
+    },
+    {
+      "instance_id": "PILOT-SA-02",
+      "task_id": "SA-02",
+      "arm": "multi_agent",
+      "provenance_valid": true,
+      "fully_replayable": false,
+      "checks": {
+        "all_absolute_paths_present": true,
+        "all_checksums_or_deferred_present": true,
+        "all_product_metadata_present": true,
+        "small_file_hash_mismatches": [],
+        "transformation_log_valid": true,
+        "trace_timestamps_monotonic": true,
+        "backends_recorded": true,
+        "usage_recorded": true,
+        "has_run_manifest": false
+      },
+      "input_checks": [
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz",
+          "relative_file_identifier": "train.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz",
+          "relative_file_identifier": "test.npz",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": null,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/scripts/train_unet_ab.py",
+          "relative_file_identifier": "train_unet_ab.py",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/Insat_data/unet_colab/README.md",
+          "relative_file_identifier": "README.md",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        }
+      ]
+    },
+    {
+      "instance_id": "PILOT-SV-03",
+      "task_id": "SV-03",
+      "arm": "single_agent",
+      "provenance_valid": false,
+      "fully_replayable": false,
+      "checks": {
+        "all_absolute_paths_present": true,
+        "all_checksums_or_deferred_present": true,
+        "all_product_metadata_present": true,
+        "small_file_hash_mismatches": [
+          "D:/Projects/@GeoVision/MetAgentBench/configs/datasets.yaml"
+        ],
+        "transformation_log_valid": true,
+        "trace_timestamps_monotonic": true,
+        "backends_recorded": true,
+        "usage_recorded": true,
+        "has_run_manifest": false
+      },
+      "input_checks": [
+        {
+          "path": "D:/Projects/@GeoVision/MetAgentBench/configs/datasets.yaml",
+          "relative_file_identifier": "datasets.yaml",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": false,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/MetAgentBench/data/catalog/dataset_audit.json",
+          "relative_file_identifier": "dataset_audit.json",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_validation.json",
+          "relative_file_identifier": "input_validation.json",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/MetAgentBench/data/catalog/label_audit.json",
+          "relative_file_identifier": "label_audit.json",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_baseline.json",
+          "relative_file_identifier": "input_baseline.json",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        }
+      ]
+    },
+    {
+      "instance_id": "PILOT-SV-03",
+      "task_id": "SV-03",
+      "arm": "multi_agent",
+      "provenance_valid": false,
+      "fully_replayable": false,
+      "checks": {
+        "all_absolute_paths_present": true,
+        "all_checksums_or_deferred_present": true,
+        "all_product_metadata_present": true,
+        "small_file_hash_mismatches": [
+          "D:/Projects/@GeoVision/MetAgentBench/configs/datasets.yaml"
+        ],
+        "transformation_log_valid": true,
+        "trace_timestamps_monotonic": true,
+        "backends_recorded": true,
+        "usage_recorded": true,
+        "has_run_manifest": false
+      },
+      "input_checks": [
+        {
+          "path": "D:/Projects/@GeoVision/MetAgentBench/configs/datasets.yaml",
+          "relative_file_identifier": "datasets.yaml",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": false,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/MetAgentBench/data/catalog/dataset_audit.json",
+          "relative_file_identifier": "dataset_audit.json",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_validation.json",
+          "relative_file_identifier": "input_validation.json",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/MetAgentBench/data/catalog/label_audit.json",
+          "relative_file_identifier": "label_audit.json",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        },
+        {
+          "path": "D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_baseline.json",
+          "relative_file_identifier": "input_baseline.json",
+          "absolute_source_path": true,
+          "checksum_or_deferred_recorded": true,
+          "hash_verified": true,
+          "product_metadata_recorded": true
+        }
+      ]
+    }
+  ]
+}

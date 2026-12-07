@@ -1,0 +1,532 @@
+{
+  "candidate_count": 25,
+  "approved_count": 0,
+  "status": "blocked_pending_human_review",
+  "reviews": [
+    {
+      "instance_id": "STUDY-DD-01",
+      "task_id": "DD-01",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-DD-01.json",
+      "review": {
+        "instance_id": "STUDY-DD-01",
+        "status": "pending",
+        "review_checks": {
+          "product_role_correctness": null,
+          "coverage_claims_supported": null,
+          "limitations_evidence_based": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.219936+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-DD-02",
+      "task_id": "DD-02",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-DD-02.json",
+      "review": {
+        "instance_id": "STUDY-DD-02",
+        "status": "pending",
+        "review_checks": {
+          "comparison_accuracy": null,
+          "citation_precision": null,
+          "caveat_quality": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.235424+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-DD-03",
+      "task_id": "DD-03",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-DD-03.json",
+      "review": {
+        "instance_id": "STUDY-DD-03",
+        "status": "pending",
+        "review_checks": {
+          "mapping_accuracy": null,
+          "unit_consistency": null,
+          "raw_vs_packed_separation": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.245528+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-DD-04",
+      "task_id": "DD-04",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-DD-04.json",
+      "review": {
+        "instance_id": "STUDY-DD-04",
+        "status": "pending",
+        "review_checks": {
+          "plan_reproducibility": null,
+          "scope_alignment": null,
+          "constraint_coverage": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.256724+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-DD-05",
+      "task_id": "DD-05",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-DD-05.json",
+      "review": {
+        "instance_id": "STUDY-DD-05",
+        "status": "pending",
+        "review_checks": {
+          "risk_recall": null,
+          "evidence_quality": null,
+          "decision_traceability": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.267517+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-PP-01",
+      "task_id": "PP-01",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-PP-01.json",
+      "review": {
+        "instance_id": "STUDY-PP-01",
+        "status": "pending",
+        "review_checks": {
+          "error_detection": null,
+          "report_completeness": null,
+          "reproducibility": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.271326+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-PP-02",
+      "task_id": "PP-02",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-PP-02.json",
+      "review": {
+        "instance_id": "STUDY-PP-02",
+        "status": "pending",
+        "review_checks": {
+          "ignore_policy_correct": null,
+          "quality_fields_interpreted": null,
+          "unresolved_cases_flagged": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.276186+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-PP-03",
+      "task_id": "PP-03",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-PP-03.json",
+      "review": {
+        "instance_id": "STUDY-PP-03",
+        "status": "pending",
+        "review_checks": {
+          "timestamp_accuracy": null,
+          "anomaly_detection": null,
+          "policy_traceability": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.278712+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-PP-04",
+      "task_id": "PP-04",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-PP-04.json",
+      "review": {
+        "instance_id": "STUDY-PP-04",
+        "status": "pending",
+        "review_checks": {
+          "grid_alignment": null,
+          "metadata_preservation": null,
+          "transformation_reproducibility": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.281542+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-PP-05",
+      "task_id": "PP-05",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-PP-05.json",
+      "review": {
+        "instance_id": "STUDY-PP-05",
+        "status": "pending",
+        "review_checks": {
+          "derivation_traceability": null,
+          "unit_validity": null,
+          "completeness": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.284987+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-DF-01",
+      "task_id": "DF-01",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-DF-01.json",
+      "review": {
+        "instance_id": "STUDY-DF-01",
+        "status": "pending",
+        "review_checks": {
+          "comparison_is_descriptive": null,
+          "transformations_are_traceable": null,
+          "limitations_are_stated": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.289803+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-DF-02",
+      "task_id": "DF-02",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-DF-02.json",
+      "review": {
+        "instance_id": "STUDY-DF-02",
+        "status": "pending",
+        "review_checks": {
+          "match_validity": null,
+          "rejection_transparency": null,
+          "metadata_completeness": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.293841+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-DF-03",
+      "task_id": "DF-03",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-DF-03.json",
+      "review": {
+        "instance_id": "STUDY-DF-03",
+        "status": "pending",
+        "review_checks": {
+          "conflict_detection": null,
+          "uncertainty_awareness": null,
+          "explanation_quality": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.296458+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-DF-04",
+      "task_id": "DF-04",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-DF-04.json",
+      "review": {
+        "instance_id": "STUDY-DF-04",
+        "status": "pending",
+        "review_checks": {
+          "lineage_completeness": null,
+          "schema_validity": null,
+          "missingness_transparency": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.302886+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-DF-05",
+      "task_id": "DF-05",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-DF-05.json",
+      "review": {
+        "instance_id": "STUDY-DF-05",
+        "status": "pending",
+        "review_checks": {
+          "alternative_coverage": null,
+          "numerical_reproducibility": null,
+          "interpretation_quality": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.307165+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-SA-01",
+      "task_id": "SA-01",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-SA-01.json",
+      "review": {
+        "instance_id": "STUDY-SA-01",
+        "status": "pending",
+        "review_checks": {
+          "question_alignment": null,
+          "numerical_support": null,
+          "limitation_quality": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.309742+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-SA-02",
+      "task_id": "SA-02",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-SA-02.json",
+      "review": {
+        "instance_id": "STUDY-SA-02",
+        "status": "pending",
+        "review_checks": {
+          "descriptive_claims_supported": null,
+          "no_causal_claims": null,
+          "imbalance_limitations_reported": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.311008+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-SA-03",
+      "task_id": "SA-03",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-SA-03.json",
+      "review": {
+        "instance_id": "STUDY-SA-03",
+        "status": "pending",
+        "review_checks": {
+          "event_definition_fidelity": null,
+          "detection_consistency": null,
+          "evidence_quality": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.313617+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-SA-04",
+      "task_id": "SA-04",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-SA-04.json",
+      "review": {
+        "instance_id": "STUDY-SA-04",
+        "status": "pending",
+        "review_checks": {
+          "comparability": null,
+          "statistical_support": null,
+          "interpretation_quality": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.316865+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-SA-05",
+      "task_id": "SA-05",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-SA-05.json",
+      "review": {
+        "instance_id": "STUDY-SA-05",
+        "status": "pending",
+        "review_checks": {
+          "claim_traceability": null,
+          "factual_consistency": null,
+          "scientific_clarity": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.321076+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-SV-01",
+      "task_id": "SV-01",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-SV-01.json",
+      "review": {
+        "instance_id": "STUDY-SV-01",
+        "status": "pending",
+        "review_checks": {
+          "violation_detection": null,
+          "false_alarm_review": null,
+          "auditability": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.324183+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-SV-02",
+      "task_id": "SV-02",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-SV-02.json",
+      "review": {
+        "instance_id": "STUDY-SV-02",
+        "status": "pending",
+        "review_checks": {
+          "leakage_detection": null,
+          "test_coverage": null,
+          "risk_disclosure": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.327585+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-SV-03",
+      "task_id": "SV-03",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-SV-03.json",
+      "review": {
+        "instance_id": "STUDY-SV-03",
+        "status": "pending",
+        "review_checks": {
+          "evidence_is_sufficient": null,
+          "external_paths_are_explicit": null,
+          "results_are_not_overclaimed": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.336753+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-SV-04",
+      "task_id": "SV-04",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-SV-04.json",
+      "review": {
+        "instance_id": "STUDY-SV-04",
+        "status": "pending",
+        "review_checks": {
+          "reproduction_success": null,
+          "difference_accounting": null,
+          "environment_completeness": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.338745+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    },
+    {
+      "instance_id": "STUDY-SV-05",
+      "task_id": "SV-05",
+      "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\study_reference\\STUDY-SV-05.json",
+      "review": {
+        "instance_id": "STUDY-SV-05",
+        "status": "pending",
+        "review_checks": {
+          "issue_recall": null,
+          "issue_specificity": null,
+          "recommendation_actionability": null
+        },
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": [],
+        "promotion_status": "blocked_pending_human_review",
+        "created_at": "2026-12-07T19:09:06.341775+00:00"
+      },
+      "validation_errors": [],
+      "promotion_status": "blocked_pending_human_review"
+    }
+  ]
+}

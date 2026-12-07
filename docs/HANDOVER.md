@@ -72,29 +72,44 @@ Runtime configuration: [configs/agent_runtime.yaml](../configs/agent_runtime.yam
    - sequential execution and explicit local-model request budgets
 8. Diagnostic comparison runner and workflow scoring layer were added.
 9. Model-backed single-agent and multi-agent execution arms were implemented with preserved artifacts and traces.
-10. The model-backed five-task comparison was run with `qwen3:8b` and human-approved.
+10. The initial model-backed five-task comparison (`model-backed-comparison-20261207T172837Z`) was run with `qwen3:8b` and human-approved.
+11. Calibrated workflow-quality scoring (`src/metagentbench/scoring.py`) and descriptive comparison reports (`data/catalog/model_backed_comparison_report.json`, `docs/MODEL_BACKED_COMPARISON_REPORT.md`) were implemented via `scripts/score_model_backed_comparison.py`.
+12. Coordinator synthesis and verifier handoff (`specialist(s) -> coordinator -> verifier`, within 1 request per role) were added to `run_model_coordinated_instance` in `src/metagentbench/agents.py`.
+13. The updated five-task comparison (`model-backed-comparison-20261207T180616Z`) was run with `qwen3:8b` (`timeout_seconds: 300`), human-approved for scoring, and scored into the updated comparison report.
+14. Deterministic geographic near-duplicate leakage audit (`scripts/audit_geographic_leakage.py` -> `data/catalog/geographic_leakage_audit.json`) and `x_A`/`x_B` transformation & pixel-equivalence audit (`scripts/verify_paired_representations.py` -> `data/catalog/paired_representation_audit.json`) were implemented and run.
+   - Geographic/temporal scope observed: train `2018-06-01T00:45:00Z..2023-08-31T04:45:00Z` (823 scenes), test `2023-09-01T03:45:00Z..2024-09-30T09:15:00Z` (347 scenes), domain `lat=[7.5043, 36.9975]`, `lon=[68.0105, 95.5733]`.
+   - Leakage finding: 0 exact scene/patch/GPM-orbit/calendar-day overlaps, but 11 scene pairs within 72h (min gap `23.0h`) and 17 exact-tile (`0.0 km`) spatiotemporal pairs within `57.5h..71.0h` across the Aug 29–Sep 3, 2023 split transition (`status: near_duplicate_or_split_leakage_detected` — requires split-boundary decision before the 25-task study).
+   - Paired `x_A`/`x_B` verification: `valid: true`; 0 NaNs/Infs; `[0.0, 1.0]` bounded `float16`; exact `0.0` error against source `BT_patches`/`corrected` normalization (`50+50` sampled) and exact `manifest.csv` valid-label reconciliation (`27,066,502` train / `12,277,933` test); `57.8%` (`train`) / `58.0%` (`test`) pixel equality and `~1.7 K` overall MAE (`0.0114` / `0.0113` normalized).
+15. Replayability and provenance validation (`src/metagentbench/provenance.py`, `scripts/validate_replay_provenance.py` -> `data/catalog/replay_provenance_audit.json`) was added and wired into `run_model_single_agent_instance` / `run_model_coordinated_instance` via `run_manifest.json` (with `prompt_sha256`, `input_inventory`, and `runtime_config`).
+16. Geographic scope, temporal windows, verified `x_A`/`x_B` status, and the Aug 29–Sep 3, 2023 split-boundary note were recorded in `configs/datasets.yaml`, `configs/experiment_protocol.yaml`, and `docs/DATASET_PROFILE.md`.
+17. Structured deliverable (`required_artifacts` -> `artifacts/<name>.json`) and structured `assumptions` parsing/materialization (`parse_structured_response`) were implemented in `src/metagentbench/agents.py`, with role-vs-deliverable separation in `src/metagentbench/scoring.py` and `src/metagentbench/provenance.py`.
+18. Split-boundary sensitivity summary (`docs/SPLIT_BOUNDARY_REVIEW.md`), full 25-task concrete contracts (`benchmark/study_instances.yaml`), 25-task `ROLE_BY_TASK` and `CHECKERS` coverage, 25 candidate reference artifacts with pending review gates (`data/catalog/study_reference/` via `scripts/run_study_evaluator.py`), and the gated paired bootstrap + Holm-Bonferroni statistics module (`src/metagentbench/stats.py`) were added.
+19. Option A (`>72h` split-boundary sensitivity filter) was approved by the user and implemented via `buffered_test_mask` (`src/metagentbench/audits.py`) and `scripts/run_split_sensitivity_baselines.py` (`data/catalog/split_sensitivity_baseline.json`), retaining `2,159` of `2,197` test patches (`38` patches / `5` Sep 1–3, 2023 scenes excluded in the buffered sensitivity check without modifying external files).
+20. The 25-task human-review packet (`scripts/build_study_review_packet.py` -> `docs/STUDY_REVIEW_PACKET.md`) and gated 25-task runner/scorer (`scripts/run_study_comparison.py`, `scripts/score_study_comparison.py`) were added.
 
 ## Latest model-backed run
 
 Run directory:
 
-`D:\Projects\@GeoVision\MetAgentBench\data\runs\model-backed-comparison-20261207T172837Z`
+`D:\Projects\@GeoVision\MetAgentBench\data\runs\model-backed-comparison-20261207T180616Z`
 
 Summary:
 
-- 5 single-agent task outputs
-- 5 multi-agent task outputs
-- Multi-agent role artifacts for every task
-- All traces preserved
-- Total usage: 9,695 prompt tokens and 4,143 generated tokens
+- 5 single-agent task outputs (5 requests; 3,456 prompt tokens, 1,584 generated tokens)
+- 5 multi-agent task outputs with specialist -> coordinator synthesis -> verifier handoff (17 requests; 19,780 prompt tokens, 6,236 generated tokens)
+- Multi-agent role artifacts and synthesis/handoff traces preserved for every task
+- Total usage: 23,236 prompt tokens and 7,820 generated tokens (31,056 total)
 - Status: `model_backed_pilot_pending_human_review_no_scientific_claims`
-- Review: approved for scoring by the user
+- Review: approved for scoring by the user (`data/catalog/model_review/model-backed-comparison-20261207T180616Z.json`)
 
 Approval record:
 
-[data/catalog/model_review/model-backed-comparison-20261207T172837Z.json](../data/catalog/model_review/model-backed-comparison-20261207T172837Z.json)
+[data/catalog/model_review/model-backed-comparison-20261207T180616Z.json](../data/catalog/model_review/model-backed-comparison-20261207T180616Z.json)
 
-The run was initially interrupted by an Ollama HTTP timeout on SV-03. The first four tasks were preserved, and SV-03 was completed successfully with a longer local timeout. The final `comparison_summary.json` includes all 10 rows.
+Comparison report:
+
+- [data/catalog/model_backed_comparison_report.json](../data/catalog/model_backed_comparison_report.json)
+- [docs/MODEL_BACKED_COMPARISON_REPORT.md](../docs/MODEL_BACKED_COMPARISON_REPORT.md)
 
 ## Important safety and interpretation rules
 
@@ -116,7 +131,7 @@ Run from the repository root:
 py -m pytest -q
 ```
 
-Latest result: `29 passed`.
+Latest result: `52 passed`.
 
 ## Useful commands
 
@@ -150,17 +165,12 @@ py scripts/run_real_single_agent_pilot.py
 
 ### Immediate
 
-1. Score the approved model-backed outputs using workflow-quality metrics.
-2. Inspect whether the multi-agent roles need coordinator synthesis and verifier handoff; the current implementation runs role calls sequentially but does not yet perform a final model synthesis step.
-3. Produce a comparison report with descriptive arm-level metrics. Do not apply inferential claims to the five-task pilot.
+1. Optional: run a quick `qwen3:8b` pilot verification (or proceed after benchmark completion) to confirm `qwen3:8b` emits valid JSON `deliverables` and `assumptions` within `max_tokens: 384`.
 
 ### Benchmark completion
 
-4. Create authoritative, independently reviewed reference artifacts for the remaining 20 tasks.
-5. Complete geographic near-duplicate leakage review.
-6. Independently verify paired `x_A`/`x_B` transformations and pixel equivalence.
-7. Finalize geographic scope, temporal windows, and authoritative product procedures.
-8. Add full replayability and provenance validation.
+4. Complete human review of the 25 candidate reference artifacts in `data/catalog/study_reference/reviews/` (currently all 25 automated checks pass and remain `blocked_pending_human_review`).
+5. Approved Option A in `docs/SPLIT_BOUNDARY_REVIEW.md` (external splits untouched; full 347-scene test evaluation paired with a `>72h`-buffered sensitivity subset excluding 5 Sep 1–3, 2023 scenes / 38 patches).
 
 ### Final study
 

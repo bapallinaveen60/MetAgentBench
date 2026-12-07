@@ -1,0 +1,62 @@
+{
+  "instance_id": "STUDY-PP-05",
+  "task_id": "PP-05",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "preprocessing:PP-05",
+    "valid": true,
+    "evidence": {
+      "inputs": [
+        {
+          "path": "D:\\Projects\\@GeoVision\\PyGeoParallax-IN\\scripts\\pack_unet_dataset.py",
+          "exists": true,
+          "kind": "file",
+          "bytes": 2727,
+          "format": ".py",
+          "sha256": "ec447147395ce716a1c51b160303681c432a308ab7c3be58f0a5aa7870a2c3af"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\Insat_data\\unet_colab\\scripts\\train_unet_ab.py",
+          "exists": true,
+          "kind": "file",
+          "bytes": 13534,
+          "format": ".py",
+          "sha256": "69015bc4d9e6a668f1be63c63c050e360c7e0fd5fd31861fa5097fe15b0b7667"
+        },
+        {
+          "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\paired_representation_audit.json",
+          "exists": true,
+          "kind": "file",
+          "bytes": 6736,
+          "format": ".json",
+          "sha256": "3efa356a6e4b990bfae05a4d3171d769b1bd0829f7bf1e0f9da63056b71fbcef"
+        }
+      ],
+      "paired_representation_valid": true,
+      "temporal_summary": {
+        "train_scene_count": 823,
+        "test_scene_count": 347,
+        "train_unparsed_scenes": 0,
+        "test_unparsed_scenes": 0,
+        "train_utc_range": [
+          "2018-06-01T00:45:00+00:00",
+          "2023-08-31T04:45:00+00:00"
+        ],
+        "test_utc_range": [
+          "2023-09-01T03:45:00+00:00",
+          "2024-09-30T09:15:00+00:00"
+        ],
+        "min_train_test_time_gap_hours": 23.0
+      },
+      "domain_bounds": {
+        "patch_geo_count": 5082,
+        "lat_min": 7.5043,
+        "lat_max": 36.9975,
+        "lon_min": 68.0105,
+        "lon_max": 95.5733
+      }
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

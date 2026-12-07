@@ -1,0 +1,20 @@
+{
+  "instance_id": "STUDY-DF-01",
+  "task_id": "DF-01",
+  "reference_status": "candidate_pending_human_review",
+  "automated_check": {
+    "check": "data_fusion",
+    "valid": true,
+    "evidence": {
+      "scene_overlap": [],
+      "patch_overlap": [],
+      "model_representations": [
+        "A",
+        "B"
+      ],
+      "baseline_interpretation": "deterministic input-aware reference; not a neural model or agent result"
+    },
+    "issues": []
+  },
+  "ground_truth_status": "pending"
+}

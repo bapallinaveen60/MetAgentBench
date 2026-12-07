@@ -51,6 +51,22 @@ evaluation_policy:
   reference_answers: pending
   existing_model_comparisons: evidence_to_review_not_ground_truth
   required_provenance: [absolute_source_path, relative_file_identifier, checksum, product_metadata, transformation_log]
+  geographic_scope:
+    domain_name: India_INSAT_3DR_Mercator_grid
+    lat_range: [7.5043, 36.9975]
+    lon_range: [68.0105, 95.5733]
+    unique_grid_tiles: 42
+    audit_report: data/catalog/geographic_leakage_audit.json
+  temporal_windows:
+    train_utc: ["2018-06-01T00:45:00+00:00", "2023-08-31T04:45:00+00:00"]
+    test_utc: ["2023-09-01T03:45:00+00:00", "2024-09-30T09:15:00+00:00"]
+    min_train_test_gap_hours: 23.0
+    split_boundary_policy: option_a_72h_sensitivity_filter_approved
+    split_boundary_review_note: "Option A approved (2026-12-08): external splits stay untouched; evaluate full 347 test scenes alongside >72h-buffered subset excluding 5 Sep 1-3, 2023 scenes (38 patches)."
+  paired_representation_status:
+    verified: true
+    normalization: "clip((bt - 180) / 150, 0, 1) as float16"
+    audit_report: data/catalog/paired_representation_audit.json
 
 label_semantics:
   source: packed_INSAT_GPM_training_labels
