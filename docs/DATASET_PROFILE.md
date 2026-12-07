@@ -44,6 +44,17 @@ A global train-label-majority baseline has been run as a lower-bound reference. 
 
 These are baseline measurements, not multi-agent or learned-model results. The full report is [data/catalog/majority_baseline.json](../data/catalog/majority_baseline.json).
 
+An input-aware nearest-centroid baseline was also run independently for `x_A` and `x_B` using the four brightness-temperature channels. Results are evaluated only on valid test pixels:
+
+- `x_A` four-class: accuracy `0.4572`; macro F1 `0.3092`.
+- `x_B` four-class: accuracy `0.4545`; macro F1 `0.3102`.
+- `x_A` stratiform/convective: accuracy `0.6300`; macro F1 `0.6095`.
+- `x_B` stratiform/convective: accuracy `0.6282`; macro F1 `0.6080`.
+- `x_A` rain/no-rain: accuracy `0.7924`; macro F1 `0.6488`.
+- `x_B` rain/no-rain: accuracy `0.7921`; macro F1 `0.6485`.
+
+This is a deterministic feature baseline, not a trained neural model or multi-agent result. The complete report is [data/catalog/input_baseline.json](../data/catalog/input_baseline.json).
+
 ## Reproducibility rules
 
 - Treat all external paths as read-only.

@@ -85,3 +85,55 @@ def load_label_array(path: str | Path) -> np.ndarray:
     """Load only the precipitation-label array from a packed NPZ file."""
     with np.load(Path(path), allow_pickle=False) as archive:
         return archive["precip_type"]
+
+
+def fit_centroids(features: np.ndarray, labels: np.ndarray, task: str, sample_limit: int = 300_000, ignore_value: int = -99) -> np.ndarray:
+    """Fit one mean feature vector per class using a deterministic sample."""
+    mapped = remap_labels(labels, task, ignore_value).reshape(-1)
+    flat_features = features.reshape(-1, features.shape[-1])
+    valid_indices = np.flatnonzero(mapped != ignore_value)
+    if valid_indices.size == 0:
+        raise ValueError(f"No valid training labels available for task {task}")
+    stride = max(1, valid_indices.size // sample_limit)
+    selected = valid_indices[::stride]
+    class_count = len(TASK_NAMES[task])
+    centroids = np.zeros((class_count, flat_features.shape[-1]), dtype=np.float64)
+    for class_index in range(class_count):
+        class_features = flat_features[selected[mapped[selected] == class_index]].astype(np.float32)
+        if class_features.size == 0:
+            raise ValueError(f"No samples for class {class_index} in task {task}")
+        centroids[class_index] = class_features.mean(axis=0)
+    return centroids
+
+
+def predict_centroids(features: np.ndarray, centroids: np.ndarray, labels: np.ndarray, task: str, ignore_value: int = -99, chunk_size: int = 1_000_000) -> dict[str, Any]:
+    """Predict by nearest centroid and score only valid test labels."""
+    mapped = remap_labels(labels, task, ignore_value).reshape(-1)
+    flat_features = features.reshape(-1, features.shape[-1])
+    valid_indices = np.flatnonzero(mapped != ignore_value)
+    class_count = len(TASK_NAMES[task])
+    confusion = np.zeros((class_count, class_count), dtype=np.int64)
+    for start in range(0, valid_indices.size, chunk_size):
+        indices = valid_indices[start : start + chunk_size]
+        chunk = flat_features[indices].astype(np.float32)
+        distances = ((chunk[:, None, :] - centroids[None, :, :]) ** 2).sum(axis=2)
+        predictions = np.argmin(distances, axis=1)
+        np.add.at(confusion, (mapped[indices], predictions), 1)
+    return {
+        "test_valid_pixels": int(valid_indices.size),
+        "test_confusion_matrix": confusion.tolist(),
+        "metrics": classification_metrics(confusion),
+    }
+
+
+def nearest_centroid_baseline(train_features: np.ndarray, train_labels: np.ndarray, test_features: np.ndarray, test_labels: np.ndarray, task: str, sample_limit: int = 300_000) -> dict[str, Any]:
+    """Fit and score a nearest-centroid baseline for one input representation."""
+    centroids = fit_centroids(train_features, train_labels, task, sample_limit=sample_limit)
+    result = predict_centroids(test_features, centroids, test_labels, task)
+    result.update({
+        "task": task,
+        "class_names": TASK_NAMES[task],
+        "centroids": centroids.tolist(),
+        "training_sample_limit": sample_limit,
+    })
+    return result
