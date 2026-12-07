@@ -1,14 +1,14 @@
 runtime_version: "0.1"
-enabled: false
-provider: openai
-model: pending_user_selection
-endpoint: pending_user_selection
-api_key_env: OPENAI_API_KEY
+enabled: true
+provider: ollama
+model: qwen3:8b
+endpoint: http://localhost:11434
+activation_status: local_model_available
 credentials_source: environment_only
 budget:
-  max_requests: pending
-  max_tokens: pending
-  max_cost: pending
+  max_requests: 1
+  max_tokens: 256
+  max_cost: 0
 safety:
   allow_external_network: false
   require_trace: true

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
 import yaml
+from urllib import request as urllib_request
 
 
 @dataclass(frozen=True)
@@ -66,6 +68,37 @@ class OpenAIResponsesBackend:
         )
 
 
+class OllamaChatBackend:
+    """Ollama chat backend using the local HTTP API."""
+
+    def __init__(self, model: str, endpoint: str = "http://localhost:11434", opener: Any = urllib_request.urlopen):
+        self.model = model
+        self.endpoint = endpoint.rstrip("/")
+        self.opener = opener
+
+    def run(self, request: AgentRequest) -> AgentResponse:
+        payload = {
+            "model": self.model,
+            "messages": [{"role": "user", "content": request.prompt}],
+            "stream": False,
+        }
+        http_request = urllib_request.Request(
+            f"{self.endpoint}/api/chat",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with self.opener(http_request, timeout=120) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        return AgentResponse(
+            text=data["message"]["content"],
+            claims=[],
+            evidence_references=list(request.evidence.get("source_paths", [])),
+            backend=f"ollama:{self.model}",
+            usage={"prompt_eval_count": data.get("prompt_eval_count"), "eval_count": data.get("eval_count")},
+        )
+
+
 def load_runtime_config(path: str | Path) -> dict[str, Any]:
     """Load model runtime configuration without creating a provider client."""
     with Path(path).open(encoding="utf-8") as stream:
@@ -76,6 +109,11 @@ def create_backend(config: dict[str, Any]) -> AgentBackend:
     """Return a fail-closed backend until a real provider adapter is approved."""
     if config.get("enabled") is not True:
         return UnconfiguredBackend()
+    if config.get("provider") == "ollama":
+        model = config.get("model")
+        if not model or str(model).startswith("pending_"):
+            raise RuntimeError("Choose a concrete Ollama model before enabling the runtime")
+        return OllamaChatBackend(model, config.get("endpoint", "http://localhost:11434"))
     if config.get("provider") != "openai":
         raise NotImplementedError(f"No provider adapter is installed for {config.get('provider')!r}")
     model = config.get("model")
