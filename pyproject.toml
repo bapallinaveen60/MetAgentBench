@@ -7,7 +7,7 @@ name = "metagentbench"
 version = "0.1.0"
 description = "Benchmark contracts for multi-agent satellite meteorological data analysis"
 requires-python = ">=3.10"
-dependencies = ["pyyaml>=6.0"]
+dependencies = ["h5py>=3.9", "numpy>=1.24", "pyyaml>=6.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]

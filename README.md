@@ -28,6 +28,7 @@ docs/MVP.md                Scope, assumptions, and acceptance criteria
 docs/DATASET_PROFILE.md   Dataset roles and reproducibility rules
 src/metagentbench/         Initial package
 scripts/audit_datasets.py  Dataset catalog and split audit
+scripts/validate_study_inputs.py  Input schema and manifest validation
 tests/                     Contract tests
 ```
 
@@ -46,6 +47,7 @@ To refresh the local dataset audit:
 
 ```powershell
 py scripts/audit_datasets.py
+py scripts/validate_study_inputs.py
 ```
 
 ## Status
