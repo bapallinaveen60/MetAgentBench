@@ -8,4 +8,4 @@ def test_ollama_runtime_is_configured_for_local_smoke_test():
     assert config["enabled"] is True
     assert config["provider"] == "ollama"
     assert config["model"] == "qwen3:8b"
-    assert config["budget"]["max_requests"] == 1
+    assert config["budget"]["max_requests"] == 5

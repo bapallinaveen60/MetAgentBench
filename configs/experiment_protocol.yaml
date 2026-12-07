@@ -66,9 +66,10 @@ reporting:
   compute_budget:
     scope: pilot
     max_parallel_tasks: 1
-    max_requests_per_task: 1
+    single_agent_max_requests_per_task: 1
+    multi_agent_max_requests_per_task: 5
     max_output_tokens_per_request: 384
     local_model: "ollama:qwen3:8b"
     network_access: false
-    note: "Budget is a reproducibility cap for the five-task pilot, not a performance claim."
+    note: "The single-agent arm uses one request; the multi-agent arm uses at most one request per declared role. This is a reproducibility cap, not a performance claim."
   claim_policy: report measurements only after protocol and reference artifacts are reviewed

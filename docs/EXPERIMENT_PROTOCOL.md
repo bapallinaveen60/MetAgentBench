@@ -31,6 +31,6 @@ Pixel analyses use accuracy, macro F1, per-class F1, and CSI. Workflow analyses 
 
 - Confidence intervals: paired nonparametric bootstrap over benchmark task instances, 1,000 resamples, percentile 95% intervals, seed 42. Pixel values are not treated as independent task instances.
 - Multiple comparisons: Holm-Bonferroni correction at alpha 0.05 for the primary workflow-quality metric family. Pilot outputs remain descriptive until the full evaluation design is enabled.
-- Pilot compute budget: one sequential request per task, at most 384 output tokens, local `ollama:qwen3:8b`, no network access, and no parallel tasks.
+- Pilot compute budget: one sequential request per task for the single-agent arm and at most one request per declared role (maximum five) for the multi-agent arm; each request is capped at 384 output tokens, uses local `ollama:qwen3:8b`, has no network access, and runs without parallel tasks.
 
 These decisions make the MVP comparison reproducible; they do not constitute experiment results. Full-registry reference artifacts, the single-agent implementation, the multi-agent implementation, and final human-review coverage remain incomplete.
