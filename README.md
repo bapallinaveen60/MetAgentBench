@@ -32,6 +32,7 @@ docs/MVP.md                Scope, assumptions, and acceptance criteria
 docs/DATASET_PROFILE.md   Dataset roles and reproducibility rules
 docs/PILOT.md              Pilot execution order and acceptance gate
 docs/EXPERIMENT_PROTOCOL.md  Experiment arms, metrics, and controls
+docs/PROJECT_GUIDE.md  Comprehensive project report and technical guide
 src/metagentbench/         Initial package
 scripts/audit_datasets.py  Dataset catalog and split audit
 scripts/audit_geographic_leakage.py  Geographic, orbital, and temporal near-duplicate leakage audit
