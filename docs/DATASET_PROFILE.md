@@ -26,6 +26,12 @@ This supports controlled agent tasks around dataset discovery, schema inspection
 
 `PyGeoParallax-IN/datasets` contains three visible GPM Ku-band HDF5 files under the India 2022 monsoon collection. Their exact product metadata, checksums, and relationship to each INSAT scene must be recorded during dataset-catalog work.
 
+## Label audit findings
+
+The current NPZ label audit reports the same observed values in both splits: `-99`, `-1`, `1`, `3`, `4`, and `5`. The documented ignored value is `-99`; it accounts for approximately 67.5% of training pixels and 65.9% of test pixels. The remaining values must be mapped to documented precipitation classes before any class-based score is reported. The audit output is [data/catalog/label_audit.json](../data/catalog/label_audit.json).
+
+The paired `x_A` and `x_B` arrays are schema-aligned with `precip_type`, but pixel-value equivalence has not yet been independently checked. Existing model comparison files remain prior analysis artifacts, not ground truth.
+
 ## Reproducibility rules
 
 - Treat all external paths as read-only.
