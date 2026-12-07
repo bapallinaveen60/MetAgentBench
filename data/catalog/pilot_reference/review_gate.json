@@ -1,107 +1,107 @@
 {
   "candidate_count": 5,
-  "approved_count": 0,
-  "status": "blocked_pending_human_review",
+  "approved_count": 5,
+  "status": "approved_for_reference_promotion",
   "reviews": [
     {
       "instance_id": "PILOT-DD-01",
       "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\pilot_reference\\PILOT-DD-01.json",
       "review": {
         "instance_id": "PILOT-DD-01",
-        "status": "pending",
+        "status": "approved",
         "review_checks": {
-          "evidence_quality": null,
-          "artifact_completeness": null,
-          "scientific_validity": null
+          "evidence_quality": true,
+          "artifact_completeness": true,
+          "scientific_validity": true
         },
-        "reviewer": null,
-        "reviewed_at": null,
-        "notes": [],
-        "promotion_status": "blocked_pending_human_review",
-        "created_at": "2026-12-07T15:18:39.221126+00:00"
+        "reviewer": "user (chat approval)",
+        "reviewed_at": "2026-12-07 (chat confirmation)",
+        "notes": [
+          "User reviewed the pilot packet and confirmed it looks fine."
+        ]
       },
       "validation_errors": [],
-      "promotion_status": "blocked_pending_human_review"
+      "promotion_status": "approved_for_reference_promotion"
     },
     {
       "instance_id": "PILOT-DF-01",
       "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\pilot_reference\\PILOT-DF-01.json",
       "review": {
         "instance_id": "PILOT-DF-01",
-        "status": "pending",
+        "status": "approved",
         "review_checks": {
-          "evidence_quality": null,
-          "artifact_completeness": null,
-          "scientific_validity": null
+          "evidence_quality": true,
+          "artifact_completeness": true,
+          "scientific_validity": true
         },
-        "reviewer": null,
-        "reviewed_at": null,
-        "notes": [],
-        "promotion_status": "blocked_pending_human_review",
-        "created_at": "2026-12-07T15:18:39.228236+00:00"
+        "reviewer": "user (chat approval)",
+        "reviewed_at": "2026-12-07 (chat confirmation)",
+        "notes": [
+          "User reviewed the pilot packet and confirmed it looks fine."
+        ]
       },
       "validation_errors": [],
-      "promotion_status": "blocked_pending_human_review"
+      "promotion_status": "approved_for_reference_promotion"
     },
     {
       "instance_id": "PILOT-PP-02",
       "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\pilot_reference\\PILOT-PP-02.json",
       "review": {
         "instance_id": "PILOT-PP-02",
-        "status": "pending",
+        "status": "approved",
         "review_checks": {
-          "evidence_quality": null,
-          "artifact_completeness": null,
-          "scientific_validity": null
+          "evidence_quality": true,
+          "artifact_completeness": true,
+          "scientific_validity": true
         },
-        "reviewer": null,
-        "reviewed_at": null,
-        "notes": [],
-        "promotion_status": "blocked_pending_human_review",
-        "created_at": "2026-12-07T15:18:39.235584+00:00"
+        "reviewer": "user (chat approval)",
+        "reviewed_at": "2026-12-07 (chat confirmation)",
+        "notes": [
+          "User reviewed the pilot packet and confirmed it looks fine."
+        ]
       },
       "validation_errors": [],
-      "promotion_status": "blocked_pending_human_review"
+      "promotion_status": "approved_for_reference_promotion"
     },
     {
       "instance_id": "PILOT-SA-02",
       "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\pilot_reference\\PILOT-SA-02.json",
       "review": {
         "instance_id": "PILOT-SA-02",
-        "status": "pending",
+        "status": "approved",
         "review_checks": {
-          "evidence_quality": null,
-          "artifact_completeness": null,
-          "scientific_validity": null
+          "evidence_quality": true,
+          "artifact_completeness": true,
+          "scientific_validity": true
         },
-        "reviewer": null,
-        "reviewed_at": null,
-        "notes": [],
-        "promotion_status": "blocked_pending_human_review",
-        "created_at": "2026-12-07T15:18:39.242410+00:00"
+        "reviewer": "user (chat approval)",
+        "reviewed_at": "2026-12-07 (chat confirmation)",
+        "notes": [
+          "User reviewed the pilot packet and confirmed it looks fine."
+        ]
       },
       "validation_errors": [],
-      "promotion_status": "blocked_pending_human_review"
+      "promotion_status": "approved_for_reference_promotion"
     },
     {
       "instance_id": "PILOT-SV-03",
       "candidate": "D:\\Projects\\@GeoVision\\MetAgentBench\\data\\catalog\\pilot_reference\\PILOT-SV-03.json",
       "review": {
         "instance_id": "PILOT-SV-03",
-        "status": "pending",
+        "status": "approved",
         "review_checks": {
-          "evidence_quality": null,
-          "artifact_completeness": null,
-          "scientific_validity": null
+          "evidence_quality": true,
+          "artifact_completeness": true,
+          "scientific_validity": true
         },
-        "reviewer": null,
-        "reviewed_at": null,
-        "notes": [],
-        "promotion_status": "blocked_pending_human_review",
-        "created_at": "2026-12-07T15:18:39.249764+00:00"
+        "reviewer": "user (chat approval)",
+        "reviewed_at": "2026-12-07 (chat confirmation)",
+        "notes": [
+          "User reviewed the pilot packet and confirmed it looks fine."
+        ]
       },
       "validation_errors": [],
-      "promotion_status": "blocked_pending_human_review"
+      "promotion_status": "approved_for_reference_promotion"
     }
   ]
 }

@@ -1,10 +1,10 @@
 # Pilot review packet
 
-This packet contains candidate evidence summaries for human review. It is not an approval and does not promote any artifact to benchmark ground truth.
+This packet contains evidence summaries and the recorded human-review decision. It does not promote any scientific experiment result to a measured outcome.
 
 - Candidate instances: 5
-- Approved instances: 0
-- Current gate status: `blocked_pending_human_review`
+- Approved instances: 5
+- Current gate status: `approved_for_reference_promotion`
 
 ## Review protocol
 
@@ -15,65 +15,65 @@ For each instance, inspect the linked candidate JSON and its source reports. Rec
 - Task: `DD-01`
 - Candidate artifact: `D:/Projects/@GeoVision/MetAgentBench/data/catalog/pilot_reference/PILOT-DD-01.json`
 - Automated check: `True`
-- Promotion status: `blocked_pending_human_review`
+- Promotion status: `approved_for_reference_promotion`
 - Reviewer decisions required:
   - Evidence quality: Does each substantive statement have an appropriate source?
   - Artifact completeness: Are all required outputs present and readable?
   - Scientific validity: Are units, labels, masks, uncertainty, and limitations handled correctly?
-- Current reviewer: not assigned
-- Current decision: pending
+- Current reviewer: user (chat approval)
+- Current decision: approved
 
 ## PILOT-DF-01
 
 - Task: `DF-01`
 - Candidate artifact: `D:/Projects/@GeoVision/MetAgentBench/data/catalog/pilot_reference/PILOT-DF-01.json`
 - Automated check: `True`
-- Promotion status: `blocked_pending_human_review`
+- Promotion status: `approved_for_reference_promotion`
 - Reviewer decisions required:
   - Evidence quality: Does each substantive statement have an appropriate source?
   - Artifact completeness: Are all required outputs present and readable?
   - Scientific validity: Are units, labels, masks, uncertainty, and limitations handled correctly?
-- Current reviewer: not assigned
-- Current decision: pending
+- Current reviewer: user (chat approval)
+- Current decision: approved
 
 ## PILOT-PP-02
 
 - Task: `PP-02`
 - Candidate artifact: `D:/Projects/@GeoVision/MetAgentBench/data/catalog/pilot_reference/PILOT-PP-02.json`
 - Automated check: `True`
-- Promotion status: `blocked_pending_human_review`
+- Promotion status: `approved_for_reference_promotion`
 - Reviewer decisions required:
   - Evidence quality: Does each substantive statement have an appropriate source?
   - Artifact completeness: Are all required outputs present and readable?
   - Scientific validity: Are units, labels, masks, uncertainty, and limitations handled correctly?
-- Current reviewer: not assigned
-- Current decision: pending
+- Current reviewer: user (chat approval)
+- Current decision: approved
 
 ## PILOT-SA-02
 
 - Task: `SA-02`
 - Candidate artifact: `D:/Projects/@GeoVision/MetAgentBench/data/catalog/pilot_reference/PILOT-SA-02.json`
 - Automated check: `True`
-- Promotion status: `blocked_pending_human_review`
+- Promotion status: `approved_for_reference_promotion`
 - Reviewer decisions required:
   - Evidence quality: Does each substantive statement have an appropriate source?
   - Artifact completeness: Are all required outputs present and readable?
   - Scientific validity: Are units, labels, masks, uncertainty, and limitations handled correctly?
-- Current reviewer: not assigned
-- Current decision: pending
+- Current reviewer: user (chat approval)
+- Current decision: approved
 
 ## PILOT-SV-03
 
 - Task: `SV-03`
 - Candidate artifact: `D:/Projects/@GeoVision/MetAgentBench/data/catalog/pilot_reference/PILOT-SV-03.json`
 - Automated check: `True`
-- Promotion status: `blocked_pending_human_review`
+- Promotion status: `approved_for_reference_promotion`
 - Reviewer decisions required:
   - Evidence quality: Does each substantive statement have an appropriate source?
   - Artifact completeness: Are all required outputs present and readable?
   - Scientific validity: Are units, labels, masks, uncertainty, and limitations handled correctly?
-- Current reviewer: not assigned
-- Current decision: pending
+- Current reviewer: user (chat approval)
+- Current decision: approved
 
 ## Blocking conditions
 

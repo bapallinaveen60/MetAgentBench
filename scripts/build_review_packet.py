@@ -14,7 +14,7 @@ def build_packet() -> str:
     lines = [
         "# Pilot review packet",
         "",
-        "This packet contains candidate evidence summaries for human review. It is not an approval and does not promote any artifact to benchmark ground truth.",
+        "This packet contains evidence summaries and the recorded human-review decision. It does not promote any scientific experiment result to a measured outcome.",
         "",
         f"- Candidate instances: {gate['candidate_count']}",
         f"- Approved instances: {gate['approved_count']}",
@@ -28,6 +28,8 @@ def build_packet() -> str:
     for item in gate["reviews"]:
         candidate = json.loads(Path(item["candidate"]).read_text(encoding="utf-8"))
         automated = candidate["automated_check"]
+        decision = "approved" if item["promotion_status"] == "approved_for_reference_promotion" else "pending"
+        reviewer = item["review"].get("reviewer") or "not assigned"
         lines.extend([
             f"## {item['instance_id']}",
             "",
@@ -39,8 +41,8 @@ def build_packet() -> str:
             "  - Evidence quality: Does each substantive statement have an appropriate source?",
             "  - Artifact completeness: Are all required outputs present and readable?",
             "  - Scientific validity: Are units, labels, masks, uncertainty, and limitations handled correctly?",
-            "- Current reviewer: not assigned",
-            "- Current decision: pending",
+            f"- Current reviewer: {reviewer}",
+            f"- Current decision: {decision}",
             "",
         ])
     lines.extend([

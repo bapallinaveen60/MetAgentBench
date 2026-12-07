@@ -1,0 +1,12 @@
+{
+  "instance_id": "PILOT-PP-02",
+  "status": "approved",
+  "review_checks": {
+    "evidence_quality": true,
+    "artifact_completeness": true,
+    "scientific_validity": true
+  },
+  "reviewer": "user (chat approval)",
+  "reviewed_at": "2026-12-07 (chat confirmation)",
+  "notes": ["User reviewed the pilot packet and confirmed it looks fine."]
+}
