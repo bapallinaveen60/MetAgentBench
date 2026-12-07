@@ -1,0 +1,15 @@
+runtime_version: "0.1"
+enabled: false
+provider: pending_user_selection
+model: pending_user_selection
+endpoint: pending_user_selection
+credentials_source: environment_only
+budget:
+  max_requests: pending
+  max_tokens: pending
+  max_cost: pending
+safety:
+  allow_external_network: false
+  require_trace: true
+  require_evidence_references: true
+  prohibit_unreviewed_ground_truth: true

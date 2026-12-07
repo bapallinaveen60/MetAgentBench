@@ -25,6 +25,7 @@ benchmark/pilot_instances.yaml  Five concrete pilot task instances
 configs/mvp.yaml           Runtime and data-location defaults
 configs/datasets.yaml      External study dataset profile
 configs/experiment_protocol.yaml  Controlled comparison design
+configs/agent_runtime.yaml  Provider-neutral model runtime settings
 data/catalog/              Generated inventory and leakage reports
 docs/MVP.md                Scope, assumptions, and acceptance criteria
 docs/DATASET_PROFILE.md   Dataset roles and reproducibility rules
