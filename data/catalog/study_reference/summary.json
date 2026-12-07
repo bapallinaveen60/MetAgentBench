@@ -2,6 +2,6 @@
   "study_version": "0.1",
   "instance_count": 25,
   "automated_checks_passed": 25,
-  "human_review_status": "pending",
-  "reference_status": "candidate_pending_human_review"
+  "human_review_status": "approved",
+  "reference_status": "approved_for_reference_promotion"
 }

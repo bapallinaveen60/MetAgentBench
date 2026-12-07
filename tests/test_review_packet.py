@@ -11,9 +11,9 @@ def test_review_packet_stays_pending():
     assert packet.count("Current decision: approved") == 5
 
 
-def test_study_review_packet_covers_all_25_pending_candidates():
+def test_study_review_packet_reflects_all_25_approved_candidates():
     packet = build_study_packet()
     assert "Candidate instances: 25" in packet
-    assert "blocked_pending_human_review" in packet
+    assert "approved_for_reference_promotion" in packet
     assert "Option A approved" in packet
-    assert packet.count("Current decision: pending") == 25
+    assert packet.count("Current decision: approved") == 25

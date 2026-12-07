@@ -91,6 +91,16 @@ def test_parse_structured_response_supports_json_and_markdown_sections():
     plain = parse_structured_response("Plain note without sections.", ["dataset_catalog"])
     assert plain == {"deliverables": {}, "assumptions": [], "parsed_format": "plain_text"}
 
+    truncated = (
+        '{\n  "summary": "train.npz and test.npz checked.",\n'
+        '  "deliverables": {"dataset_catalog": "train.npz and test.npz"},\n'
+        '  "assumptions": ["Checksums deferred.", "Truncated item'
+    )
+    repaired = parse_structured_response(truncated, ["dataset_catalog", "limitation_register"])
+    assert repaired["parsed_format"] == "json"
+    assert repaired["deliverables"] == {"dataset_catalog": "train.npz and test.npz"}
+    assert repaired["assumptions"] == ["Checksums deferred.", "Truncated item"]
+
 
 class _StructuredFakeBackend:
     def run(self, request):

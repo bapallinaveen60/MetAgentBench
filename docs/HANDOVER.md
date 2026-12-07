@@ -86,6 +86,7 @@ Runtime configuration: [configs/agent_runtime.yaml](../configs/agent_runtime.yam
 18. Split-boundary sensitivity summary (`docs/SPLIT_BOUNDARY_REVIEW.md`), full 25-task concrete contracts (`benchmark/study_instances.yaml`), 25-task `ROLE_BY_TASK` and `CHECKERS` coverage, 25 candidate reference artifacts with pending review gates (`data/catalog/study_reference/` via `scripts/run_study_evaluator.py`), and the gated paired bootstrap + Holm-Bonferroni statistics module (`src/metagentbench/stats.py`) were added.
 19. Option A (`>72h` split-boundary sensitivity filter) was approved by the user and implemented via `buffered_test_mask` (`src/metagentbench/audits.py`) and `scripts/run_split_sensitivity_baselines.py` (`data/catalog/split_sensitivity_baseline.json`), retaining `2,159` of `2,197` test patches (`38` patches / `5` Sep 1–3, 2023 scenes excluded in the buffered sensitivity check without modifying external files).
 20. The 25-task human-review packet (`scripts/build_study_review_packet.py` -> `docs/STUDY_REVIEW_PACKET.md`) and gated 25-task runner/scorer (`scripts/run_study_comparison.py`, `scripts/score_study_comparison.py`) were added.
+21. All 25 candidate study reference records in `data/catalog/study_reference/reviews/` were inspected and human-approved (`review_gate.json` status: `approved_for_reference_promotion`, `25/25`), unlocking `scripts/run_study_comparison.py`.
 
 ## Latest model-backed run
 
@@ -169,8 +170,7 @@ py scripts/run_real_single_agent_pilot.py
 
 ### Benchmark completion
 
-4. Complete human review of the 25 candidate reference artifacts in `data/catalog/study_reference/reviews/` (currently all 25 automated checks pass and remain `blocked_pending_human_review`).
-5. Approved Option A in `docs/SPLIT_BOUNDARY_REVIEW.md` (external splits untouched; full 347-scene test evaluation paired with a `>72h`-buffered sensitivity subset excluding 5 Sep 1–3, 2023 scenes / 38 patches).
+4. Benchmark completion gates (`25/25` reference reviews in `data/catalog/study_reference/review_gate.json` and Option A split-boundary review in `docs/SPLIT_BOUNDARY_REVIEW.md`) are approved. Proceed to Final study.
 
 ### Final study
 

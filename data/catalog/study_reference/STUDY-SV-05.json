@@ -27,9 +27,9 @@
           "path": "D:\\Projects\\@GeoVision\\MetAgentBench\\configs\\experiment_protocol.yaml",
           "exists": true,
           "kind": "file",
-          "bytes": 3327,
+          "bytes": 3311,
           "format": ".yaml",
-          "sha256": "494ed55d09d140b6c015ce5871c40cba0d6e17fdc1baeddd583d7fb1b4a4dc3a"
+          "sha256": "6a730251c59888a7d065971df04474c655fbe96016f68dd7c2ccf389954c4e2d"
         }
       ],
       "report_status": "descriptive_pilot_comparison_no_scientific_claims",

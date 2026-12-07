@@ -1,14 +1,16 @@
 {
   "instance_id": "STUDY-DF-02",
-  "status": "pending",
+  "status": "approved",
   "review_checks": {
-    "match_validity": null,
-    "rejection_transparency": null,
-    "metadata_completeness": null
+    "match_validity": true,
+    "rejection_transparency": true,
+    "metadata_completeness": true
   },
-  "reviewer": null,
-  "reviewed_at": null,
-  "notes": [],
-  "promotion_status": "blocked_pending_human_review",
+  "reviewer": "user (chat approval)",
+  "reviewed_at": "2026-12-08 (chat confirmation)",
+  "notes": [
+    "User inspected all 25 candidate study tasks and approved promotion to study reference gate."
+  ],
+  "promotion_status": "approved_for_reference_promotion",
   "created_at": "2026-12-07T19:09:06.293841+00:00"
 }

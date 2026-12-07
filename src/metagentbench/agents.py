@@ -139,6 +139,70 @@ def _norm_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
+def _repair_truncated_json(candidate: str) -> dict[str, Any] | None:
+    """Recover complete top-level fields from a JSON object truncated near the token cap."""
+    text = candidate.strip()
+    if not text.startswith("{"):
+        return None
+    stack: list[str] = []
+    in_string = False
+    escape = False
+    for ch in text:
+        if escape:
+            escape = False
+            continue
+        if ch == "\\" and in_string:
+            escape = True
+            continue
+        if ch == '"':
+            in_string = not in_string
+            continue
+        if in_string:
+            continue
+        if ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]" and stack:
+            stack.pop()
+
+    attempts: list[str] = []
+    trimmed = text.rstrip()
+    if in_string:
+        if trimmed.endswith("\\"):
+            trimmed = trimmed[:-1]
+        attempts.append(trimmed + '"' + "".join(reversed(stack)))
+    last_comma = text.rfind(",")
+    if last_comma > 0:
+        prefix = text[:last_comma].rstrip()
+        p_stack: list[str] = []
+        p_str = False
+        p_esc = False
+        for ch in prefix:
+            if p_esc:
+                p_esc = False
+                continue
+            if ch == "\\" and p_str:
+                p_esc = True
+                continue
+            if ch == '"':
+                p_str = not p_str
+                continue
+            if not p_str:
+                if ch in "{[":
+                    p_stack.append("}" if ch == "{" else "]")
+                elif ch in "}]" and p_stack:
+                    p_stack.pop()
+        if not p_str:
+            attempts.append(prefix + "".join(reversed(p_stack)))
+    for attempt in attempts:
+        try:
+            parsed = json.loads(attempt)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict):
+            return parsed
+    return None
+
+
 def _extract_json_object(text: str) -> dict[str, Any] | None:
     stripped = text.strip()
     candidates = [stripped]
@@ -155,6 +219,10 @@ def _extract_json_object(text: str) -> dict[str, Any] | None:
             continue
         if isinstance(parsed, dict):
             return parsed
+    if start != -1:
+        repaired = _repair_truncated_json(stripped[start:])
+        if repaired is not None:
+            return repaired
     return None
 
 
@@ -269,14 +337,16 @@ def _model_prompt(
 ) -> str:
     if expect_deliverables:
         format_hint = (
-            'Return a concise JSON object with keys "summary" (factual notes citing supplied source paths), '
-            '"deliverables" (object keyed by required_artifacts names), and '
-            '"assumptions" (list of explicit assumptions, deferred checksums, missing evidence, and limitations).'
+            'Keep the entire JSON under 240 tokens. Return a JSON object with keys: '
+            '"summary" (1-2 concise sentences citing source filenames), '
+            '"deliverables" (object keyed by required_artifacts names, 1 short sentence each), and '
+            '"assumptions" (up to 3 brief strings stating deferred checksums, missing evidence, or limitations).'
         )
     else:
         format_hint = (
-            'Return a concise JSON object with keys "summary" (factual notes citing supplied source paths) and '
-            '"assumptions" (list of explicit assumptions, deferred checksums, missing evidence, and limitations).'
+            'Keep the entire JSON under 220 tokens. Return a JSON object with keys: '
+            '"summary" (1-2 concise sentences citing source filenames) and '
+            '"assumptions" (up to 3 brief strings stating deferred checksums, missing evidence, or limitations).'
         )
     return (
         f"You are the {role} in MetAgentBench task {instance['instance_id']}. {instruction}\n"

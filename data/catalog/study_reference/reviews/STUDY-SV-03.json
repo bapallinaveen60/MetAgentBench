@@ -1,14 +1,16 @@
 {
   "instance_id": "STUDY-SV-03",
-  "status": "pending",
+  "status": "approved",
   "review_checks": {
-    "evidence_is_sufficient": null,
-    "external_paths_are_explicit": null,
-    "results_are_not_overclaimed": null
+    "evidence_is_sufficient": true,
+    "external_paths_are_explicit": true,
+    "results_are_not_overclaimed": true
   },
-  "reviewer": null,
-  "reviewed_at": null,
-  "notes": [],
-  "promotion_status": "blocked_pending_human_review",
+  "reviewer": "user (chat approval)",
+  "reviewed_at": "2026-12-08 (chat confirmation)",
+  "notes": [
+    "User inspected all 25 candidate study tasks and approved promotion to study reference gate."
+  ],
+  "promotion_status": "approved_for_reference_promotion",
   "created_at": "2026-12-07T19:09:06.336753+00:00"
 }

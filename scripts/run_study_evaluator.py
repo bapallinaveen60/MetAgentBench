@@ -48,24 +48,21 @@ def main() -> None:
             }
         )
 
+    approved_count = sum(item["promotion_status"] == "approved_for_reference_promotion" for item in review_records)
+    all_approved = bool(review_records) and approved_count == len(review_records)
     summary = {
         "study_version": study["study_version"],
         "instance_count": len(evaluations),
         "automated_checks_passed": sum(item["automated_check"]["valid"] for item in evaluations),
-        "human_review_status": "pending",
-        "reference_status": "candidate_pending_human_review",
+        "human_review_status": "approved" if all_approved else "pending",
+        "reference_status": "approved_for_reference_promotion" if all_approved else "candidate_pending_human_review",
     }
     (OUTPUT_ROOT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
-    approved_count = sum(item["promotion_status"] == "approved_for_reference_promotion" for item in review_records)
     gate = {
         "candidate_count": len(review_records),
         "approved_count": approved_count,
-        "status": (
-            "approved_for_reference_promotion"
-            if review_records and approved_count == len(review_records)
-            else "blocked_pending_human_review"
-        ),
+        "status": "approved_for_reference_promotion" if all_approved else "blocked_pending_human_review",
         "reviews": review_records,
     }
     (OUTPUT_ROOT / "review_gate.json").write_text(json.dumps(gate, indent=2) + "\n", encoding="utf-8")
