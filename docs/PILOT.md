@@ -1,0 +1,23 @@
+# Pilot benchmark
+
+The first executable pilot contains five instances, one from each benchmark family. The instance contracts are in [benchmark/pilot_instances.yaml](../benchmark/pilot_instances.yaml).
+
+## Pilot policy
+
+- Inputs point to the existing external datasets and local audit artifacts.
+- Agents must report source identifiers, transformations, assumptions, and limitations.
+- Every output is evaluated for both artifact completeness and evidence quality.
+- Reference artifacts remain pending until independently reviewed.
+- The pilot does not authorize model training or scientific claims by itself.
+
+## Execution order
+
+1. `PILOT-DD-01` establishes the source catalog.
+2. `PILOT-PP-02` validates masks and quality fields.
+3. `PILOT-DF-01` checks the paired input representations.
+4. `PILOT-SA-02` analyzes label distributions using the verified mapping.
+5. `PILOT-SV-03` audits provenance across the preceding artifacts.
+
+## Acceptance gate
+
+The pilot is ready for agent execution when all declared input paths exist, automated checks pass, and a reviewer has approved the reference procedure for each instance. A successful run must preserve its trace and artifacts even when a check fails.

@@ -1,0 +1,77 @@
+pilot_version: "0.1"
+description: "Five concrete pilot instances using the external INSAT and GPM study data."
+reference_status: pending
+instances:
+  - instance_id: PILOT-DD-01
+    task_id: DD-01
+    title: Catalog the INSAT/GPM study inputs
+    prompt: Identify the available INSAT and GPM products for paired precipitation-type analysis and describe their roles, coverage identifiers, and limitations.
+    input_files:
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/Benchmark'
+      - 'D:/Projects/@GeoVision/PyGeoParallax-IN/datasets'
+    required_artifacts: [dataset_catalog, source_provenance_table, limitation_register]
+    automated_checks: [all_paths_exist, file_format_inventory, source_identifier_capture]
+    review_checks: [product_role_correctness, coverage_claims_supported, limitations_evidence_based]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: PILOT-PP-02
+    task_id: PP-02
+    title: Validate ignored-pixel and quality masks
+    prompt: Verify how ignored labels and patch-quality fields are represented, quantify their coverage by split, and report any consistency risks.
+    input_files:
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_patches/corrected/manifest.csv'
+    required_artifacts: [mask_summary, split_quality_table, issue_register]
+    automated_checks: [label_values_match_profile, manifest_fields_present, split_counts_reconcile]
+    review_checks: [ignore_policy_correct, quality_fields_interpreted, unresolved_cases_flagged]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: PILOT-DF-01
+    task_id: DF-01
+    title: Compare paired INSAT representations
+    prompt: Compare x_A and x_B as paired input representations, verify their schemas and identifiers, and characterize measurable differences without claiming causal improvement.
+    input_files:
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_patches/corrected/manifest.csv'
+    required_artifacts: [schema_comparison, pairing_check, quality_difference_summary]
+    automated_checks: [x_a_x_b_shape_match, scene_patch_pairing, no_split_identifier_overlap]
+    review_checks: [comparison_is_descriptive, transformations_are_traceable, limitations_are_stated]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: PILOT-SA-02
+    task_id: SA-02
+    title: Analyze precipitation-label distributions
+    prompt: Describe train/test precipitation-label distributions using the verified packed-label mapping and distinguish valid labels from ignored pixels.
+    input_files:
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/scripts/train_unet_ab.py'
+      - 'D:/Projects/@GeoVision/Insat_data/unet_colab/README.md'
+    required_artifacts: [distribution_table, class_mapping, interpretation_report]
+    automated_checks: [mapping_matches_profile, counts_reconcile, ignored_pixels_excluded_from_class_metrics]
+    review_checks: [descriptive_claims_supported, no_causal_claims, imbalance_limitations_reported]
+    reference_artifacts: []
+    ground_truth_status: pending
+
+  - instance_id: PILOT-SV-03
+    task_id: SV-03
+    title: Audit provenance for a benchmark run
+    prompt: Audit whether a proposed run records enough source, version, transformation, and evidence information to be reproduced.
+    input_files:
+      - 'D:/Projects/@GeoVision/MetAgentBench/configs/datasets.yaml'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/dataset_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_validation.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/label_audit.json'
+      - 'D:/Projects/@GeoVision/MetAgentBench/data/catalog/input_baseline.json'
+    required_artifacts: [provenance_audit, missing_evidence_list, reproducibility_checklist]
+    automated_checks: [source_paths_declared, audit_reports_present, required_provenance_fields_listed]
+    review_checks: [evidence_is_sufficient, external_paths_are_explicit, results_are_not_overclaimed]
+    reference_artifacts: []
+    ground_truth_status: pending
