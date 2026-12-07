@@ -43,6 +43,8 @@ scripts/run_pilot_agents.py     Deterministic multi-agent pilot coordinator
 scripts/run_single_agent_pilot.py  Deterministic single-agent comparison stub
 scripts/run_controlled_pilot_comparison.py  Evidence-only single/multi-agent comparison and scoring
 scripts/run_model_backed_comparison.py  Model-backed single/multi-agent pilot comparison
+
+Project continuation: see [docs/HANDOVER.md](docs/HANDOVER.md) for the current state, approved runs, commands, and remaining tasks.
 scripts/run_ollama_smoke_test.py   One-request local model smoke test
 scripts/run_real_single_agent.py  First real qwen3:8b pilot task
 scripts/run_real_single_agent_pilot.py  Real qwen3:8b five-task pilot
