@@ -30,7 +30,7 @@ comparison_arms:
     report: data/catalog/input_baseline.json
   - arm_id: single_agent
     description: One agent with the same tools, inputs, and output contract.
-    status: pending_implementation
+    status: deterministic_role_stub_only
   - arm_id: multi_agent
     description: Coordinator, data steward, processor, analyst, and verifier roles.
     status: deterministic_role_stub_only

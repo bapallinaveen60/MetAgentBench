@@ -66,3 +66,38 @@ def run_coordinated_instance(instance: dict[str, Any], project_root: str | Path,
         "review_status": "pending",
         "ground_truth_status": "pending",
     }
+
+
+def run_single_agent_instance(instance: dict[str, Any], project_root: str | Path, run_root: str | Path) -> dict[str, Any]:
+    """Run one deterministic evidence-collecting role for comparison."""
+    project_path = Path(project_root)
+    instance_root = Path(run_root) / instance["instance_id"]
+    artifacts_root = instance_root / "artifacts"
+    artifacts_root.mkdir(parents=True, exist_ok=True)
+    started_at = datetime.now(timezone.utc).isoformat()
+    verification = evaluate_instance(instance, project_path)
+    output = {
+        "instance_id": instance["instance_id"],
+        "role": "single_agent",
+        "mode": "deterministic_evidence_only_stub",
+        "input_inventory": [inventory_path(path) for path in instance["input_files"]],
+        "verification": verification["automated_check"],
+        "claims": [],
+        "assumptions": [],
+        "review_status": "pending",
+    }
+    (artifacts_root / "single_agent.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
+    trace = [
+        {"event": "single_agent_started", "timestamp": started_at},
+        {"event": "evidence_collected", "timestamp": datetime.now(timezone.utc).isoformat()},
+        {"event": "verification_completed", "timestamp": datetime.now(timezone.utc).isoformat(), "valid": verification["automated_check"]["valid"]},
+        {"event": "human_review_pending", "timestamp": datetime.now(timezone.utc).isoformat()},
+    ]
+    (instance_root / "single_agent_trace.jsonl").write_text("\n".join(json.dumps(entry) for entry in trace) + "\n", encoding="utf-8")
+    return {
+        "instance_id": instance["instance_id"],
+        "task_id": instance["task_id"],
+        "verification_valid": verification["automated_check"]["valid"],
+        "review_status": "pending",
+        "ground_truth_status": "pending",
+    }

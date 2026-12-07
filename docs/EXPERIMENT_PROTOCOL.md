@@ -8,7 +8,7 @@ Can a multi-agent workflow analyze paired INSAT/GPM meteorological data with bet
 
 ## Comparison arms
 
-The completed deterministic references are the label-majority baseline and nearest-centroid input baselines for `x_A` and `x_B`. The single-agent arm, human-reviewed reference arm, and full multi-agent arm remain pending. The current coordinator is an evidence-only deterministic role stub and must not be reported as a completed multi-agent experiment.
+The completed deterministic references are the label-majority baseline and nearest-centroid input baselines for `x_A` and `x_B`. The single-agent and multi-agent arms now have evidence-only deterministic stubs for contract testing; neither is a model-backed experiment. The human-reviewed reference arm remains pending, and the stubs must not be reported as completed agent experiments.
 
 ## Controls
 

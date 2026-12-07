@@ -9,4 +9,4 @@ def test_experiment_protocol_is_design_only():
     assert protocol["status"] == "design_only_no_new_experiments_run"
     assert protocol["controls"]["no_ground_truth_promotion_without_review"] is True
     assert protocol["comparison_arms"][0]["status"] == "completed"
-    assert any(arm["status"] == "pending_implementation" for arm in protocol["comparison_arms"])
+    assert any(arm["status"] == "deterministic_role_stub_only" for arm in protocol["comparison_arms"])
