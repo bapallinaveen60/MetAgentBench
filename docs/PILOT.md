@@ -39,3 +39,11 @@ py scripts/run_pilot_evaluator.py
 ```
 
 This writes candidate reference artifacts under `data/catalog/pilot_reference/`. They are evidence summaries for review, not ground truth.
+
+Run the deterministic coordinator with:
+
+```powershell
+py scripts/run_pilot_agents.py
+```
+
+The initial coordinator uses role stubs that collect existing evidence only. It does not generate scientific claims, train a model, or replace human review.
