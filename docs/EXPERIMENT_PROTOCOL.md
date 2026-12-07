@@ -10,6 +10,8 @@ Can a multi-agent workflow analyze paired INSAT/GPM meteorological data with bet
 
 The completed deterministic references are the label-majority baseline and nearest-centroid input baselines for `x_A` and `x_B`. The single-agent and multi-agent arms now have evidence-only deterministic stubs for contract testing; neither is a model-backed experiment. The human-reviewed reference arm remains pending, and the stubs must not be reported as completed agent experiments.
 
+The selected provider is OpenAI. The optional `openai` dependency uses the Responses API and reads `OPENAI_API_KEY` from the environment. The runtime remains disabled until a concrete model and budget are configured.
+
 ## Controls
 
 - Use the existing train/test split.

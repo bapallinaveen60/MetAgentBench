@@ -1,8 +1,9 @@
 runtime_version: "0.1"
 enabled: false
-provider: pending_user_selection
+provider: openai
 model: pending_user_selection
 endpoint: pending_user_selection
+api_key_env: OPENAI_API_KEY
 credentials_source: environment_only
 budget:
   max_requests: pending
