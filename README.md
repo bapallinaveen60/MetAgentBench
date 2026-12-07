@@ -24,10 +24,12 @@ benchmark/task_schema.yaml Human-readable schema reference
 benchmark/pilot_instances.yaml  Five concrete pilot task instances
 configs/mvp.yaml           Runtime and data-location defaults
 configs/datasets.yaml      External study dataset profile
+configs/experiment_protocol.yaml  Controlled comparison design
 data/catalog/              Generated inventory and leakage reports
 docs/MVP.md                Scope, assumptions, and acceptance criteria
 docs/DATASET_PROFILE.md   Dataset roles and reproducibility rules
 docs/PILOT.md              Pilot execution order and acceptance gate
+docs/EXPERIMENT_PROTOCOL.md  Experiment arms, metrics, and controls
 src/metagentbench/         Initial package
 scripts/audit_datasets.py  Dataset catalog and split audit
 scripts/validate_study_inputs.py  Input schema and manifest validation

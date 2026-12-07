@@ -1,0 +1,57 @@
+protocol_version: "0.1"
+status: design_only_no_new_experiments_run
+research_question: "Can a multi-agent workflow analyze paired INSAT/GPM meteorological data with better evidence quality and reproducibility than simpler workflows?"
+
+data:
+  train: 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/train.npz'
+  test: 'D:/Projects/@GeoVision/Insat_data/unet_colab/data/test.npz'
+  label_name: precip_type
+  ignored_label: -99
+  split_policy: fixed_existing_train_test; no validation-derived model selection
+  leakage_gate: scene_patch_identifier_audit_passed; geographic_near_duplicate_review_pending
+
+benchmark_tasks:
+  pilot_instances: [PILOT-DD-01, PILOT-PP-02, PILOT-DF-01, PILOT-SA-02, PILOT-SV-03]
+  full_registry_task_count: 25
+  reference_status: pending_human_review
+
+comparison_arms:
+  - arm_id: majority_label
+    description: Global train-label majority predictor; no image features.
+    status: completed
+    report: data/catalog/majority_baseline.json
+  - arm_id: centroid_x_a
+    description: Per-pixel nearest-centroid classifier using uncorrected INSAT channels.
+    status: completed
+    report: data/catalog/input_baseline.json
+  - arm_id: centroid_x_b
+    description: Per-pixel nearest-centroid classifier using corrected INSAT channels.
+    status: completed
+    report: data/catalog/input_baseline.json
+  - arm_id: single_agent
+    description: One agent with the same tools, inputs, and output contract.
+    status: pending_implementation
+  - arm_id: multi_agent
+    description: Coordinator, data steward, processor, analyst, and verifier roles.
+    status: deterministic_role_stub_only
+  - arm_id: human_reviewed_reference
+    description: Human-reviewed task artifacts and scientific interpretations.
+    status: pending_human_review
+
+metrics:
+  pixel_analysis: [accuracy, macro_f1, per_class_f1, per_class_csi]
+  workflow_quality: [artifact_completeness, provenance_completeness, evidence_quality, reproducibility, limitation_quality]
+  agent_behavior: [task_success_rate, verification_failure_recall, unsupported_claim_rate, trace_completeness]
+
+controls:
+  random_seed: 42
+  preserve_input_files: true
+  record_checksums_or_deferred_status: true
+  retain_failed_runs: true
+  no_ground_truth_promotion_without_review: true
+
+reporting:
+  confidence_intervals: pending_resampling_design
+  multiple_comparison_correction: pending_metric_finalization
+  compute_budget: pending
+  claim_policy: report measurements only after protocol and reference artifacts are reviewed
