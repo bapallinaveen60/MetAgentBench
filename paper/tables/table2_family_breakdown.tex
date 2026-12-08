@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Per-family compute usage (requests / total tokens) and varying workflow metrics (\texttt{single\_agent} / \texttt{multi\_agent}) across five capability families.}
+\label{tab:family_breakdown}
+\begin{tabular}{lcccccc}
+\toprule
+Capability Family & Single (Req/Tok) & Multi (Req/Tok) & Tok Ratio & Provenance (S/M) & Citation (S/M) & Limitation (S/M) \\
+\midrule
+DD (Dataset Discovery) & 5 / 6,710 & 17 / 25,998 & 3.87$\times$ & 0.911 / 1.000 & 0.733 / 1.000 & 1.000 / 1.000 \\
+PP (Preprocessing) & 5 / 5,565 & 19 / 23,523 & 4.23$\times$ & 0.917 / 0.978 & 0.750 / 0.933 & 1.000 / 1.000 \\
+DF (Data Fusion) & 5 / 4,731 & 20 / 21,916 & 4.63$\times$ & 0.978 / 1.000 & 0.933 / 1.000 & 1.000 / 1.000 \\
+SA (Scientific Analysis) & 5 / 7,098 & 16 / 25,738 & 3.63$\times$ & 0.911 / 0.911 & 0.733 / 0.733 & 1.000 / 1.000 \\
+SV (Scientific Verification) & 5 / 5,216 & 16 / 18,858 & 3.62$\times$ & 0.964 / 0.960 & 0.893 / 0.880 & 1.000 / 0.840 \\
+\textbf{Total / Mean (25 tasks)} & \textbf{25 / 29,320} & \textbf{88 / 116,033} & \textbf{3.96$\times$} & \textbf{0.936 / 0.970} & \textbf{0.809 / 0.909} & \textbf{1.000 / 0.968} \\
+\bottomrule
+\end{tabular}
+\end{table*}

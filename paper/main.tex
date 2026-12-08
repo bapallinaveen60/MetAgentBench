@@ -1,0 +1,161 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+
+\begin{document}
+
+\title{MetAgentBench: A Reproducible Benchmark for Evaluating Single- vs.\ Multi-Agent Workflows on Paired Satellite Meteorological Data}
+
+\author{
+\IEEEauthorblockN{MetAgentBench Research Team\thanks{Repository and reproducibility package: \protect\url{https://github.com/bapallinaveen60/MetAgentBench}. Prepared for IEEE SPACE 2027. Replace placeholder author metadata prior to submission.}}
+\IEEEauthorblockA{Department / Affiliation Placeholder \\
+City, Country \\
+Email: corresponding-author@example.org}
+}
+
+\maketitle
+
+\begin{abstract}
+Evaluating whether multi-agent orchestration genuinely improves scientific workflows over simpler single-agent baselines requires controlled evidence inputs, strict leakage auditing, and paired statistical testing rather than anecdotal qualitative inspection. We present \textbf{MetAgentBench}, a 25-task benchmark built over paired INSAT-3D/3DR and GPM Ku-band precipitation datasets spanning Indian monsoon scenes (2018--2024). The benchmark organizes tasks across five capability families---Dataset Discovery (DD), Preprocessing (PP), Data Fusion (DF), Scientific Analysis (SA), and Scientific Verification (SV)---behind deterministic dataset audits, spatiotemporal leakage checks (11 boundary scene pairs within $72$\,h and an approved Option~A $>72$\,h sensitivity filter), human-gated reference reviews (25/25), and cryptographic run manifests (50/50 replayable provenance). In a controlled 25-task evaluation comparing sequential \texttt{single\_agent} (1 request/task) against \texttt{multi\_agent} orchestration (\texttt{specialist} $\rightarrow$ \texttt{coordinator} $\rightarrow$ \texttt{verifier}, $\le 5$ requests/task) using local \texttt{ollama:qwen3:8b} under a 384-token output cap, both arms achieved $1.000$ deliverable completeness, $1.000$ trace completeness, $0.000$ unsupported claim rate (\texttt{claims=[]}), and captured $339$ structured limitation assumptions. While multi-agent runs improved surface filename citation rate ($0.909$ vs.\ $0.809$) and descriptive provenance ($0.970$ vs.\ $0.936$), paired nonparametric bootstrapping ($1{,}000$ resamples) with Holm--Bonferroni correction ($\alpha=0.05$) showed \emph{no statistically significant gain on any primary workflow metric} ($p_{\text{Holm}}=0.272$ for provenance), despite consuming $3.96\times$ more tokens ($116{,}033$ vs.\ $29{,}320$). Comparing our pre-contract 5-task pilot ($0.000$ deliverable completeness, 0/10 replayable provenance) against the 25-task contracted study indicates that explicit JSON schemas, manifest wiring, and structured assumption contracts accounted for substantially greater reliability gains than sequential role decomposition alone. All benchmark runs preserve \texttt{ground\_truth\_status: pending} without making unverified meteorological performance claims.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Multi-agent systems, meteorological benchmarks, INSAT-3DR, GPM Ku-band, reproducibility, paired bootstrap, workflow provenance
+\end{IEEEkeywords}
+
+\section{Introduction}
+Large language model (LLM) agents and structured multi-agent pipelines are increasingly proposed for automated scientific and Earth-observation workflows spanning dataset cataloging, parallax correction checks, label auditing, and model verification~\cite{yao2023,wu2023,hong2024}. However, evaluations on machine learning and scientific discovery benchmarks show that multi-agent claims are frequently confounded by unequal tool access, missing cost normalization, benchmark leakage, or fragile multi-agent coordination overhead~\cite{huang2024,chen2025,kapoor2024,cemri2025}.
+
+\textbf{MetAgentBench} addresses these gaps by framing agent comparison as a controlled, provenance-audited workflow study over paired Indian National Satellite (INSAT-3D/3DR)~\cite{insat,gairola2020} and Global Precipitation Measurement (GPM) Ku-band radar datasets~\cite{hou2014,gpm}. Rather than grading ungrounded narrative plausibility or promoting prior segmentation outputs~\cite{ronneberger2015} to ground truth, MetAgentBench enforces:
+\begin{enumerate}
+    \item \textbf{Read-only external data integrity:} Deterministic audits verify label masks, geostationary parallax transformations~\cite{vicente2002,bielinski2020,pygeoparallax}, and spatiotemporal split boundaries~\cite{roberts2017} without mutating source archives.
+    \item \textbf{Human-gated task contracts:} All 25 concrete task instances (\texttt{STUDY-DD-01} through \texttt{STUDY-SV-05}) pass schema checks and explicit human approval gates prior to controlled comparison runs.
+    \item \textbf{Controlled paired comparison:} Identical deterministic evidence bundles, local offline inference (\texttt{ollama:qwen3:8b})~\cite{qwen3}, and structured deliverable/assumption contracts isolate the marginal effect of role coordination against a 1-request single-agent baseline.
+    \item \textbf{Inferential rigor and claim discipline:} Paired task-level bootstrapping ($1{,}000$ resamples, seed 42)~\cite{efron1993} with Holm--Bonferroni correction ($\alpha=0.05$)~\cite{holm1979} governs all arm claims while keeping \texttt{ground\_truth\_status: pending}.
+\end{enumerate}
+
+Our contributions are: (i) an end-to-end open benchmark architecture connecting satellite dataset audits with controlled single- vs.\ multi-agent harnesses; (ii) empirical quantification of parallax-correction differences (\texttt{x\_A} vs.\ \texttt{x\_B}), $-99$ masking statistics, and $>72$\,h split-boundary sensitivity across $7{,}279$ INSAT patches; and (iii) a controlled 25-task evaluation revealing an empirical null result for multi-agent workflow superiority alongside a $3.96\times$ token cost and forensic root-cause diagnostics (\texttt{STUDY-SV-03} lexical sensitivity and contract-engineering ablation).
+
+\section{External Meteorological Dataset \& Governance Audits}
+MetAgentBench anchors every agent task in two external read-only collections: INSAT-3D/3DR L1C/L2B and packed patch archives ($5{,}082$ training and $2{,}197$ test patches of shape $128 \times 128 \times 4$ in \texttt{train.npz} and \texttt{test.npz}, alongside 182 INSAT HDF5 products and \texttt{manifest.csv})~\cite{insat,gairola2020}, and GPM Ku-band files under \texttt{PyGeoParallax-IN/datasets}~\cite{hou2014,gpm,pygeoparallax}. Deterministic repository audits establish four domain governance properties prior to any LLM execution:
+
+\begin{itemize}
+    \item \textbf{Label schema and masking:} Packed \texttt{precip\_type} labels take values $\{-99, -1, 1, 3, 4, 5\}$ denoting ignored, no rain, stratiform, deep convective, shallow isolated, and shallow non-isolated precipitation, respectively. The ignored mask $-99$ comprises $\sim 67.5\%$ of training pixels and $\sim 65.9\%$ of test pixels. Among valid pixels ($27{,}066{,}502$ train; $12{,}277{,}933$ test), \texttt{no\_rain} accounts for $88.89\%$ train / $89.19\%$ test pixels and \texttt{stratiform} dominates typed precipitation ($67.87\%$ of non-zero rain labels). Raw GPM reader codes ($\{0,1,2,3,-1\}$)~\cite{gpm} are kept strictly distinct from packed INSAT labels.
+    \item \textbf{Paired \texttt{x\_A} vs.\ \texttt{x\_B} verification:} Geostationary infrared observations suffer apparent cloud-top displacement relative to precipitation radar overpasses unless geometry-corrected for parallax~\cite{vicente2002,bielinski2020,pygeoparallax}. Deterministic checks confirm 0 NaNs/Infs, $[0.0, 1.0]$ \texttt{float16} bounds, exact $0.0$ numerical error against $(BT - 180)/150$ brightness-temperature normalization across 50 train and 50 test sampled patches, and exact valid-pixel reconciliation with \texttt{manifest.csv}. Parallax correction produces measurable differences: exact pixel equality between uncorrected \texttt{x\_A} and corrected \texttt{x\_B} is $57.81\%$ (train) and $58.05\%$ (test), with overall MAE $\approx 1.72$\,K ($0.0114$ normalized) in train and $\approx 1.70$\,K ($0.0113$ normalized) in test. Both arrays are treated strictly as paired input representations, not model outputs.
+    \item \textbf{Spatiotemporal split boundary and Option~A filter:} Random or tightly adjacent spatiotemporal splits can inflate evaluation metrics in geospatial learning~\cite{roberts2017}. Across 42 fixed INSAT-3DR Mercator grid tiles ($\text{lat} \in [7.5043, 36.9975]$, $\text{lon} \in [68.0105, 95.5733]$), training spans \texttt{2018-06-01T00:45:00Z} to \texttt{2023-08-31T04:45:00Z} (823 scenes) and test spans \texttt{2023-09-01T03:45:00Z} to \texttt{2024-09-30T09:15:00Z} (347 scenes). Exact scene, patch, GPM-orbit, and calendar-day overlaps are all 0, but 11 scene pairs fall within $72$\,h (minimum gap $23.0$\,h), including 17 exact-tile ($0.0$\,km) pairs separated by $57.5$--$71.0$\,h across Aug 29--Sep 3, 2023. An approved Option~A evaluation filter (\texttt{>72h}) excludes those 5 boundary test scenes (38 patches, $1.73\%$) as a sensitivity check without modifying source \texttt{.npz} files.
+\end{itemize}
+
+\input{tables/table4_domain_baselines_sensitivity.tex}
+
+As shown in Table~\ref{tab:domain_sensitivity}, deterministic majority and single-pixel nearest-centroid baselines confirm two domain findings: (1) per-pixel spectral centroids achieve nearly identical macro F1 on \texttt{x\_A} ($0.3092$) and \texttt{x\_B} ($0.3102$) for four-class typing, proving that single-pixel linear boundaries cannot exploit spatial parallax shifts and motivating spatial architectures such as U-Net~\cite{ronneberger2015} (subject to independent ground-truth review); and (2) applying the $>72$\,h sensitivity buffer changes accuracy by at most $0.0026$ and macro F1 by at most $0.0012$, demonstrating negligible synoptic-boundary inflation for simple feature baselines.
+
+\section{Benchmark Architecture \& Experimental Protocol}
+Fig.~\ref{fig:arch} illustrates the five-stage controlled pipeline implemented in MetAgentBench.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_architecture_pipeline.pdf}
+\caption{End-to-end MetAgentBench architecture separating external read-only satellite datasets, deterministic audits and Option~A $>72$\,h leakage checks, human-gated task contracts, paired execution arms, and provenance-verified statistical evaluation.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Task Registry and Capability Families}
+The registry (\texttt{benchmark/tasks.yaml} and \texttt{benchmark/study\_instances.yaml}) defines 25 concrete task instances grouped equally (5 tasks each) across five workflow families:
+\begin{enumerate}
+    \item \textbf{Dataset Discovery (DD-01--05):} Inventory external directories, compare INSAT/GPM metadata, map variable units, build provenance manifests, and list coverage limits.
+    \item \textbf{Preprocessing (PP-01--05):} Audit mask/class distributions, reconcile patch manifest counts, evaluate shift diagnostics, validate HDF5 extraction, and trace normalization formulas.
+    \item \textbf{Data Fusion (DF-01--05):} Verify \texttt{x\_A}/\texttt{x\_B} alignment, coordinate parallax correspondence, review split leakage boundaries, assess temporal alignment, and synthesize fusion limitations.
+    \item \textbf{Scientific Analysis (SA-01--05):} Summarize baseline pixel behavior, analyze class imbalance, evaluate \texttt{x\_A} vs.\ \texttt{x\_B} differences descriptively, interpret Option~A boundary effects, and document analytical assumptions.
+    \item \textbf{Scientific Verification (SV-01--05):} Enforce domain consistency checks, audit unsupported claim rejection, validate provenance/replay manifests, verify cross-artifact consistency, and compile human-review readiness reports.
+\end{enumerate}
+
+All 25 candidate reference artifacts passed automated consistency checks and were human-approved in \path{data/catalog/study_reference/review_gate.json} (25/25, status: \texttt{approved\_for\_\allowbreak{}reference\_\allowbreak{}promotion}) prior to launching model-backed study runs.
+
+\subsection{Experimental Arms, Runtime Controls, and Scoring}
+We compare two strictly isolated arms powered by the same local model backend (\texttt{ollama:qwen3:8b}~\cite{qwen3}, external network disabled, sequential execution, \texttt{timeout\_seconds: 300}, \texttt{max\_tokens: 384}):
+\begin{itemize}
+    \item \textbf{\texttt{single\_agent}:} Receives the task prompt, \texttt{input\_inventory}, precomputed \texttt{automated\_check} evidence, required deliverable keys, and JSON schema contract in \emph{one} request per task (25 total requests).
+    \item \textbf{\texttt{multi\_agent}:} Following structured role-based workflows~\cite{wu2023,hong2024}, executes task-mapped specialist roles (\texttt{data\_steward}, \texttt{processing\_agent}, \texttt{science\_analyst}) sequentially, passes their JSON summaries and assumptions to a \texttt{coordinator} that synthesizes named deliverables, and passes both specialist and synthesis outputs to a \texttt{verifier} ($\le 5$ requests/task, 88 actual requests across 25 tasks; mean $3.52$ requests/task).
+\end{itemize}
+
+Both arms use deterministic JSON extraction with truncation recovery (\texttt{parse\_structured\_response}), write \texttt{run\_manifest.json} (\texttt{prompt\_sha256}, \texttt{input\_inventory}, runtime settings), and hold \texttt{claims: []} unless explicitly substantiated. Workflow scoring (\texttt{src/metagentbench/scoring.py}) computes five primary inferential metrics (\texttt{artifact\_completeness}, \texttt{provenance\_completeness}, \texttt{evidence\_quality}, \texttt{reproducibility}, \texttt{limitation\_quality}), \texttt{trace\_completeness}, \texttt{unsupported\_claim\_rate}, and diagnostics (\texttt{role\_artifact\_completeness}, \texttt{text\_source\_citation\_rate}). Paired nonparametric bootstrapping ($1{,}000$ resamples over the 25 instances, seed 42)~\cite{efron1993} produces $95\%$ percentile intervals and two-sided empirical $p$-values adjusted via Holm--Bonferroni ($\alpha=0.05$)~\cite{holm1979}.
+
+\section{Results}
+
+\subsection{Primary Workflow Quality and Inferential Testing}
+Table~\ref{tab:study_inferential} and Fig.~\ref{fig:ablation}(a) summarize the 25-task inferential comparison (\texttt{study-comparison-20261208T115713Z}, human-approved for scoring). Every row (50/50) passed replayability and SHA-256 manifest provenance checks, produced valid JSON (25/25 single-agent, 88/88 multi-agent) without hitting the 384-token output cap, executed 25/25 coordinator syntheses and 25/25 verifier handoffs, and captured 339 structured assumptions while preserving \texttt{claims\_count=0}.
+
+\input{tables/table1_study_workflow_inferential.tex}
+
+Four primary metrics (\texttt{artifact\_completeness}, \texttt{evidence\_quality}, \texttt{reproducibility}, plus \texttt{trace\_completeness}) reached a $1.000$ ceiling on both arms with zero paired variance. \texttt{provenance\_completeness} showed a small descriptive increase ($0.936 \rightarrow 0.970$, mean difference $+0.0336$, $95\%$ bootstrap CI $[0.0040, 0.0649]$, unadjusted $p=0.054395$), but failed Holm--Bonferroni significance ($p_{\text{Holm}}=0.271975$). \texttt{limitation\_quality} exhibited a slight non-significant negative difference ($1.000 \rightarrow 0.968$, mean difference $-0.0320$, $p_{\text{Holm}}=1.000000$). Across all five primary metrics, multi-agent coordination yielded \emph{no statistically significant advantage} after multiplicity correction.
+
+\subsection{Family Breakdown and Compute Overhead}
+Table~\ref{tab:family_breakdown} and Fig.~\ref{fig:family} disaggregate compute and varying workflow metrics across the five task families. Because \texttt{multi\_agent} injects prior specialist and coordinator outputs into downstream prompts, \textbf{prompt tokens grew $4.12\times$} ($107{,}754$ vs.\ $26{,}126$) and generated tokens grew $2.59\times$ ($8{,}279$ vs.\ $3{,}194$), totaling $116{,}033$ vs.\ $29{,}320$ tokens ($3.96\times$ overhead).
+
+\input{tables/table2_family_breakdown.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig2_family_tokens_vs_metrics.pdf}
+\caption{Per-family comparison across the five 5-task families (DD, PP, DF, SA, SV): (a) mean provenance completeness and in-text filename citation rate; (b) stacked prompt and generated tokens showing $3.62\times$--$4.63\times$ multi-agent compute overhead.}
+\label{fig:family}
+\end{figure*}
+
+Multi-agent orchestration improved \texttt{text\_source\_citation\_rate} to $1.000$ in DD ($0.733 \rightarrow 1.000$) and DF ($0.933 \rightarrow 1.000$) and lifted PP ($0.750 \rightarrow 0.933$), yet produced zero provenance or citation gain in SA ($0.733 \rightarrow 0.733$) despite consuming $3.63\times$ more tokens ($25{,}738$ vs.\ $7{,}098$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_bootstrap_and_pilot_ablation.pdf}
+\caption{(a) Paired bootstrap $95\%$ percentile CIs (\texttt{multi\_agent - single\_agent}) and Holm-adjusted $p$-values across all 25 study instances; (b) contract-engineering impact comparing the pre-contract 5-task pilot against the 25-task contracted study.}
+\label{fig:ablation}
+\end{figure*}
+
+\subsection{Forensic Error Analysis and Contract-Engineering Ablation}
+Inspecting per-instance outliers and contrasting our pre-contract 5-task pilot (\texttt{model-backed-comparison-20261207T180616Z}) against the contracted 25-task study (Table~\ref{tab:pilot_vs_study}, Fig.~\ref{fig:ablation}(b)) exposes three key mechanisms:
+
+\begin{enumerate}
+    \item \textbf{Lexical sensitivity in \texttt{STUDY-SV-03} (\texttt{limitation\_quality = 0.200}):} Across 24/25 tasks both arms scored $1.000$. The sole exception was \texttt{STUDY-SV-03}, where \texttt{multi\_agent} actually emitted three valid structured limitations per role (9 assumptions total, e.g., ``\texttt{majority\_baseline.json lacks checksum}'', ``\texttt{No evidence of transformation logs}'', ``\texttt{not confirmed}''). However, keyword matching in \texttt{\_has\_substantive\_text\_limitation} expected fixed phrases like ``\texttt{deferred}'' or ``\texttt{cannot be confirmed}'', scoring text limitation coverage as 0/3 ($0.8\times 0 + 0.2\times 1.0 = 0.200$). Thus $-0.0320$ reflects brittle lexicalization rather than omitted scientific caveats.
+    \item \textbf{Opportunity-driven citations vs.\ abstract naming (\texttt{STUDY-SA-02}):} Because \texttt{input\_reference\_coverage} equaled $1.000$ in all 50 rows via deterministic \texttt{AgentRequest} evidence attachment, $100\%$ of the $+0.0336$ provenance shift came from \texttt{text\_source\_citation\_rate} across $3$--$4\times$ longer multi-agent text. When prompts invited high-level references (``train/test sets''), both arms scored $0.00$ filename citation in \texttt{STUDY-SA-02}.
+    \item \textbf{Contract engineering dominates role decomposition:} Moving from the uncontracted pilot to the schema-contracted study raised deliverable completeness from $0.000 \rightarrow 1.000$, replayable provenance from $0/10 \rightarrow 50/50$, structured assumptions from $0 \rightarrow 339$, and shrunk mean output length from $317$--$367$ tokens/req (with 384-cap truncation in \texttt{PILOT-SV-03}) to $94.1$--$127.8$ tokens/req (0 cap hits) uniformly across both arms.
+\end{enumerate}
+
+\input{tables/table3_pilot_vs_study_ablation.tex}
+
+\section{Discussion \& Threats to Validity}
+Our findings align closely with broader analyses of cost-effective agent evaluation~\cite{kapoor2024} and multi-agent failure modes~\cite{cemri2025}, carrying three direct design lessons:
+\begin{itemize}
+    \item \textbf{Structural ceiling compression vs.\ executable reasoning:} When shared harnesses supply verified input inventories, JSON schemas, and run manifests, deterministic schema compliance saturates near $1.000$, masking higher-order scientific reasoning differences unless tasks require interactive sandboxed code execution as in MLAgentBench~\cite{huang2024} and ScienceAgentBench~\cite{chen2025}.
+    \item \textbf{Superficial deliverable placeholders under single-pass budgets:} Qualitative inspection of generated \texttt{deliverables} shows that without interactive tool execution~\cite{yao2023}, \texttt{qwen3:8b} frequently summarizes \emph{intended tabulation procedures} alongside citing precomputed audit numbers rather than independently computing new tables.
+    \item \textbf{External validity and pending ground truth:} Results apply to one quantized open 8B model (\texttt{ollama:qwen3:8b})~\cite{qwen3}, fixed prompt templates, single-pass sequential handoffs without verifier-triggered retries~\cite{cemri2025}, and 25 paired tasks ($\alpha=0.05$). Ground-truth promotion remains blocked (\texttt{ground\_truth\_status: pending}); workflow scores do not validate scientific retrieval accuracy or prior U-Net baselines~\cite{ronneberger2015}.
+\end{itemize}
+
+\section{Reproducibility \& Conclusion}
+MetAgentBench demonstrates that rigorous benchmark engineering---read-only source audits, Option~A $>72$\,h split-boundary checks, human-approved reference gates, cryptographic run manifests, and Holm--Bonferroni paired inference---prevents overstated multi-agent claims~\cite{kapoor2024,roberts2017}. On \texttt{qwen3:8b}, schema and provenance contracts delivered $100\%$ replayable, deliverable-complete workflow artifacts across 25 satellite meteorology tasks, whereas sequential multi-agent coordination incurred a $3.96\times$ token penalty without statistically significant quality gains. Future versions (\texttt{v0.2+}) should broaden limitation lexicons or adopt structured claim-level verification, introduce sandboxed HDF5/NumPy tool execution~\cite{yao2023,chen2025}, and test bounded verifier-retry loops across multiple model scales. All tables, figures, and contract checks regenerate deterministically via \texttt{py scripts/build\_paper\_artifacts.py} and \texttt{py -m pytest -q} as documented in \texttt{docs/REPRODUCIBILITY.md}.
+
+\begin{thebibliography}{19}
+\bibitem{hou2014} A.~Y. Hou \emph{et al.}, ``The Global Precipitation Measurement Mission,'' \emph{Bull. Amer. Meteorol. Soc.}, vol.~95, no.~5, pp.~701--722, 2014, doi: 10.1175/BAMS-D-13-00164.1.
+\bibitem{gairola2020} R.~M. Gairola, M.~T. Bushair, and R.~Kumar, ``Synergy between INSAT-3D infra-red and GPM microwave radiometer for precipitation studies,'' \emph{Atm{\'o}sfera}, vol.~33, no.~1, 2020.
+\bibitem{vicente2002} G.~A. Vicente, J.~C. Davenport, and R.~A. Scofield, ``The role of orographic and parallax corrections on real-time high-resolution satellite rainfall rate distribution,'' \emph{Int. J. Remote Sens.}, 2002.
+\bibitem{bielinski2020} T.~Bieli{\'n}ski, ``A parallax shift effect correction based on cloud height for geostationary satellites and radar observations,'' \emph{Remote Sens.}, vol.~12, no.~3, p.~365, 2020, doi: 10.3390/rs12030365.
+\bibitem{pygeoparallax} ``PyGeoParallax-IN: INSAT-3DR geostationary cloud parallax correction pipeline (v0.4.2),'' Zenodo, doi: 10.5281/zenodo.23666957.
+\bibitem{ronneberger2015} O.~Ronneberger, P.~Fischer, and T.~Brox, ``U-Net: Convolutional networks for biomedical image segmentation,'' in \emph{Proc. MICCAI}, LNCS vol.~9351, Springer, 2015, pp.~234--241.
+\bibitem{roberts2017} D.~R. Roberts \emph{et al.}, ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \emph{Ecography}, vol.~40, no.~8, pp.~913--929, 2017, doi: 10.1111/ecog.02881.
+\bibitem{insat} India Meteorological Department / SAC-ISRO, ``INSAT-3D and INSAT-3DR L1C SGP and L2B Cloud Top Properties Product Documentation,'' external local benchmark archive inventory.
+\bibitem{gpm} NASA Goddard Earth Sciences Data and Information Services Center (GES DISC), ``GPM DPR Ku-band Precipitation Profile L2A V07B Product Specification.''
+\bibitem{yao2023} S.~Yao, J.~Zhao, D.~Yu, N.~Du, I.~Shafran, K.~Narasimhan, and Y.~Cao, ``ReAct: Synergizing reasoning and acting in language models,'' in \emph{Proc. ICLR}, 2023.
+\bibitem{wu2023} Q.~Wu \emph{et al.}, ``AutoGen: Enabling next-gen LLM applications via multi-agent conversation,'' arXiv preprint (2023) / \emph{COLM}, 2024.
+\bibitem{hong2024} S.~Hong, M.~Zhuge \emph{et al.}, ``MetaGPT: Meta programming for a multi-agent collaborative framework,'' in \emph{Proc. ICLR}, 2024, arXiv:2308.00352.
+\bibitem{huang2024} Q.~Huang, J.~Vora, P.~Liang, and J.~Leskovec, ``MLAgentBench: Evaluating language agents on machine learning experimentation,'' arXiv:2310.03302.
+\bibitem{chen2025} Z.~Chen \emph{et al.}, ``ScienceAgentBench: Toward rigorous assessment of language agents for data-driven scientific discovery,'' in \emph{Proc. ICLR}, 2025, arXiv:2410.05080.
+\bibitem{kapoor2024} S.~Kapoor, B.~Stroebl, Z.~S. Siegel, N.~Nadgir, and A.~Narayanan, ``AI agents that matter,'' arXiv:2407.01502, 2024.
+\bibitem{cemri2025} M.~Cemri \emph{et al.}, ``Why do multi-agent LLM systems fail?,'' arXiv:2503.13657, 2025.
+\bibitem{qwen3} Qwen Team (A.~Yang \emph{et al.}), ``Qwen3 technical report,'' arXiv:2505.09388, 2025.
+\bibitem{holm1979} S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Stat.}, vol.~6, no.~2, pp.~65--70, 1979.
+\bibitem{efron1993} B.~Efron and R.~J. Tibshirani, \emph{An Introduction to the Bootstrap}. Chapman \& Hall/CRC, 1993.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Primary workflow-quality metrics and paired bootstrap / Holm--Bonferroni tests across all 25 study instances (qwen3:8b, 1,000 resamples, seed 42, $\alpha=0.05$).}
+\label{tab:study_inferential}
+\begin{tabular}{lccccccc}
+\toprule
+Metric & Single Mean & Multi Mean & $\Delta$ (B $-$ A) & 95\% Bootstrap CI & Raw $p$ & Holm $p$ & Sig. \\
+\midrule
+Artifact Completeness & 1.000 & 1.000 & +0.0000 & [0.0000, 0.0000] & 1.000000 & 1.000000 & No \\
+Provenance Completeness & 0.936 & 0.970 & +0.0336 & [0.0040, 0.0649] & 0.054395 & 0.271975 & No \\
+Evidence Quality & 1.000 & 1.000 & +0.0000 & [0.0000, 0.0000] & 1.000000 & 1.000000 & No \\
+Reproducibility & 1.000 & 1.000 & +0.0000 & [0.0000, 0.0000] & 1.000000 & 1.000000 & No \\
+Limitation Quality & 1.000 & 0.968 & -0.0320 & [-0.0960, 0.0000] & 1.000000 & 1.000000 & No \\
+\bottomrule
+\end{tabular}
+\end{table*}

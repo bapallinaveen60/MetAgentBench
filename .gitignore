@@ -7,3 +7,6 @@ data/interim/
 data/processed/
 data/references/
 data/runs/
+paper/*.aux
+paper/*.log
+paper/*.out

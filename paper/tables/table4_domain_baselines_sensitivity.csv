@@ -1,0 +1,10 @@
+baseline,task,full_acc,buffered_acc,full_macro_f1,buffered_macro_f1,delta_macro_f1
+Global Majority,Four-class,0.6787,0.6779,0.2022,0.202,-0.0002
+Global Majority,Stratiform/Convective,0.6787,0.6779,0.4043,0.404,-0.0003
+Global Majority,Rain/No-Rain,0.8919,0.8918,0.4714,0.4714,-0.0
+Nearest Centroid (x_A),Four-class,0.4572,0.4546,0.3092,0.3086,-0.0006
+Nearest Centroid (x_A),Stratiform/Convective,0.63,0.6289,0.6095,0.6092,-0.0004
+Nearest Centroid (x_A),Rain/No-Rain,0.7924,0.7915,0.6488,0.6476,-0.0012
+Nearest Centroid (x_B),Four-class,0.4545,0.4519,0.3102,0.3096,-0.0006
+Nearest Centroid (x_B),Stratiform/Convective,0.6282,0.627,0.608,0.6075,-0.0004
+Nearest Centroid (x_B),Rain/No-Rain,0.7921,0.7912,0.6485,0.6473,-0.0012

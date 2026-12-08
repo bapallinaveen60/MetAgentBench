@@ -1,0 +1,6 @@
+family,family_name,task_count,single_requests,multi_requests,single_prompt_tokens,single_eval_tokens,single_total_tokens,multi_prompt_tokens,multi_eval_tokens,multi_total_tokens,token_ratio,single_provenance,multi_provenance,single_citation,multi_citation,single_limitation,multi_limitation
+DD,Dataset Discovery,5,5,17,6059,651,6710,24235,1763,25998,3.87,0.911,1.0,0.733,1.0,1.0,1.0
+PP,Preprocessing,5,5,19,4912,653,5565,21903,1620,23523,4.23,0.917,0.978,0.75,0.933,1.0,1.0
+DF,Data Fusion,5,5,20,4105,626,4731,20171,1745,21916,4.63,0.978,1.0,0.933,1.0,1.0,1.0
+SA,Scientific Analysis,5,5,16,6493,605,7098,24083,1655,25738,3.63,0.911,0.911,0.733,0.733,1.0,1.0
+SV,Scientific Verification,5,5,16,4557,659,5216,17362,1496,18858,3.62,0.964,0.96,0.893,0.88,1.0,0.84

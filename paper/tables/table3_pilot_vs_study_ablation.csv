@@ -1,0 +1,8 @@
+dimension,pilot,study
+Scored instances (arm-task rows),5 (10),25 (50)
+Deliverable artifact_completeness (S / M),0.000 / 0.000,1.000 / 1.000
+Limitation quality (S / M),0.640 / 0.533,1.000 / 0.968
+Structured assumptions captured,0,339
+Fully replayable provenance rows,0/10,50/50
+Mean generated tokens per request (S / M),316.8 / 366.8,127.8 / 94.1
+Multi-agent / Single-agent token ratio,5.16x,3.96x

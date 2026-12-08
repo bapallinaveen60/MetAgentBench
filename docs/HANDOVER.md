@@ -89,6 +89,7 @@ Runtime configuration: [configs/agent_runtime.yaml](../configs/agent_runtime.yam
 21. All 25 candidate study reference records in `data/catalog/study_reference/reviews/` were inspected and human-approved (`review_gate.json` status: `approved_for_reference_promotion`, `25/25`), unlocking `scripts/run_study_comparison.py`.
 22. The full 25-task controlled comparison (`study-comparison-20261208T115713Z`, `50` rows: `25` single-agent + `88` multi-agent requests) was completed with `qwen3:8b`, human-approved (`data/catalog/model_review/study-comparison-20261208T115713Z.json`), and scored with `scripts/score_study_comparison.py` (`50/50` provenance-valid and fully replayable; paired bootstrap + Holm-Bonferroni reports written to `data/catalog/study_comparison_report.json` and `docs/STUDY_COMPARISON_REPORT.md`).
 23. Completed scientific interpretation, root-cause anomaly diagnostics (`STUDY-SV-03` lexicalization artifact, `STUDY-SA-02` citation omissions, `3.96x` token overhead vs. contract-engineering gains), Option A split-sensitivity synthesis, and threats-to-validity review in `docs/SCIENTIFIC_INTERPRETATION.md`.
+24. Built the IEEE SPACE 2027 manuscript and reproducibility package: `src/metagentbench/paper_artifacts.py` + `scripts/build_paper_artifacts.py` generating `paper/tables/` (4 CSV + 4 LaTeX tables) and `paper/figures/` (3 PDF/PNG figures), compiled `paper/main.tex` -> `paper/main.pdf` (6 pages via `pdflatex`), and documented exact verification steps in `docs/REPRODUCIBILITY.md`.
 
 ## Latest model-backed run
 
@@ -136,7 +137,7 @@ Run from the repository root:
 py -m pytest -q
 ```
 
-Latest result: `52 passed`.
+Latest result: `53 passed`.
 
 ## Useful commands
 
@@ -180,7 +181,9 @@ py scripts/run_real_single_agent_pilot.py
 
 9. Completed: 25-task controlled comparison (`study-comparison-20261208T115713Z`) and statistical evaluation (`docs/STUDY_COMPARISON_REPORT.md`).
 10. Completed: Scientific interpretation and limitation review (`docs/SCIENTIFIC_INTERPRETATION.md`).
-11. Prepare the IEEE SPACE 2027 paper, tables, figures, and reproducibility package.
+11. Completed: IEEE SPACE 2027 paper, tables, figures, and reproducibility package (`paper/main.tex`, `paper/main.pdf`, `paper/tables/`, `paper/figures/`, `docs/REPRODUCIBILITY.md`).
+
+All Final study roadmap items (`1–11`) are now complete. Follow-on `v0.2` ideas (broadened limitation lexicons, sandboxed executable analysis checks, verifier-retry loops, and multi-model ablations) are documented in `docs/SCIENTIFIC_INTERPRETATION.md` Section 5.2.
 
 ## Recommended first action for the next AI
 

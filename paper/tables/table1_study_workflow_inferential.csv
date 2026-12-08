@@ -1,0 +1,6 @@
+metric,single_mean,multi_mean,mean_diff_b_minus_a,ci_95_low,ci_95_high,unadjusted_p,holm_adjusted_p,significant
+artifact_completeness,1.0,1.0,0.0,0.0,0.0,1.0,1.0,False
+provenance_completeness,0.9362,0.9698,0.0336,0.004,0.0649,0.054395,0.271975,False
+evidence_quality,1.0,1.0,0.0,0.0,0.0,1.0,1.0,False
+reproducibility,1.0,1.0,0.0,0.0,0.0,1.0,1.0,False
+limitation_quality,1.0,0.968,-0.032,-0.096,0.0,1.0,1.0,False

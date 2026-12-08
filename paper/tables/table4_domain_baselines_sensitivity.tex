@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Deterministic meteorological pixel baselines on the full test split (2,197 patches) vs. Option A $>72$\,h buffered sensitivity subset (2,159 patches; 38 boundary patches excluded).}
+\label{tab:domain_sensitivity}
+\begin{tabular}{llccccc}
+\toprule
+Baseline & Classification Task & Full Acc. & $>72$h Acc. & Full Macro F1 & $>72$h Macro F1 & $\Delta$ F1 \\
+\midrule
+Global Majority & Four-class & 0.6787 & 0.6779 & 0.2022 & 0.2020 & -0.0002 \\
+Global Majority & Stratiform/Convective & 0.6787 & 0.6779 & 0.4043 & 0.4040 & -0.0003 \\
+Global Majority & Rain/No-Rain & 0.8919 & 0.8918 & 0.4714 & 0.4714 & -0.0000 \\
+Nearest Centroid (x\_A) & Four-class & 0.4572 & 0.4546 & 0.3092 & 0.3086 & -0.0006 \\
+Nearest Centroid (x\_A) & Stratiform/Convective & 0.6300 & 0.6289 & 0.6095 & 0.6092 & -0.0004 \\
+Nearest Centroid (x\_A) & Rain/No-Rain & 0.7924 & 0.7915 & 0.6488 & 0.6476 & -0.0012 \\
+Nearest Centroid (x\_B) & Four-class & 0.4545 & 0.4519 & 0.3102 & 0.3096 & -0.0006 \\
+Nearest Centroid (x\_B) & Stratiform/Convective & 0.6282 & 0.6270 & 0.6080 & 0.6075 & -0.0004 \\
+Nearest Centroid (x\_B) & Rain/No-Rain & 0.7921 & 0.7912 & 0.6485 & 0.6473 & -0.0012 \\
+\bottomrule
+\end{tabular}
+\end{table*}

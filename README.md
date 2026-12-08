@@ -64,6 +64,9 @@ scripts/run_study_comparison.py  Gated 25-task study comparison runner
 scripts/score_study_comparison.py  Gated 25-task study scoring and inferential evaluator
 docs/STUDY_COMPARISON_REPORT.md  Official 25-task study comparison report (with bootstrap & Holm-Bonferroni)
 docs/SCIENTIFIC_INTERPRETATION.md  Scientific interpretation, anomaly forensics, and limitation review
+docs/REPRODUCIBILITY.md    IEEE SPACE 2027 reproducibility package and verification commands
+scripts/build_paper_artifacts.py  Reproducible CSV/LaTeX table and PDF/PNG figure generator
+paper/                     IEEEtran manuscript (`main.tex`, `main.pdf`), tables, and figures
 tests/                     Contract tests
 ```
 

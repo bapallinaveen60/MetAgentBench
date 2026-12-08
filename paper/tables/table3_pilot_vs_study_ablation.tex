@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Effect of structured schema contracts, assumption lists, JSON repair, and run manifests: pre-contract 5-task pilot vs. 25-task study (both using qwen3:8b).}
+\label{tab:pilot_vs_study}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+Evaluation Dimension & 5-Task Pilot (Pre-Contract) & 25-Task Study (Contracted) \\
+\midrule
+Scored instances (arm-task rows) & 5 (10) & 25 (50) \\
+Deliverable artifact\_completeness (S / M) & 0.000 / 0.000 & 1.000 / 1.000 \\
+Limitation quality (S / M) & 0.640 / 0.533 & 1.000 / 0.968 \\
+Structured assumptions captured & 0 & 339 \\
+Fully replayable provenance rows & 0/10 & 50/50 \\
+Mean generated tokens per request (S / M) & 316.8 / 366.8 & 127.8 / 94.1 \\
+Multi-agent / Single-agent token ratio & 5.16x & 3.96x \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
