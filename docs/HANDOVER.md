@@ -88,30 +88,33 @@ Runtime configuration: [configs/agent_runtime.yaml](../configs/agent_runtime.yam
 20. The 25-task human-review packet (`scripts/build_study_review_packet.py` -> `docs/STUDY_REVIEW_PACKET.md`) and gated 25-task runner/scorer (`scripts/run_study_comparison.py`, `scripts/score_study_comparison.py`) were added.
 21. All 25 candidate study reference records in `data/catalog/study_reference/reviews/` were inspected and human-approved (`review_gate.json` status: `approved_for_reference_promotion`, `25/25`), unlocking `scripts/run_study_comparison.py`.
 22. The full 25-task controlled comparison (`study-comparison-20261208T115713Z`, `50` rows: `25` single-agent + `88` multi-agent requests) was completed with `qwen3:8b`, human-approved (`data/catalog/model_review/study-comparison-20261208T115713Z.json`), and scored with `scripts/score_study_comparison.py` (`50/50` provenance-valid and fully replayable; paired bootstrap + Holm-Bonferroni reports written to `data/catalog/study_comparison_report.json` and `docs/STUDY_COMPARISON_REPORT.md`).
+23. Completed scientific interpretation, root-cause anomaly diagnostics (`STUDY-SV-03` lexicalization artifact, `STUDY-SA-02` citation omissions, `3.96x` token overhead vs. contract-engineering gains), Option A split-sensitivity synthesis, and threats-to-validity review in `docs/SCIENTIFIC_INTERPRETATION.md`.
 
 ## Latest model-backed run
 
 Run directory:
 
-`D:\Projects\@GeoVision\MetAgentBench\data\runs\model-backed-comparison-20261207T180616Z`
+`D:\Projects\@GeoVision\MetAgentBench\data\runs\study-comparison-20261208T115713Z`
 
 Summary:
 
-- 5 single-agent task outputs (5 requests; 3,456 prompt tokens, 1,584 generated tokens)
-- 5 multi-agent task outputs with specialist -> coordinator synthesis -> verifier handoff (17 requests; 19,780 prompt tokens, 6,236 generated tokens)
-- Multi-agent role artifacts and synthesis/handoff traces preserved for every task
-- Total usage: 23,236 prompt tokens and 7,820 generated tokens (31,056 total)
-- Status: `model_backed_pilot_pending_human_review_no_scientific_claims`
-- Review: approved for scoring by the user (`data/catalog/model_review/model-backed-comparison-20261207T180616Z.json`)
+- 25 single-agent task outputs (`25` requests; `26,126` prompt tokens, `3,194` generated tokens, `29,320` total)
+- 25 multi-agent task outputs with specialist -> coordinator synthesis -> verifier handoff (`88` requests; `107,754` prompt tokens, `8,279` generated tokens, `116,033` total)
+- `50/50` rows provenance-valid and fully replayable (`run_manifest.json` + SHA-256 checks); `0` hits to `384`-token cap; `claims: []`, `339` structured assumptions
+- Inferential summary: `0/5` primary workflow metrics statistically significant after Holm-Bonferroni correction (`alpha = 0.05`, `1,000` bootstrap resamples, seed `42`)
+- Status: `study_comparison_inferential_workflow_metrics_no_scientific_claims` (`ground_truth_status: pending`)
+- Review: approved for scoring by the user (`data/catalog/model_review/study-comparison-20261208T115713Z.json`)
 
 Approval record:
 
-[data/catalog/model_review/model-backed-comparison-20261207T180616Z.json](../data/catalog/model_review/model-backed-comparison-20261207T180616Z.json)
+[data/catalog/model_review/study-comparison-20261208T115713Z.json](../data/catalog/model_review/study-comparison-20261208T115713Z.json)
 
-Comparison report:
+Comparison & interpretation reports:
 
-- [data/catalog/model_backed_comparison_report.json](../data/catalog/model_backed_comparison_report.json)
-- [docs/MODEL_BACKED_COMPARISON_REPORT.md](../docs/MODEL_BACKED_COMPARISON_REPORT.md)
+- [data/catalog/study_comparison_report.json](../data/catalog/study_comparison_report.json)
+- [docs/STUDY_COMPARISON_REPORT.md](../docs/STUDY_COMPARISON_REPORT.md)
+- [docs/SCIENTIFIC_INTERPRETATION.md](../docs/SCIENTIFIC_INTERPRETATION.md)
+- Prior 5-task pilot report: [docs/MODEL_BACKED_COMPARISON_REPORT.md](../docs/MODEL_BACKED_COMPARISON_REPORT.md) (`model-backed-comparison-20261207T180616Z`)
 
 ## Important safety and interpretation rules
 
@@ -176,7 +179,7 @@ py scripts/run_real_single_agent_pilot.py
 ### Final study
 
 9. Completed: 25-task controlled comparison (`study-comparison-20261208T115713Z`) and statistical evaluation (`docs/STUDY_COMPARISON_REPORT.md`).
-10. Perform scientific interpretation and limitation review.
+10. Completed: Scientific interpretation and limitation review (`docs/SCIENTIFIC_INTERPRETATION.md`).
 11. Prepare the IEEE SPACE 2027 paper, tables, figures, and reproducibility package.
 
 ## Recommended first action for the next AI

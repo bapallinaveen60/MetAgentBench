@@ -63,6 +63,7 @@ scripts/build_study_review_packet.py  25-task study human-review packet generato
 scripts/run_study_comparison.py  Gated 25-task study comparison runner
 scripts/score_study_comparison.py  Gated 25-task study scoring and inferential evaluator
 docs/STUDY_COMPARISON_REPORT.md  Official 25-task study comparison report (with bootstrap & Holm-Bonferroni)
+docs/SCIENTIFIC_INTERPRETATION.md  Scientific interpretation, anomaly forensics, and limitation review
 tests/                     Contract tests
 ```
 
