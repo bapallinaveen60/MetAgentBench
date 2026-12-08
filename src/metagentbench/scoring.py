@@ -531,21 +531,42 @@ def build_comparison_report(
             "specialist outputs to a coordinator synthesis step or a verifier handoff."
         )
 
-    findings = [
-        (
+    single_art_mean = (single_summary.get("workflow_metrics", {}).get("artifact_completeness") or {}).get("mean")
+    multi_art_mean = (multi_summary.get("workflow_metrics", {}).get("artifact_completeness") or {}).get("mean")
+    single_role_mean = (single_summary.get("diagnostics", {}).get("role_artifact_completeness") or {}).get("mean")
+    multi_role_mean = (multi_diag.get("role_artifact_completeness") or {}).get("mean")
+    if single_art_mean == 0.0 and multi_art_mean == 0.0:
+        deliverable_finding = (
             "Both arms scored 0.0 on deliverable artifact_completeness because neither arm emitted the "
-            "named task deliverables declared in benchmark/pilot_instances.yaml; both scored 1.0 on "
-            "role_artifact_completeness."
-        ),
+            f"named task deliverables; role_artifact_completeness averaged {single_role_mean} vs {multi_role_mean}."
+        )
+    else:
+        deliverable_finding = (
+            f"Deliverable artifact_completeness averaged {single_art_mean} for single_agent versus "
+            f"{multi_art_mean} for multi_agent (role_artifact_completeness: {single_role_mean} vs {multi_role_mean})."
+        )
+
+    total_claims = sum(int(r["diagnostics"].get("claim_count", 0)) for r in rows)
+    total_assumptions = sum(int(r["diagnostics"].get("structured_assumption_count", 0)) for r in rows)
+    if total_assumptions == 0:
+        assumptions_finding = (
+            f"All role outputs preserve claims_count={total_claims} and structured_assumption_count=0; "
+            "limitation disclosures were expressed in plain-text response_text rather than structured assumptions lists."
+        )
+    else:
+        assumptions_finding = (
+            f"Outputs preserve claims_count={total_claims} across all scored rows and capture "
+            f"{total_assumptions} structured assumptions across role artifacts."
+        )
+
+    findings = [
+        deliverable_finding,
         coord_finding,
         (
             f"In-text source citation rate averaged {single_summary.get('diagnostics', {}).get('text_source_citation_rate', {}).get('mean')} "
             f"for single_agent versus {multi_diag.get('text_source_citation_rate', {}).get('mean')} for multi_agent."
         ),
-        (
-            "All role outputs preserve claims: [] and assumptions: []; limitation disclosures were expressed "
-            "in plain-text response_text rather than structured assumptions lists."
-        ),
+        assumptions_finding,
     ]
 
     return {
@@ -585,24 +606,35 @@ def _fmt_stat(stat: dict[str, Any] | None) -> str:
 
 
 def render_comparison_report_markdown(report: dict[str, Any]) -> str:
-    """Render a descriptive Markdown comparison report with safeguards preserved."""
+    """Render a descriptive or inferential Markdown comparison report with safeguards preserved."""
     single = report["arms"].get("single_agent", {})
     multi = report["arms"].get("multi_agent", {})
     approval = report["review_approval"]
-    lines = [
-        "# Model-backed pilot comparison report",
-        "",
-        "> **Safeguards:** Descriptive workflow-quality report only. `ground_truth_status` remains `pending`, "
+    inferential = report.get("inferential_comparison") or {}
+    is_full_study = bool(report.get("inferential_testing_enabled") and inferential.get("inferential_testing_enabled"))
+    title = "# Full 25-task study comparison report" if is_full_study else "# Model-backed pilot comparison report"
+    safeguard_banner = (
+        "> **Safeguards:** Workflow-quality comparison with paired bootstrap CIs and Holm-Bonferroni correction "
+        "enabled across 25 reviewed study instances. `ground_truth_status` remains `pending` and "
+        "`scientific_validity_claimed` is `false`; do not treat workflow metrics as evidence of scientific truth."
+        if is_full_study
+        else "> **Safeguards:** Descriptive workflow-quality report only. `ground_truth_status` remains `pending`, "
         "`scientific_validity_claimed` is `false`, and inferential testing (bootstrap CIs and Holm-Bonferroni "
         "correction) is disabled for the five-task pilot. Do not treat pilot metrics as evidence of scientific "
-        "performance or multi-agent superiority.",
+        "performance or multi-agent superiority."
+    )
+    instance_label = "Study instances scored" if is_full_study else "Pilot instances scored"
+    lines = [
+        title,
+        "",
+        safeguard_banner,
         "",
         "## Run and approval metadata",
         "",
         f"- Run ID: `{report['run_id']}`",
         f"- Report status: `{report['report_status']}`",
         f"- Human review status: `{approval['status']}` ({approval['reviewer'] or 'unassigned'}, {approval['reviewed_at'] or 'n/a'})",
-        f"- Pilot instances scored: {report['instance_count']} ({report['scored_row_count']} arm-task rows)",
+        f"- {instance_label}: {report['instance_count']} ({report['scored_row_count']} arm-task rows)",
         f"- Ground truth status: `{report['ground_truth_status']}`",
         f"- Inferential testing enabled: `{report['inferential_testing_enabled']}`",
         "",

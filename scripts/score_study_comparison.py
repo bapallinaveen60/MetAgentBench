@@ -67,6 +67,8 @@ def main() -> None:
     inferential = evaluate_inferential_comparison(report, reference_gate_status=gate_status)
 
     report["inferential_testing_enabled"] = bool(inferential["inferential_testing_enabled"])
+    if report["inferential_testing_enabled"]:
+        report["report_status"] = "study_comparison_inferential_workflow_metrics_no_scientific_claims"
     report["inferential_comparison"] = inferential
     report["provenance_validation"] = {
         "all_provenance_valid": provenance["all_provenance_valid"],

@@ -87,6 +87,7 @@ Runtime configuration: [configs/agent_runtime.yaml](../configs/agent_runtime.yam
 19. Option A (`>72h` split-boundary sensitivity filter) was approved by the user and implemented via `buffered_test_mask` (`src/metagentbench/audits.py`) and `scripts/run_split_sensitivity_baselines.py` (`data/catalog/split_sensitivity_baseline.json`), retaining `2,159` of `2,197` test patches (`38` patches / `5` Sep 1–3, 2023 scenes excluded in the buffered sensitivity check without modifying external files).
 20. The 25-task human-review packet (`scripts/build_study_review_packet.py` -> `docs/STUDY_REVIEW_PACKET.md`) and gated 25-task runner/scorer (`scripts/run_study_comparison.py`, `scripts/score_study_comparison.py`) were added.
 21. All 25 candidate study reference records in `data/catalog/study_reference/reviews/` were inspected and human-approved (`review_gate.json` status: `approved_for_reference_promotion`, `25/25`), unlocking `scripts/run_study_comparison.py`.
+22. The full 25-task controlled comparison (`study-comparison-20261208T115713Z`, `50` rows: `25` single-agent + `88` multi-agent requests) was completed with `qwen3:8b`, human-approved (`data/catalog/model_review/study-comparison-20261208T115713Z.json`), and scored with `scripts/score_study_comparison.py` (`50/50` provenance-valid and fully replayable; paired bootstrap + Holm-Bonferroni reports written to `data/catalog/study_comparison_report.json` and `docs/STUDY_COMPARISON_REPORT.md`).
 
 ## Latest model-backed run
 
@@ -174,10 +175,9 @@ py scripts/run_real_single_agent_pilot.py
 
 ### Final study
 
-9. Run the full 25-task controlled comparison only after references and review gates are complete.
-10. Apply the recorded bootstrap and Holm-correction protocol.
-11. Perform scientific interpretation and limitation review.
-12. Prepare the IEEE SPACE 2027 paper, tables, figures, and reproducibility package.
+9. Completed: 25-task controlled comparison (`study-comparison-20261208T115713Z`) and statistical evaluation (`docs/STUDY_COMPARISON_REPORT.md`).
+10. Perform scientific interpretation and limitation review.
+11. Prepare the IEEE SPACE 2027 paper, tables, figures, and reproducibility package.
 
 ## Recommended first action for the next AI
 

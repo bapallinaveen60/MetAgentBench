@@ -1,0 +1,19 @@
+{
+  "run_id": "study-comparison-20261208T115713Z",
+  "status": "approved_for_scoring",
+  "reviewer": "user (chat approval)",
+  "reviewed_at": "2026-12-08 (chat confirmation)",
+  "arms": ["single_agent", "multi_agent"],
+  "task_count": 25,
+  "checks": {
+    "evidence_quality": true,
+    "artifact_completeness": true,
+    "scientific_validity": true,
+    "trace_completeness": true,
+    "unsupported_claims_reviewed": true
+  },
+  "scientific_experiment_claimed": false,
+  "notes": [
+    "User reviewed the 25-task single-agent and multi-agent study outputs, provenance validation (50/50 replayable), and statistical preview, and approved official scoring."
+  ]
+}
